@@ -784,13 +784,25 @@
                 const doneCount = items.filter(f => f.status === 'FT').length;
                 const times = items.map(f => f.utcIso ? new Date(f.utcIso).getTime() : NaN).filter(ms => !isNaN(ms)).sort((a, b) => a - b);
                 const medianMs = times.length ? times[Math.floor(times.length / 2)] : NaN;
-                return { roundCode, num, liveCount, doneCount, medianMs, isMajorityDone: items.length > 0 && doneCount >= Math.ceil(items.length * 0.6) };
+                // Count normal (non-postponed/rescheduled) unfinished matches still within this round's ±5d calendar window
+                const normalRemaining = items.filter(f => {
+                    if (f.status === 'FT') return false;
+                    const st = String(f.status || '').toUpperCase();
+                    if (st === 'RESCHED' || st === 'PPD' || st === 'POSTPONED' || st === 'SUSP') return false;
+                    const fMs = f.utcIso ? new Date(f.utcIso).getTime() : NaN;
+                    if (!isNaN(fMs) && !isNaN(medianMs) && Math.abs(fMs - medianMs) > 5 * 86400000) return false;
+                    return true;
+                });
+                const hasNormalRemaining = normalRemaining.length > 0;
+                const isMajorityDone = items.length > 0 && doneCount >= Math.ceil(items.length * 0.6);
+                return { roundCode, num, liveCount, doneCount, medianMs, hasNormalRemaining, isMajorityDone };
             }).sort((a, b) => a.num - b.num);
             if (!entries.length) return cfg.activeRound;
             const nowMs = Date.now();
             const live = entries.find(r => r.liveCount > 0);
             if (live) return live.roundCode;
-            const inProg = entries.find(r => r.doneCount > 0 && !r.isMajorityDone && !isNaN(r.medianMs) && Math.abs(r.medianMs - nowMs) <= 4 * 86400000);
+            // Stay on an in-progress round while normal calendar matches (e.g. Thu/Mon night) are still pending within ±4d
+            const inProg = entries.find(r => r.doneCount > 0 && r.hasNormalRemaining && !isNaN(r.medianMs) && Math.abs(r.medianMs - nowMs) <= 4 * 86400000);
             if (inProg) return inProg.roundCode;
             const upcoming = entries.find(r => !r.isMajorityDone && (isNaN(r.medianMs) || r.medianMs >= nowMs - 36 * 3600000));
             if (upcoming) return upcoming.roundCode;

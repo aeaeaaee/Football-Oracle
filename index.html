@@ -1500,14 +1500,12 @@
             if (st === 'RESCHED') {
                 return { tag: 'RESCHED', label: f.statusNote || 'Rescheduled Fixture', tone: 'bg-amber-500/20 text-amber-300 border-amber-500/50' };
             }
-            // Auto-detect fixtures shifted out of their round window (e.g. cup fixture clashes or Supercopa advancements)
+            // Auto-detect fixtures genuinely shifted out of their round's calendar window (>5 days from round median)
             if (Array.isArray(roundList) && roundList.length >= 4 && f.utcIso) {
                 const fMs = new Date(f.utcIso).getTime();
                 const times = roundList.map(x => x.utcIso ? new Date(x.utcIso).getTime() : NaN).filter(ms => !isNaN(ms)).sort((a, b) => a - b);
                 const medianMs = times.length ? times[Math.floor(times.length / 2)] : NaN;
-                const ftCount = roundList.filter(x => x.status === 'FT').length;
-                const isRoundMostlyDone = ftCount >= Math.ceil(roundList.length * 0.6);
-                if (!isNaN(fMs) && !isNaN(medianMs) && (Math.abs(fMs - medianMs) > 5 * 86400000 || (isRoundMostlyDone && fMs > Date.now()))) {
+                if (!isNaN(fMs) && !isNaN(medianMs) && Math.abs(fMs - medianMs) > 5 * 86400000) {
                     return { tag: 'RESCHED', label: f.statusNote || 'Rescheduled (Cup / Calendar)', tone: 'bg-amber-500/20 text-amber-300 border-amber-500/50' };
                 }
             }
@@ -1546,10 +1544,11 @@
             const curResched = curItems.filter(f => Boolean(getSpecialFixtureBadge(f, curItems))).length;
             const isActiveTag = currentRoundFilter === computedCurrent;
             const curIsPartialResched = curDone > 0 && curResched > 0 && (curDone + curResched === curItems.length);
+            const curInProgress = curDone > 0 && curDone < curItems.length && !curIsPartialResched;
 
             document.getElementById('roundTriggerBadge').textContent = curLive > 0 ? '🔴' : (isActiveTag ? '⚡' : (curDone === curItems.length && curItems.length > 0 ? '✓' : (curIsPartialResched ? '⚠' : '📅')));
             document.getElementById('roundTriggerLabel').textContent = `${meta.roundLabel} ${curNum}`;
-            document.getElementById('roundTriggerSub').textContent = `${isActiveTag ? 'Current Round' : (curDone === curItems.length && curItems.length > 0 ? 'Completed' : (curIsPartialResched ? `${curDone}/${curItems.length} FT • ${curResched} Resched` : 'Scheduled'))} • ${curItems.length} Matches`;
+            document.getElementById('roundTriggerSub').textContent = `${isActiveTag ? (curInProgress ? `Current Round • ${curDone}/${curItems.length} FT` : 'Current Round') : (curDone === curItems.length && curItems.length > 0 ? 'Completed' : (curIsPartialResched ? `${curDone}/${curItems.length} FT • ${curResched} Resched` : (curInProgress ? `${curDone}/${curItems.length} FT` : 'Scheduled')))} • ${curItems.length} Matches`;
 
             const listEl = document.getElementById('roundDropdownList');
             if (listEl) {
