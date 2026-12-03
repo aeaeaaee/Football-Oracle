@@ -197,35 +197,35 @@
 
     const seedTeams = {
         PL: {
-            ARS: mkClub(359, "Arsenal", "ARS", "#EF0107", 2.02, 0.78, 12, 19, 9, 29, 1, 'WWWDD', 91.5),
-            MCI: mkClub(382, "Manchester City", "MCI", "#6CABDD", 2.15, 0.92, 12, 24, 16, 23, 2, 'LLLDD', 92.4),
-            BHA: mkClub(331, "Brighton & Hove Albion", "BHA", "#0057B8", 1.94, 0.95, 12, 26, 10, 22, 3, 'LWWLL', 75.4),
-            LIV: mkClub(364, "Liverpool", "LIV", "#C8102E", 1.88, 0.98, 12, 19, 11, 22, 4, 'WLWWD', 91.2),
-            BOU: mkClub(349, "Bournemouth", "BOU", "#DA291C", 1.56, 1.24, 12, 20, 15, 21, 5, 'WWWWW', 71.2, G('optimized/IcOt-hrK04B-RlRwI3R0yA')),
-            BRE: mkClub(337, "Brentford", "BRE", "#E30613", 1.72, 1.08, 12, 24, 11, 20, 6, 'DWLWW', 70.8),
-            LEE: mkClub(357, "Leeds United", "LEE", "#1D428A", 1.42, 1.08, 12, 17, 9, 20, 7, 'DLWWW', 65.8),
-            TOT: mkClub(367, "Tottenham Hotspur", "TOT", "#132257", 1.68, 1.18, 12, 14, 11, 18, 8, 'WWLWW', 80.5),
-            HUL: mkClub(306, "Hull City", "HUL", "#F5A12D", 1.32, 1.18, 12, 16, 13, 17, 9, 'DDLWW', 58.2, G('optimized/riiyZbb1JHuFQgZ3831jUQ')),
-            EVE: mkClub(368, "Everton", "EVE", "#003399", 1.24, 1.24, 12, 13, 15, 17, 10, 'LWWLD', 68.5),
-            CHE: mkClub(363, "Chelsea", "CHE", "#034694", 1.82, 1.24, 12, 22, 23, 16, 11, 'LWLLL', 82.8),
-            NEW: mkClub(361, "Newcastle United", "NEW", "#241F20", 1.52, 1.38, 12, 16, 18, 16, 12, 'WLDDW', 78.6),
-            AVL: mkClub(362, "Aston Villa", "AVL", "#670E36", 1.45, 1.32, 12, 16, 19, 15, 13, 'WDDDD', 83.2),
-            NFO: mkClub(393, "Nottingham Forest", "NFO", "#DD0000", 1.18, 1.38, 12, 12, 17, 12, 14, 'DLWLW', 69.0),
-            IPS: mkClub(373, "Ipswich Town", "IPS", "#3A64A3", 1.34, 1.56, 12, 17, 24, 12, 15, 'DDLLD', 62.5),
-            COV: mkClub(388, "Coventry City", "COV", "#0593D0", 1.28, 1.52, 12, 13, 24, 12, 16, 'LWLWL', 57.8, G('optimized/KHpmY4tIwqiutl8Cfl0MAw')),
+            ARS: mkClub(359, "Arsenal", "ARS", "#EF0107", 2.02, 0.78, 13, 20, 10, 30, 1, 'WWDDD', 91.5),
+            MCI: mkClub(382, "Manchester City", "MCI", "#6CABDD", 2.15, 0.92, 13, 26, 16, 26, 2, 'LLDDW', 92.4),
+            LIV: mkClub(364, "Liverpool", "LIV", "#C8102E", 1.88, 0.98, 13, 21, 12, 25, 3, 'LWWDW', 91.2),
+            BHA: mkClub(331, "Brighton & Hove Albion", "BHA", "#0057B8", 1.94, 0.95, 13, 26, 10, 23, 4, 'WWLLD', 75.4),
+            BOU: mkClub(349, "Bournemouth", "BOU", "#DA291C", 1.56, 1.24, 13, 20, 15, 22, 5, 'WWWWD', 71.2, G('optimized/IcOt-hrK04B-RlRwI3R0yA')),
+            BRE: mkClub(337, "Brentford", "BRE", "#E30613", 1.72, 1.08, 13, 25, 12, 21, 6, 'WLWWD', 70.8),
+            LEE: mkClub(357, "Leeds United", "LEE", "#1D428A", 1.42, 1.08, 13, 17, 11, 20, 7, 'LWWWL', 65.8),
+            CHE: mkClub(363, "Chelsea", "CHE", "#034694", 1.82, 1.24, 13, 24, 24, 19, 8, 'WLLLW', 82.8),
+            NEW: mkClub(361, "Newcastle United", "NEW", "#241F20", 1.52, 1.38, 13, 18, 19, 19, 9, 'LDDWW', 78.6),
+            HUL: mkClub(306, "Hull City", "HUL", "#F5A12D", 1.32, 1.18, 13, 17, 14, 18, 10, 'DLWWD', 58.2, G('optimized/riiyZbb1JHuFQgZ3831jUQ')),
+            TOT: mkClub(367, "Tottenham Hotspur", "TOT", "#132257", 1.68, 1.18, 12, 14, 11, 18, 11, 'WWLWW', 80.5),
+            AVL: mkClub(362, "Aston Villa", "AVL", "#670E36", 1.45, 1.32, 13, 18, 20, 18, 12, 'DDDDW', 83.2),
+            EVE: mkClub(368, "Everton", "EVE", "#003399", 1.24, 1.24, 13, 14, 17, 17, 13, 'WWLDL', 68.5),
+            COV: mkClub(388, "Coventry City", "COV", "#0593D0", 1.28, 1.52, 13, 15, 24, 15, 14, 'WLWLW', 57.8, G('optimized/KHpmY4tIwqiutl8Cfl0MAw')),
+            NFO: mkClub(393, "Nottingham Forest", "NFO", "#DD0000", 1.18, 1.38, 13, 13, 18, 13, 15, 'LWLWD', 69.0),
+            IPS: mkClub(373, "Ipswich Town", "IPS", "#3A64A3", 1.34, 1.56, 13, 17, 26, 12, 16, 'DLLDL', 62.5),
             FUL: mkClub(370, "Fulham", "FUL", "#111827", 1.32, 1.28, 12, 12, 15, 11, 17, 'WDDDL', 70.2),
-            SUN: mkClub(366, "Sunderland", "SUN", "#EB172B", 1.05, 1.62, 12, 8, 19, 9, 18, 'DLWDL', 63.0, G('optimized/CQFeTfHrtxqgr3VKWtTwfA')),
-            MUN: mkClub(360, "Manchester United", "MUN", "#DA291C", 1.35, 1.58, 12, 14, 27, 8, 19, 'LLDLL', 79.8),
-            CRY: mkClub(384, "Crystal Palace", "CRY", "#1B458F", 1.18, 1.72, 12, 14, 30, 7, 20, 'LLLLL', 70.4, G('optimized/8piQOzndGmApKYTcvyN9vA'))
+            SUN: mkClub(366, "Sunderland", "SUN", "#EB172B", 1.05, 1.62, 13, 9, 21, 9, 18, 'LWDLL', 63.0, G('optimized/CQFeTfHrtxqgr3VKWtTwfA')),
+            MUN: mkClub(360, "Manchester United", "MUN", "#DA291C", 1.35, 1.58, 13, 15, 29, 8, 19, 'LDLLL', 79.8),
+            CRY: mkClub(384, "Crystal Palace", "CRY", "#1B458F", 1.18, 1.72, 13, 15, 32, 7, 20, 'LLLLL', 70.4, G('optimized/8piQOzndGmApKYTcvyN9vA'))
         },
         LALIGA: {
-            BAR: mkClub(83, "FC Barcelona", "BAR", "#A50044", 2.48, 0.96, 14, 56, 16, 39, 1, 'LWWWW', 91.4),
-            ATM: mkClub(1068, "Atlético Madrid", "ATM", "#CB3524", 1.82, 0.82, 14, 29, 12, 34, 2, 'WWLWW', 86.5),
-            RMA: mkClub(86, "Real Madrid", "RMA", "#FEBE10", 2.24, 0.88, 14, 34, 13, 33, 3, 'WWWWL', 93.8),
+            BAR: mkClub(83, "FC Barcelona", "BAR", "#A50044", 2.48, 0.96, 15, 58, 17, 42, 1, 'WWWWW', 91.4),
+            RMA: mkClub(86, "Real Madrid", "RMA", "#FEBE10", 2.24, 0.88, 15, 38, 13, 36, 2, 'WWWLW', 93.8),
+            ATM: mkClub(1068, "Atlético Madrid", "ATM", "#CB3524", 1.82, 0.82, 15, 30, 14, 34, 3, 'WLWWL', 86.5),
             BET: mkClub(244, "Real Betis", "BET", "#0BB363", 1.56, 1.15, 14, 21, 17, 27, 4, 'DWWDL', 77.4),
             SEV: mkClub(243, "Sevilla FC", "SEV", "#D41920", 1.36, 1.38, 14, 22, 22, 22, 5, 'WLDDW', 72.5),
-            RSO: mkClub(89, "Real Sociedad", "RSO", "#0067B1", 1.58, 1.38, 14, 25, 27, 22, 6, 'WLWLL', 75.2, G('optimized/w8tb1aeBfVZIj9tZXf7eZg')),
-            RAC: mkClub(3842, "Racing Santander", "RAC", "#009640", 1.38, 1.82, 14, 23, 33, 20, 7, 'WLWWW', 56.2),
+            RSO: mkClub(89, "Real Sociedad", "RSO", "#0067B1", 1.58, 1.38, 15, 25, 31, 22, 6, 'LWLLL', 75.2, G('optimized/w8tb1aeBfVZIj9tZXf7eZg')),
+            RAC: mkClub(87, "Racing Santander", "RAC", "#009640", 1.38, 1.82, 14, 23, 33, 20, 7, 'WLWWW', 56.2),
             ATH: mkClub(93, "Athletic Club", "ATH", "#EE2523", 1.44, 1.04, 13, 19, 15, 19, 8, 'WWDLW', 74.6),
             ALA: mkClub(96, "Deportivo Alavés", "ALA", "#0057A3", 1.32, 1.34, 14, 20, 19, 19, 9, 'DLDWW', 63.0),
             VIL: mkClub(102, "Villarreal CF", "VIL", "#FFE667", 1.54, 1.32, 14, 21, 19, 18, 10, 'WLWLW', 75.8),
@@ -495,7 +495,7 @@
         ['MW10','2026-11-07','EVE-COV 3:1 20:00 2026-11-06|LEE-TOT 1:0 12:30|ARS-HUL 1:0 15:00|FUL-NEW 1:1 15:00|NFO-MCI 3:1 17:30|BHA-BRE 2:0 14:00 2026-11-08|CRY-LIV 1:3 14:00 2026-11-08|IPS-BOU 1:2 14:00 2026-11-08|SUN-CHE 1:0 14:00 2026-11-08|MUN-AVL 4:4 16:30 2026-11-08'],
         ['MW11','2026-11-21','MCI-FUL 1:1 12:30|TOT-IPS 2:0 15:00|COV-CRY 3:2 15:00|AVL-SUN 0:0 15:00|BOU-NFO 2:0 15:00|CHE-LEE 1:4 15:00|NEW-ARS 2:2 17:30|HUL-BHA 2:0 14:00 2026-11-22|LIV-MUN 4:0 16:30 2026-11-22|BRE-EVE 4:0 20:00 2026-11-23'],
         ['MW12','2026-11-28','NFO-CHE 3:2 20:00 2026-11-27|LEE-COV 3:0 15:00|MUN-BRE 0:4 15:00|IPS-AVL 2:2 17:30|EVE-LIV 1:1 12:00 2026-11-29|BHA-NEW 0:1 14:05 2026-11-29|CRY-HUL 2:3 14:05 2026-11-29|SUN-TOT 0:2 14:05 2026-11-29|FUL-BOU 1:2 14:05 2026-11-29|ARS-MCI 2:2 16:30 2026-11-29'],
-        ['MW13','2026-12-02','COV-IPS - 20:00 2026-12-01|CHE-CRY - 19:30|HUL-NFO - 19:30|LIV-SUN - 19:30|MCI-LEE - 19:30|AVL-EVE - 20:15|BOU-BHA - 20:15|BRE-ARS - 20:15|NEW-MUN - 20:15|TOT-FUL - 20:00 2026-12-03'],
+        ['MW13','2026-12-02','COV-IPS 2:0 20:00 2026-12-01|CHE-CRY 2:1 19:30|HUL-NFO 1:1 19:30|LIV-SUN 2:1 19:30|MCI-LEE 2:0 19:30|AVL-EVE 2:1 20:15|BOU-BHA 0:0 20:15|BRE-ARS 1:1 20:15|NEW-MUN 2:1 20:15|TOT-FUL - 20:00 2026-12-03'],
         ['MW14','2026-12-05','CHE-LIV - 12:30|AVL-CRY - 15:00|BOU-HUL - 15:00|MUN-COV - 15:00|LEE-IPS - 15:00|NFO-BHA - 17:30|BRE-MCI - 20:00|EVE-FUL - 14:00 2026-12-06|NEW-SUN - 14:00 2026-12-06|TOT-ARS - 16:30 2026-12-06','15:00'],
         ['MW15','2026-12-12','FUL-BRE - 15:00|IPS-NEW - 15:00|LIV-LEE - 15:00|MCI-CHE - 17:30|ARS-BOU - 14:00 2026-12-13|BHA-EVE - 14:00 2026-12-13|SUN-NFO - 14:00 2026-12-13|COV-AVL - 16:30 2026-12-13|CRY-MUN - 19:00 2026-12-13|HUL-TOT - 20:00 2026-12-14','15:00'],
         ['MW16','2026-12-19','BRE-NEW - 12:30|BOU-COV - 15:00|LEE-FUL - 15:00|MCI-HUL - 15:00|LIV-TOT - 17:30|BHA-IPS - 14:00 2026-12-20|NFO-EVE - 14:00 2026-12-20|SUN-CRY - 14:00 2026-12-20|ARS-MUN - 16:30 2026-12-20|CHE-AVL - 20:00 2026-12-21','15:00'],
@@ -546,7 +546,7 @@
         ['MD20','2027-01-17','ATM-RSO|BET-DEP|CEL-VAL|BAR-ELC|GET-ATH|LEV-ESP|MAL-RMA|RAC-OSA|RAY-SEV|VIL-ALA','16:00'],
         ['MD21','2027-01-24','ALA-BAR|ATH-LEV|DEP-ATM|ELC-RAY|ESP-VIL|GET-OSA|RAC-CEL|RMA-BET|RSO-MAL|VAL-SEV','16:00'],
         ['MD22','2027-01-31','ATM-ESP|BET-ELC|CEL-GET|BAR-VAL|LEV-RSO|MAL-ALA|OSA-DEP|RAY-RMA|SEV-ATH|VIL-RAC','16:00'],
-        ['MD23','2027-02-07','RSO-RMA - 18:00 2026-12-02|BAR-ATM - 20:30 2026-12-02|ALA-CEL|ATH-OSA|BET-SEV|DEP-MAL|ELC-LEV|ESP-RAY|GET-VIL|VAL-RAC','16:00'],
+        ['MD23','2027-02-07','RSO-RMA 0:4 18:00 2026-12-02|BAR-ATM 2:1 20:30 2026-12-02|ALA-CEL|ATH-OSA|BET-SEV|DEP-MAL|ELC-LEV|ESP-RAY|GET-VIL|VAL-RAC','16:00'],
         ['MD24','2027-02-14','CEL-RAY|ELC-DEP|LEV-MAL|OSA-ATM|RAC-GET|RMA-ATH|RSO-BET|SEV-ESP|VAL-ALA|VIL-BAR','16:00'],
         ['MD25','2027-02-21','ALA-RAC|ATH-CEL|ATM-ELC|DEP-RSO|ESP-OSA|BAR-LEV|MAL-BET|RAY-GET|SEV-RMA|VIL-VAL','16:00'],
         ['MD26','2027-02-28','ATH-BAR|BET-VIL|CEL-ESP|GET-ALA|LEV-DEP|MAL-ATM|OSA-SEV|RAC-RAY|RMA-VAL|RSO-ELC','16:00'],
@@ -705,10 +705,11 @@
      * 3. AUTHORITATIVE FootballDB & ESPN INGESTION LAYER
      * ========================================================================= */
     const FootballDB = {
-        DB_VERSION: 'v76',
-        STORAGE_KEY: 'football_predictor_db_v76',
+        DB_VERSION: 'v77',
+        STORAGE_KEY: 'football_predictor_db_v77',
+        FORM_CACHE_TTL_MS: 12 * 3600 * 1000,
         SOURCE: 'external',
-        state: { version: 'v76', leagues: {} },
+        state: { version: 'v77', leagues: {} },
 
         makeCrestSvg: makeSvgCrest,
 
@@ -802,7 +803,7 @@
             const cfg = cfgs[lk];
             const tCopy = JSON.parse(JSON.stringify(seedTeams[lk]));
             const fCopy = JSON.parse(JSON.stringify(seedFixtures[lk]));
-            return {
+            const lg = {
                 teams: tCopy,
                 fixtures: fCopy,
                 standings: this.buildStandingsSnapshot(tCopy, cfg.phaseType, lk),
@@ -810,6 +811,9 @@
                 activeRound: this.resolveCurrentRoundFromFixtures(lk, fCopy),
                 lastSyncedAt: null
             };
+            // Populate accurate league 5-match form + hover tooltips directly from finished seed fixtures (0 API calls)
+            this.refreshFormsFromFixtures(lk, lg);
+            return lg;
         },
 
         save() {
@@ -923,13 +927,19 @@
                 if (matches.length < 5) return;
                 matches.sort((a, b) => (a.ts || 0) - (b.ts || 0));
                 const last5 = matches.slice(-5);
-                const newForm = last5.map(m => m.res);
-                const newDetails = last5.map(m => m.detail);
+                const latestTs = last5[last5.length - 1]?.ts || 0;
                 const prev = lg.teams[code];
                 if (!prev) return;
+                // Keep richer League+Cup form if it was already synced more recently than the latest league fixture
+                if (!extraMatchesByTeam && prev.formSyncedAt && Array.isArray(prev.formDetails) && prev.formDetails.length === 5 && prev.formSyncedAt >= latestTs) {
+                    return;
+                }
+                const newForm = last5.map(m => m.res);
+                const newDetails = last5.map(m => m.detail);
+                const changed = prev.form?.join('') !== newForm.join('') || !Array.isArray(prev.formDetails) || prev.formDetails.join('|') !== newDetails.join('|');
                 prev.form = newForm;
                 prev.formDetails = newDetails;
-                updated++;
+                if (changed) updated++;
             });
             return updated;
         },
@@ -942,6 +952,13 @@
             const targetTeams = lg.teams;
             const onProgress = typeof options.onProgress === 'function' ? options.onProgress : () => {};
             const includeForms = options.includeForms !== false;
+            const focusTeamCodes = Array.isArray(options.focusTeamCodes)
+                ? Array.from(new Set(options.focusTeamCodes.filter(c => c && targetTeams[c])))
+                : [];
+
+            const now = new Date();
+            const nowMs = now.getTime();
+            const formTtl = this.FORM_CACHE_TTL_MS || (12 * 3600 * 1000);
 
             const idToCode = {};
             const exactAbbrToCode = {};
@@ -1005,13 +1022,11 @@
             let formsUpdated = 0;
 
             try {
-                // 1. Fetch Live Standings & Current Scoreboard (includes season matchday calendar)
-                onProgress(`Syncing ${cfg.name} standings & matchday calendar...`);
+                // 1. Fetch Live Standings & Current Scoreboard (2 calls total; skip already-finished dates)
+                onProgress(`Syncing ${cfg.name} standings & live scoreboard...`);
                 const fmtYmd = (d) => `${d.getUTCFullYear()}${String(d.getUTCMonth() + 1).padStart(2, '0')}${String(d.getUTCDate()).padStart(2, '0')}`;
-                const now = new Date();
-                const nowMs = now.getTime();
                 const minWinMs = nowMs - 14 * 86400000;
-                const maxWinMs = nowMs + 14 * 86400000;
+                const maxWinMs = nowMs + 2 * 86400000;
 
                 const standingsUrl = `https://site.api.espn.com/apis/v2/sports/soccer/${cfg.espnSlug}/standings`;
                 const defaultSbUrl = `https://site.api.espn.com/apis/site/v2/sports/soccer/${cfg.espnSlug}/scoreboard`;
@@ -1031,19 +1046,27 @@
                     return results;
                 };
 
+                // Track previous played counts so we detect which clubs actually played a new match
+                const prevPlayedByCode = {};
+                Object.keys(targetTeams).forEach(c => { prevPlayedByCode[c] = Number(targetTeams[c].played || 0); });
+
                 const [stRes, defaultSb] = await Promise.all([
                     fetchJson(standingsUrl),
                     fetchJson(defaultSbUrl)
                 ]);
 
-                // 2. Apply Standings Snapshot FIRST (also auto-heals any drifted ESPN Team IDs)
+                // 2. Apply Standings Snapshot FIRST (also auto-heals drifted ESPN Team IDs)
+                const clubsWithNewPlayed = new Set();
                 const procStandings = (entries) => {
                     (entries || []).forEach(ent => {
                         const code = resolveTeamCode(ent.team);
                         if (!code || !targetTeams[code]) return;
                         const sm = {};
                         (ent.stats || []).forEach(s => { sm[s.name] = Number(s.value); });
-                        if (Number.isFinite(sm.gamesPlayed)) targetTeams[code].played = sm.gamesPlayed;
+                        if (Number.isFinite(sm.gamesPlayed)) {
+                            if (sm.gamesPlayed > (prevPlayedByCode[code] || 0)) clubsWithNewPlayed.add(code);
+                            targetTeams[code].played = sm.gamesPlayed;
+                        }
                         if (Number.isFinite(sm.pointsFor)) targetTeams[code].gf = sm.pointsFor;
                         if (Number.isFinite(sm.pointsAgainst)) targetTeams[code].ga = sm.pointsAgainst;
                         if (Number.isFinite(sm.points)) targetTeams[code].pts = sm.points;
@@ -1054,31 +1077,66 @@
                 if (stRes?.standings?.entries) procStandings(stRes.standings.entries);
                 (stRes?.children || []).forEach(ch => { if (ch.standings?.entries) procStandings(ch.standings.entries); });
 
-                // 3. Calendar-Guided Single-Date Scoreboard Harvesting (±14 Days)
-                // ESPN returns HTTP 400 on date-range queries (YYYYMMDD-YYYYMMDD), so we query exact single matchdays (YYYYMMDD)
-                const dateSet = new Set();
-                const addIfInWindow = (isoStr) => {
-                    if (!isoStr) return;
-                    const ms = new Date(isoStr).getTime();
-                    if (!isNaN(ms) && ms >= minWinMs && ms <= maxWinMs) {
-                        dateSet.add(fmtYmd(new Date(ms)));
+                // 3. Delta Single-Date Scoreboard Harvesting:
+                // Only query matchday dates where our DB still has unfinished matches (or standings advanced),
+                // skipping dates where every fixture in DB is already FT or already covered by defaultSb.
+                const defaultSbDates = new Set();
+                (defaultSb?.events || []).forEach(ev => {
+                    if (ev?.date) {
+                        const ms = new Date(ev.date).getTime();
+                        if (!isNaN(ms)) defaultSbDates.add(fmtYmd(new Date(ms)));
                     }
-                };
-                const espnCalendar = defaultSb?.leagues?.[0]?.calendar || [];
-                espnCalendar.forEach(d => addIfInWindow(typeof d === 'string' ? d : d?.startDate));
-                (lg.fixtures || []).forEach(f => addIfInWindow(f.utcIso));
-                dateSet.add(fmtYmd(now));
-                dateSet.add(fmtYmd(new Date(nowMs - 86400000)));
+                });
 
-                const targetDates = Array.from(dateSet).sort().slice(0, 16);
-                onProgress(`Syncing ${cfg.name} scores across ${targetDates.length} matchdays...`);
+                const unfinishedDates = new Set();
+                const ftCountByClub = {};
+                (lg.fixtures || []).forEach(f => {
+                    if (f.status === 'FT') {
+                        ftCountByClub[f.homeCode] = (ftCountByClub[f.homeCode] || 0) + 1;
+                        ftCountByClub[f.awayCode] = (ftCountByClub[f.awayCode] || 0) + 1;
+                        return;
+                    }
+                    if (!f.utcIso) return;
+                    const ms = new Date(f.utcIso).getTime();
+                    if (!isNaN(ms) && ms >= minWinMs && ms <= maxWinMs) {
+                        unfinishedDates.add(fmtYmd(new Date(ms)));
+                    }
+                });
 
-                const sbResponses = [
-                    defaultSb,
-                    ...(await runBatched(targetDates, 8, (ymd) =>
+                // Check if standings show any team played more games than our DB's recorded FT fixtures
+                const hasUnrecordedPlayed = Object.keys(targetTeams).some(c =>
+                    Number(targetTeams[c].played || 0) > (ftCountByClub[c] || 0)
+                );
+                if (hasUnrecordedPlayed) {
+                    const espnCalendar = defaultSb?.leagues?.[0]?.calendar || [];
+                    espnCalendar.forEach(d => {
+                        const iso = typeof d === 'string' ? d : d?.startDate;
+                        if (!iso) return;
+                        const ms = new Date(iso).getTime();
+                        if (!isNaN(ms) && ms >= minWinMs && ms <= nowMs) {
+                            const ymd = fmtYmd(new Date(ms));
+                            // Only add if that calendar date isn't already 100% FT in DB
+                            const dayFixtures = (lg.fixtures || []).filter(f => f.utcIso && fmtYmd(new Date(f.utcIso)) === ymd);
+                            const allFt = dayFixtures.length > 0 && dayFixtures.every(f => f.status === 'FT');
+                            if (!allFt) unfinishedDates.add(ymd);
+                        }
+                    });
+                }
+
+                // Skip dates already covered in defaultSb unless unfinished matches remain beyond defaultSb
+                const targetDates = Array.from(unfinishedDates)
+                    .filter(ymd => !defaultSbDates.has(ymd))
+                    .sort()
+                    .slice(0, 6);
+
+                const sbResponses = [defaultSb];
+                if (targetDates.length > 0) {
+                    onProgress(`Syncing ${cfg.name} scores across ${targetDates.length} unfinished matchday${targetDates.length > 1 ? 's' : ''}...`);
+                    const extraSbs = await runBatched(targetDates, 6, (ymd) =>
                         fetchJson(`https://site.api.espn.com/apis/site/v2/sports/soccer/${cfg.espnSlug}/scoreboard?dates=${ymd}`)
-                    ))
-                ];
+                    );
+                    sbResponses.push(...extraSbs);
+                }
 
                 // 4. Multi-Event Overlay Map (array per pair so older/cup ties never block current-season fixtures)
                 const harvestedOverlay = new Map();
@@ -1158,7 +1216,11 @@
                         f.hScore = ov.hScore;
                         f.aScore = ov.aScore;
                         delete f.statusNote;
-                        if (changed) scoresUpdated++;
+                        if (changed) {
+                            scoresUpdated++;
+                            clubsWithNewPlayed.add(f.homeCode);
+                            clubsWithNewPlayed.add(f.awayCode);
+                        }
                     } else if (ov.status === 'PPD' || ov.status === 'SUSP') {
                         if (f.status !== ov.status) scoresUpdated++;
                         f.status = ov.status;
@@ -1167,15 +1229,22 @@
                     }
                 });
 
-                // 6. Refresh 5-Match League + Cup Form & Tooltip Details
+                // 6. Refresh 5-Match Form (0-call local League form + On-Demand 2-Club Cup form cached 12h)
                 if (includeForms) {
-                    // First refresh from updated league fixtures (0 extra API calls)
+                    // Always update League form locally from finished fixtures in DB (0 API calls)
                     formsUpdated = this.refreshFormsFromFixtures(leagueKey, lg);
 
-                    // Then harvest all-competition (League + Domestic Cup + European) form via ESPN team schedules
-                    const teamCodes = Object.keys(targetTeams).filter(c => targetTeams[c]?.espnId);
-                    if (teamCodes.length > 0 && teamCodes.length <= 36) {
-                        onProgress(`Syncing ${cfg.name} League + Cup 5-match forms (${teamCodes.length} clubs)...`);
+                    // Only fetch all-competition (League + Cup) schedules for the 2 active matchup clubs
+                    // and only if their 12h cache is missing/stale or their played count increased (max 2 calls)
+                    const staleFocusTeams = focusTeamCodes.filter(code => {
+                        const t = targetTeams[code];
+                        if (!t?.espnId) return false;
+                        if (clubsWithNewPlayed.has(code)) return true;
+                        return !t.formSyncedAt || (nowMs - t.formSyncedAt) > formTtl;
+                    }).slice(0, 2);
+
+                    if (staleFocusTeams.length > 0) {
+                        onProgress(`Refreshing League + Cup form for ${staleFocusTeams.join(' & ')}...`);
                         const compLabelMap = {
                             'eng.1': 'PL', 'esp.1': 'LALIGA', 'ita.1': 'SERIEA', 'ger.1': 'BUND',
                             'eng.fa': 'FA CUP', 'eng.league_cup': 'EFL CUP', 'esp.copa_del_rey': 'COPA',
@@ -1185,14 +1254,14 @@
                         };
                         const skipFriendlyRe = /friendly|shield|super_?cup|emirates|gamper|audi|preseason|club\.friendly/i;
 
-                        const schedResults = await runBatched(teamCodes, 8, async (code) => {
+                        const schedResults = await Promise.all(staleFocusTeams.map(async (code) => {
                             const espnId = targetTeams[code].espnId;
                             const data = await fetchJson(`https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/${espnId}/schedule`);
                             return { code, espnId, events: data?.events || [] };
-                        });
+                        }));
 
-                        let liveFormsCount = 0;
                         schedResults.forEach(({ code, espnId, events }) => {
+                            targetTeams[code].formSyncedAt = nowMs;
                             if (!events.length) return;
                             const completed = [];
                             events.forEach(ev => {
@@ -1229,10 +1298,9 @@
                                 const last5 = completed.slice(-5);
                                 targetTeams[code].form = last5.map(m => m.res);
                                 targetTeams[code].formDetails = last5.map(m => m.detail);
-                                liveFormsCount++;
+                                formsUpdated++;
                             }
                         });
-                        if (liveFormsCount > 0) formsUpdated = liveFormsCount;
                     }
                 }
 

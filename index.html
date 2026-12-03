@@ -2295,8 +2295,12 @@
             setApiStatus(`Syncing ${LEAGUE_META[activeLeagueKey]?.name || activeLeagueKey} live standings, scores & forms...`, 'bg-amber-400');
 
             try {
+                const hCode = document.getElementById('homeTeamSelect')?.value;
+                const aCode = document.getElementById('awayTeamSelect')?.value;
+                const focusTeamCodes = [hCode, aCode].filter(Boolean);
                 const res = await DB.syncFromESPN(activeLeagueKey, true, {
                     includeForms: true,
+                    focusTeamCodes,
                     onProgress: (m) => setApiStatus(m, 'bg-amber-400')
                 });
                 if (res && !res.error) {
