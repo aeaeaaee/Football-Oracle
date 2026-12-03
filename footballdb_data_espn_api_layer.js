@@ -162,7 +162,7 @@
     const SAFE_ABBR_ALIASES = {
         OM: 'MAR', OL: 'LYO', SLB: 'BEN', B04: 'LEV', BJK: 'BES', PLZ: 'VIK',
         SRFC: 'REN', RUSG: 'USG', BVB: 'DOR', FCB: 'BAY', MNC: 'MCI', MANC: 'MCI',
-        MANU: 'MUN', NOT: 'NFO', NOTT: 'NFO', THS: 'TOT', SPUR: 'TOT', RSOC: 'RSO',
+        MAN: 'MUN', MANU: 'MUN', NOT: 'NFO', NOTT: 'NFO', THS: 'TOT', SPUR: 'TOT', RSOC: 'RSO',
         SOC: 'RSO', FCU: 'UNB', RBSB: 'RBS', SALZ: 'RBS', STG: 'STU', SOFI: 'LVS',
         LEVS: 'LVS', FERE: 'FER', DINA: 'DIN', OMON: 'OMO', TORR: 'TOR', JAGI: 'JAG',
         HAPO: 'HBS', LECH: 'LEC', ARAR: 'ARA', LILL: 'LIL', BODO: 'BOD', SHAK: 'SHK',
@@ -1005,35 +1005,38 @@
             let formsUpdated = 0;
 
             try {
-                // 1. Standings + Tight 7-Day Scoreboard Windows (±14 Days Total — prevents busy-week truncation)
-                onProgress(`Syncing ${cfg.name} standings & ±14-day match scores...`);
+                // 1. Fetch Live Standings & Current Scoreboard (includes season matchday calendar)
+                onProgress(`Syncing ${cfg.name} standings & matchday calendar...`);
                 const fmtYmd = (d) => `${d.getUTCFullYear()}${String(d.getUTCMonth() + 1).padStart(2, '0')}${String(d.getUTCDate()).padStart(2, '0')}`;
                 const now = new Date();
-                const past14 = new Date(now.getTime() - 14 * 86400000);
-                const past7 = new Date(now.getTime() - 7 * 86400000);
-                const next7 = new Date(now.getTime() + 7 * 86400000);
-                const next14 = new Date(now.getTime() + 14 * 86400000);
+                const nowMs = now.getTime();
+                const minWinMs = nowMs - 14 * 86400000;
+                const maxWinMs = nowMs + 14 * 86400000;
 
                 const standingsUrl = `https://site.api.espn.com/apis/v2/sports/soccer/${cfg.espnSlug}/standings`;
-                const sbUrls = [
-                    `https://site.api.espn.com/apis/site/v2/sports/soccer/${cfg.espnSlug}/scoreboard?limit=150`,
-                    `https://site.api.espn.com/apis/site/v2/sports/soccer/${cfg.espnSlug}/scoreboard?dates=${fmtYmd(past7)}-${fmtYmd(now)}&limit=150`,
-                    `https://site.api.espn.com/apis/site/v2/sports/soccer/${cfg.espnSlug}/scoreboard?dates=${fmtYmd(past14)}-${fmtYmd(past7)}&limit=150`,
-                    `https://site.api.espn.com/apis/site/v2/sports/soccer/${cfg.espnSlug}/scoreboard?dates=${fmtYmd(now)}-${fmtYmd(next7)}&limit=150`,
-                    `https://site.api.espn.com/apis/site/v2/sports/soccer/${cfg.espnSlug}/scoreboard?dates=${fmtYmd(next7)}-${fmtYmd(next14)}&limit=150`
-                ];
+                const defaultSbUrl = `https://site.api.espn.com/apis/site/v2/sports/soccer/${cfg.espnSlug}/scoreboard`;
 
                 const fetchJson = (u) => {
                     apiCalls++;
                     return fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
                 };
 
-                const [stRes, ...sbResponses] = await Promise.all([
+                const runBatched = async (items, batchSize, worker) => {
+                    const results = [];
+                    for (let i = 0; i < items.length; i += batchSize) {
+                        const slice = items.slice(i, i + batchSize);
+                        const chunk = await Promise.all(slice.map(worker));
+                        results.push(...chunk);
+                    }
+                    return results;
+                };
+
+                const [stRes, defaultSb] = await Promise.all([
                     fetchJson(standingsUrl),
-                    ...sbUrls.map(fetchJson)
+                    fetchJson(defaultSbUrl)
                 ]);
 
-                // 2. Apply Standings Snapshot
+                // 2. Apply Standings Snapshot FIRST (also auto-heals any drifted ESPN Team IDs)
                 const procStandings = (entries) => {
                     (entries || []).forEach(ent => {
                         const code = resolveTeamCode(ent.team);
@@ -1051,7 +1054,33 @@
                 if (stRes?.standings?.entries) procStandings(stRes.standings.entries);
                 (stRes?.children || []).forEach(ch => { if (ch.standings?.entries) procStandings(ch.standings.entries); });
 
-                // 3. Multi-Event Overlay Map (array per pair so older/cup ties never block current-season fixtures)
+                // 3. Calendar-Guided Single-Date Scoreboard Harvesting (±14 Days)
+                // ESPN returns HTTP 400 on date-range queries (YYYYMMDD-YYYYMMDD), so we query exact single matchdays (YYYYMMDD)
+                const dateSet = new Set();
+                const addIfInWindow = (isoStr) => {
+                    if (!isoStr) return;
+                    const ms = new Date(isoStr).getTime();
+                    if (!isNaN(ms) && ms >= minWinMs && ms <= maxWinMs) {
+                        dateSet.add(fmtYmd(new Date(ms)));
+                    }
+                };
+                const espnCalendar = defaultSb?.leagues?.[0]?.calendar || [];
+                espnCalendar.forEach(d => addIfInWindow(typeof d === 'string' ? d : d?.startDate));
+                (lg.fixtures || []).forEach(f => addIfInWindow(f.utcIso));
+                dateSet.add(fmtYmd(now));
+                dateSet.add(fmtYmd(new Date(nowMs - 86400000)));
+
+                const targetDates = Array.from(dateSet).sort().slice(0, 16);
+                onProgress(`Syncing ${cfg.name} scores across ${targetDates.length} matchdays...`);
+
+                const sbResponses = [
+                    defaultSb,
+                    ...(await runBatched(targetDates, 8, (ymd) =>
+                        fetchJson(`https://site.api.espn.com/apis/site/v2/sports/soccer/${cfg.espnSlug}/scoreboard?dates=${ymd}`)
+                    ))
+                ];
+
+                // 4. Multi-Event Overlay Map (array per pair so older/cup ties never block current-season fixtures)
                 const harvestedOverlay = new Map();
                 const harvestEventIntoOverlay = (ev) => {
                     const comp = ev?.competitions?.[0];
@@ -1098,7 +1127,7 @@
                     (data?.events || []).forEach(harvestEventIntoOverlay);
                 });
 
-                // 4. Overlay Live & Completed Scores onto Season Fixtures (Date-Matched within ±28 Days)
+                // 5. Overlay Live & Completed Scores onto Season Fixtures (Date-Matched within ±28 Days)
                 harvestedCount = Array.from(harvestedOverlay.values()).reduce((sum, arr) => sum + arr.length, 0);
                 (lg.fixtures || []).forEach(f => {
                     const candidates = harvestedOverlay.get(`${f.homeCode}-${f.awayCode}`);
@@ -1138,49 +1167,73 @@
                     }
                 });
 
-                // 5. Refresh 5-Match League + Cup Form & Tooltip Details
+                // 6. Refresh 5-Match League + Cup Form & Tooltip Details
                 if (includeForms) {
-                    const cupMatchesByTeam = new Map();
-                    const cupSlugs = Array.isArray(cfg.cupSlugs) ? cfg.cupSlugs : [];
-                    if (cupSlugs.length > 0) {
-                        onProgress(`Syncing ${cfg.name} recent cup results for 5-match form...`);
-                        const past28 = new Date(now.getTime() - 28 * 86400000);
-                        const cupResponses = await Promise.all(
-                            cupSlugs.map(slug =>
-                                fetchJson(`https://site.api.espn.com/apis/site/v2/sports/soccer/${slug}/scoreboard?dates=${fmtYmd(past28)}-${fmtYmd(now)}&limit=100`)
-                                    .then(data => ({ slug, data }))
-                            )
-                        );
-                        cupResponses.forEach(({ slug, data }) => {
-                            const tag = slug.split('.').pop().toUpperCase().slice(0, 6);
-                            (data?.events || []).forEach(ev => {
+                    // First refresh from updated league fixtures (0 extra API calls)
+                    formsUpdated = this.refreshFormsFromFixtures(leagueKey, lg);
+
+                    // Then harvest all-competition (League + Domestic Cup + European) form via ESPN team schedules
+                    const teamCodes = Object.keys(targetTeams).filter(c => targetTeams[c]?.espnId);
+                    if (teamCodes.length > 0 && teamCodes.length <= 36) {
+                        onProgress(`Syncing ${cfg.name} League + Cup 5-match forms (${teamCodes.length} clubs)...`);
+                        const compLabelMap = {
+                            'eng.1': 'PL', 'esp.1': 'LALIGA', 'ita.1': 'SERIEA', 'ger.1': 'BUND',
+                            'eng.fa': 'FA CUP', 'eng.league_cup': 'EFL CUP', 'esp.copa_del_rey': 'COPA',
+                            'ita.coppa_italia': 'COPPA', 'ger.dfb_pokal': 'POKAL',
+                            'uefa.champions': 'UCL', 'uefa.europa': 'UEL', 'uefa.europa.conf': 'UECL',
+                            'uefa.nations': 'UNL'
+                        };
+                        const skipFriendlyRe = /friendly|shield|super_?cup|emirates|gamper|audi|preseason|club\.friendly/i;
+
+                        const schedResults = await runBatched(teamCodes, 8, async (code) => {
+                            const espnId = targetTeams[code].espnId;
+                            const data = await fetchJson(`https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/${espnId}/schedule`);
+                            return { code, espnId, events: data?.events || [] };
+                        });
+
+                        let liveFormsCount = 0;
+                        schedResults.forEach(({ code, espnId, events }) => {
+                            if (!events.length) return;
+                            const completed = [];
+                            events.forEach(ev => {
+                                const lgSlug = String(ev.league?.slug || '');
+                                const lgName = String(ev.league?.name || ev.league?.abbreviation || '');
+                                if (skipFriendlyRe.test(`${lgSlug} ${lgName}`)) return;
                                 const comp = ev?.competitions?.[0];
                                 const stType = comp?.status?.type || ev.status?.type || {};
+                                const rawSt = `${stType.name || ''} ${stType.description || ''} ${stType.shortDetail || ''}`;
+                                if (/postponed|ppd|suspended|susp|cancel/i.test(rawSt)) return;
                                 if (!(Boolean(stType.completed) || stType.state === 'post')) return;
-                                const homeComp = comp?.competitors?.find(c => c.homeAway === 'home');
-                                const awayComp = comp?.competitors?.find(c => c.homeAway === 'away');
-                                const hScore = parseScoreSafe(homeComp?.score);
-                                const aScore = parseScoreSafe(awayComp?.score);
-                                if (hScore === undefined || aScore === undefined) return;
+                                const competitors = comp?.competitors || [];
+                                const ourSide = competitors.find(c => String(c.team?.id) === String(espnId))
+                                    || competitors.find(c => resolveTeamCode(c.team) === code);
+                                const oppSide = competitors.find(c => c !== ourSide);
+                                if (!ourSide || !oppSide) return;
+                                const ourScore = parseScoreSafe(ourSide.score);
+                                const oppScore = parseScoreSafe(oppSide.score);
+                                if (ourScore === undefined || oppScore === undefined) return;
                                 const ts = ev.date ? new Date(ev.date).getTime() : 0;
-                                const hCode = resolveTeamCode(homeComp?.team);
-                                const aCode = resolveTeamCode(awayComp?.team);
-                                const hOpp = awayComp?.team?.abbreviation || awayComp?.team?.shortDisplayName || 'OPP';
-                                const aOpp = homeComp?.team?.abbreviation || homeComp?.team?.shortDisplayName || 'OPP';
-                                if (hCode) {
-                                    const res = hScore > aScore ? 'W' : (hScore < aScore ? 'L' : 'D');
-                                    if (!cupMatchesByTeam.has(hCode)) cupMatchesByTeam.set(hCode, []);
-                                    cupMatchesByTeam.get(hCode).push({ ts, res, detail: `${tag}: ${res} ${hScore}-${aScore} vs ${hOpp} (H)` });
-                                }
-                                if (aCode) {
-                                    const res = aScore > hScore ? 'W' : (aScore < hScore ? 'L' : 'D');
-                                    if (!cupMatchesByTeam.has(aCode)) cupMatchesByTeam.set(aCode, []);
-                                    cupMatchesByTeam.get(aCode).push({ ts, res, detail: `${tag}: ${res} ${aScore}-${hScore} @ ${aOpp} (A)` });
-                                }
+                                const res = ourScore > oppScore ? 'W' : (ourScore < oppScore ? 'L' : 'D');
+                                const tag = compLabelMap[lgSlug] || (ev.league?.abbreviation || lgSlug.split('.').pop() || 'MATCH').toUpperCase().slice(0, 7);
+                                const oppAbbr = oppSide.team?.abbreviation || oppSide.team?.shortDisplayName || 'OPP';
+                                const ha = ourSide.homeAway === 'home' ? 'vs' : '@';
+                                const haTag = ourSide.homeAway === 'home' ? 'H' : 'A';
+                                completed.push({
+                                    ts,
+                                    res,
+                                    detail: `${tag}: ${res} ${ourScore}-${oppScore} ${ha} ${oppAbbr} (${haTag})`
+                                });
                             });
+                            if (completed.length >= 5) {
+                                completed.sort((a, b) => a.ts - b.ts);
+                                const last5 = completed.slice(-5);
+                                targetTeams[code].form = last5.map(m => m.res);
+                                targetTeams[code].formDetails = last5.map(m => m.detail);
+                                liveFormsCount++;
+                            }
                         });
+                        if (liveFormsCount > 0) formsUpdated = liveFormsCount;
                     }
-                    formsUpdated = this.refreshFormsFromFixtures(leagueKey, lg, cupMatchesByTeam);
                 }
 
                 lg.standings = this.buildStandingsSnapshot(targetTeams, cfg.phaseType || 'LEAGUE', leagueKey);
