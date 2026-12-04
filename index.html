@@ -2294,6 +2294,12 @@
             setApiStatus(`Syncing ${LEAGUE_META[activeLeagueKey]?.name || activeLeagueKey} live standings, scores & forms...`, 'bg-amber-400');
 
             try {
+                const prevLg = DB.getLeague(activeLeagueKey);
+                const prevActiveRound = (prevLg && typeof DB.resolveCurrentRoundFromFixtures === 'function')
+                    ? DB.resolveCurrentRoundFromFixtures(activeLeagueKey, prevLg.fixtures)
+                    : prevLg?.activeRound;
+                const wasViewingCurrent = !currentRoundFilter || currentRoundFilter === prevActiveRound;
+
                 const hCode = document.getElementById('homeTeamSelect')?.value;
                 const aCode = document.getElementById('awayTeamSelect')?.value;
                 const focusTeamCodes = [hCode, aCode].filter(Boolean);
@@ -2303,11 +2309,25 @@
                     onProgress: (m) => setApiStatus(m, 'bg-amber-400')
                 });
                 if (res && !res.error) {
-                    populateRoundFilterDropdown(false);
-                    onTeamSelect(false);
+                    const roundAdvanced = Boolean(wasViewingCurrent && res.activeRound && res.activeRound !== prevActiveRound);
+                    populateRoundFilterDropdown(roundAdvanced);
+                    renderTeamCustomDropdown('home', '');
+                    renderTeamCustomDropdown('away', '');
+                    if (roundAdvanced) {
+                        const nextFixes = getFilteredRoundFixtures();
+                        const firstNext = nextFixes.find(f => f.status !== 'FT') || nextFixes[0];
+                        if (firstNext) {
+                            selectQuickPressMatch(firstNext.homeCode, firstNext.awayCode, firstNext.round);
+                        } else {
+                            onTeamSelect(false);
+                        }
+                    } else {
+                        onTeamSelect(false);
+                    }
                     renderStandingsTables();
                     const healTxt = res.healedIdsCount ? ` • ${res.healedIdsCount} ESPN IDs auto-healed` : '';
-                    setApiStatus(`Live Sync Complete (${res.apiCalls || 0} calls • ${res.scoresUpdated || 0} score updates • ${res.formsUpdated || 0} forms refreshed${healTxt}).`, 'bg-[#00ff85]');
+                    const jumpTxt = roundAdvanced ? ` • Advanced to ${res.activeRound}` : '';
+                    setApiStatus(`Live Sync Complete (${res.apiCalls || 0} calls • ${res.scoresUpdated || 0} score updates • ${res.formsUpdated || 0} forms refreshed${healTxt}${jumpTxt}).`, 'bg-[#00ff85]');
                 } else {
                     setApiStatus(`ESPN Sync Warning: ${res?.error || 'Network unavailable'} — using verified FootballDB.`, 'bg-amber-400');
                 }
