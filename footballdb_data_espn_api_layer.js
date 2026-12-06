@@ -1067,22 +1067,40 @@
                     fetchJson(defaultSbUrl)
                 ]);
 
-                // 2. Apply Standings Snapshot FIRST (also auto-heals drifted ESPN Team IDs)
+                // 2. Apply Standings Snapshot FIRST (also auto-heals drifted ESPN Team IDs & recalibrates xG/xGA)
                 const clubsWithNewPlayed = new Set();
+                const kShrink = Number(cfg.shrinkageK || 10);
                 const procStandings = (entries) => {
                     (entries || []).forEach(ent => {
                         const code = resolveTeamCode(ent.team);
                         if (!code || !targetTeams[code]) return;
+                        const t = targetTeams[code];
                         const sm = {};
                         (ent.stats || []).forEach(s => { sm[s.name] = Number(s.value); });
                         if (Number.isFinite(sm.gamesPlayed)) {
                             if (sm.gamesPlayed > (prevPlayedByCode[code] || 0)) clubsWithNewPlayed.add(code);
-                            targetTeams[code].played = sm.gamesPlayed;
+                            t.played = sm.gamesPlayed;
                         }
-                        if (Number.isFinite(sm.pointsFor)) targetTeams[code].gf = sm.pointsFor;
-                        if (Number.isFinite(sm.pointsAgainst)) targetTeams[code].ga = sm.pointsAgainst;
-                        if (Number.isFinite(sm.points)) targetTeams[code].pts = sm.points;
-                        targetTeams[code].gd = targetTeams[code].gf - targetTeams[code].ga;
+                        if (Number.isFinite(sm.pointsFor)) t.gf = sm.pointsFor;
+                        if (Number.isFinite(sm.pointsAgainst)) t.ga = sm.pointsAgainst;
+                        if (Number.isFinite(sm.points)) t.pts = sm.points;
+                        t.gd = t.gf - t.ga;
+
+                        // Empirical Bayes xG/xGA update anchored to immutable baseXg/baseXga (idempotent across repeated syncs)
+                        const baseXg = Number(t.baseXg ?? t.xg ?? cfg.muLeague ?? 1.38);
+                        const baseXga = Number(t.baseXga ?? t.xga ?? cfg.muLeague ?? 1.38);
+                        t.baseXg = baseXg;
+                        t.baseXga = baseXga;
+                        if (t.played > 0 && Number.isFinite(t.gf) && Number.isFinite(t.ga)) {
+                            const blendedXg = (baseXg * kShrink + t.gf) / (kShrink + t.played);
+                            const blendedXga = (baseXga * kShrink + t.ga) / (kShrink + t.played);
+                            t.xg = Number(Math.min(3.8, Math.max(0.45, blendedXg)).toFixed(2));
+                            t.xga = Number(Math.min(3.5, Math.max(0.45, blendedXga)).toFixed(2));
+                            t.shots = Math.max(8, Math.round(t.xg * 8.2));
+                            t.sot = Math.max(3, Math.round(t.xg * 3.1));
+                            t.bigChances = Math.max(1, Math.round(t.xg * 1.5));
+                            t.poss = Math.min(68, Math.max(40, Math.round(47 + (t.xg - t.xga) * 9)));
+                        }
                         standingsUpdated = true;
                     });
                 };

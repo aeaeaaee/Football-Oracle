@@ -261,9 +261,9 @@
                     </div>
 
                     <div class="flex flex-wrap items-center gap-3">
-                        <label class="inline-flex items-center gap-2 cursor-pointer select-none text-gray-200 font-semibold" title="Applies +10% Home Attack / -5% Away Attack venue edge">
+                        <label class="inline-flex items-center gap-2 cursor-pointer select-none text-gray-200 font-semibold" title="Applies +11% Home Attack / -10% Away Attack venue edge">
                             <input id="homeAdvToggle" type="checkbox" checked onchange="calculatePoissonAndRender()" class="accent-[#00ff85] w-4 h-4 rounded cursor-pointer" />
-                            <span>Home Advantage (+10% / -5%)</span>
+                            <span>Home Advantage (+11% / -10%)</span>
                         </label>
                         <label id="bookmakerCalLabel" class="hidden inline-flex items-center gap-2 cursor-pointer select-none text-purple-200 font-semibold" title="Applies UEFA Association + Club Coefficients &amp; Elo priors exclusively to UCL, UEL &amp; UNL matches">
                             <input id="bookmakerCalToggle" type="checkbox" checked onchange="calculatePoissonAndRender()" class="accent-[#00ff85] w-4 h-4 rounded cursor-pointer" />
@@ -307,10 +307,6 @@
                                 <div class="flex justify-between text-[11px] mb-0.5"><span class="text-gray-400">Big Chances</span><span id="valHomeBc" class="font-bold text-white">2</span></div>
                                 <input id="sliderHomeBc" type="range" min="0" max="8" step="1" value="2" oninput="updateFromSliders()" class="w-full" />
                             </div>
-                            <div>
-                                <div class="flex justify-between text-[11px] mb-0.5"><span class="text-gray-400">Possession %</span><span id="valHomePoss" class="font-bold text-white">54%</span></div>
-                                <input id="sliderHomePoss" type="range" min="25" max="80" step="1" value="54" oninput="updateFromSliders()" class="w-full" />
-                            </div>
                         </div>
 
                         <div class="rounded-xl bg-[#0b0f1b]/90 border border-cyan-500/25 p-3 space-y-2.5">
@@ -334,10 +330,6 @@
                             <div>
                                 <div class="flex justify-between text-[11px] mb-0.5"><span class="text-gray-400">Big Chances</span><span id="valAwayBc" class="font-bold text-white">2</span></div>
                                 <input id="sliderAwayBc" type="range" min="0" max="8" step="1" value="2" oninput="updateFromSliders()" class="w-full" />
-                            </div>
-                            <div>
-                                <div class="flex justify-between text-[11px] mb-0.5"><span class="text-gray-400">Possession %</span><span id="valAwayPoss" class="font-bold text-white">46%</span></div>
-                                <input id="sliderAwayPoss" type="range" min="25" max="80" step="1" value="46" oninput="updateFromSliders()" class="w-full" />
                             </div>
                         </div>
                     </div>
@@ -1933,14 +1925,12 @@
             setVal('sliderHomeShots', ht.shots || 13);
             setVal('sliderHomeSot', ht.sot || 5);
             setVal('sliderHomeBc', ht.bigChances || 2);
-            setVal('sliderHomePoss', ht.poss || 52);
 
             setVal('sliderAwayXg', Number(at.xg || 1.2).toFixed(2));
             setVal('sliderAwayXga', Number(at.xga || 1.3).toFixed(2));
             setVal('sliderAwayShots', at.shots || 11);
             setVal('sliderAwaySot', at.sot || 4);
             setVal('sliderAwayBc', at.bigChances || 2);
-            setVal('sliderAwayPoss', at.poss || 48);
 
             syncSliderLabels();
             if (recalc) calculatePoissonAndRender();
@@ -1953,14 +1943,12 @@
             document.getElementById('valHomeShots').textContent = g('sliderHomeShots');
             document.getElementById('valHomeSot').textContent = g('sliderHomeSot');
             document.getElementById('valHomeBc').textContent = g('sliderHomeBc');
-            document.getElementById('valHomePoss').textContent = `${g('sliderHomePoss')}%`;
 
             document.getElementById('valAwayXg').textContent = Number(g('sliderAwayXg')).toFixed(2);
             document.getElementById('valAwayXga').textContent = Number(g('sliderAwayXga')).toFixed(2);
             document.getElementById('valAwayShots').textContent = g('sliderAwayShots');
             document.getElementById('valAwaySot').textContent = g('sliderAwaySot');
             document.getElementById('valAwayBc').textContent = g('sliderAwayBc');
-            document.getElementById('valAwayPoss').textContent = `${g('sliderAwayPoss')}%`;
         }
 
         function updateFromSliders() {
@@ -2034,9 +2022,9 @@
             const aXg = n('sliderAwayXg'), aXga = n('sliderAwayXga');
             const aShots = n('sliderAwayShots'), aSot = n('sliderAwaySot'), aBc = n('sliderAwayBc');
 
-            // Recalibrated Shot-Quality weights (aligned to 1.00x xG without +36% inflation)
-            const hShotExp = Math.max(0, hShots - hSot) * 0.025 + hSot * 0.18 + hBc * 0.18;
-            const aShotExp = Math.max(0, aShots - aSot) * 0.025 + aSot * 0.18 + aBc * 0.18;
+            // Normalized Shot-Quality weights (calibrated to 1.000x xG on default club profiles)
+            const hShotExp = Math.max(0, hShots - hSot) * 0.026 + hSot * 0.188 + hBc * 0.190;
+            const aShotExp = Math.max(0, aShots - aSot) * 0.026 + aSot * 0.188 + aBc * 0.190;
 
             let attH = hXg * 0.60 + hShotExp * 0.40;
             let attA = aXg * 0.60 + aShotExp * 0.40;
@@ -2045,8 +2033,8 @@
 
             const muLeague = lg.muLeague || meta.muLeague || 1.38;
             const homeAdvOn = document.getElementById('homeAdvToggle')?.checked !== false;
-            const hAdv = homeAdvOn ? 1.10 : 1.00;
-            const aAdv = homeAdvOn ? 0.95 : 1.00;
+            const hAdv = homeAdvOn ? 1.11 : 1.00;
+            const aAdv = homeAdvOn ? 0.90 : 1.00;
 
             const hFormMult = calcFormMultiplier(customHomeForm);
             const aFormMult = calcFormMultiplier(customAwayForm);
@@ -2074,8 +2062,8 @@
                 const priorAttA = muLeague * Math.exp(priorSlope * (calA - avgR));
                 const priorDefA = muLeague * Math.exp(-priorSlope * (calA - avgR));
 
-                const defHShot = Math.max(0, (ht.shots || 12) - (ht.sot || 4)) * 0.025 + (ht.sot || 4) * 0.18 + (ht.bigChances || 2) * 0.18;
-                const defAShot = Math.max(0, (at.shots || 12) - (at.sot || 4)) * 0.025 + (at.sot || 4) * 0.18 + (at.bigChances || 2) * 0.18;
+                const defHShot = Math.max(0, (ht.shots || 12) - (ht.sot || 4)) * 0.026 + (ht.sot || 4) * 0.188 + (ht.bigChances || 2) * 0.190;
+                const defAShot = Math.max(0, (at.shots || 12) - (at.sot || 4)) * 0.026 + (at.sot || 4) * 0.188 + (at.bigChances || 2) * 0.190;
                 const defAttH = modelMode === 'xg' ? Number(ht.xg || 1.4) : (modelMode === 'shots' ? defHShot : Number(ht.xg || 1.4) * 0.60 + defHShot * 0.40);
                 const defAttA = modelMode === 'xg' ? Number(at.xg || 1.2) : (modelMode === 'shots' ? defAShot : Number(at.xg || 1.2) * 0.60 + defAShot * 0.40);
 
