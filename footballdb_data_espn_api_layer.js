@@ -708,6 +708,8 @@
         DB_VERSION: 'v77',
         STORAGE_KEY: 'football_predictor_db_v77',
         FORM_CACHE_TTL_MS: 12 * 3600 * 1000,
+        AUTO_CHECK_TTL_MS: 5 * 60 * 1000,
+        _autoCheckCache: {},
         SOURCE: 'external',
         state: { version: 'v77', leagues: {} },
 
@@ -1067,22 +1069,40 @@
                     fetchJson(defaultSbUrl)
                 ]);
 
-                // 2. Apply Standings Snapshot FIRST (also auto-heals drifted ESPN Team IDs)
+                // 2. Apply Standings Snapshot FIRST (also auto-heals drifted ESPN Team IDs & recalibrates xG/xGA)
                 const clubsWithNewPlayed = new Set();
+                const kShrink = Number(cfg.shrinkageK || 10);
                 const procStandings = (entries) => {
                     (entries || []).forEach(ent => {
                         const code = resolveTeamCode(ent.team);
                         if (!code || !targetTeams[code]) return;
+                        const t = targetTeams[code];
                         const sm = {};
                         (ent.stats || []).forEach(s => { sm[s.name] = Number(s.value); });
                         if (Number.isFinite(sm.gamesPlayed)) {
                             if (sm.gamesPlayed > (prevPlayedByCode[code] || 0)) clubsWithNewPlayed.add(code);
-                            targetTeams[code].played = sm.gamesPlayed;
+                            t.played = sm.gamesPlayed;
                         }
-                        if (Number.isFinite(sm.pointsFor)) targetTeams[code].gf = sm.pointsFor;
-                        if (Number.isFinite(sm.pointsAgainst)) targetTeams[code].ga = sm.pointsAgainst;
-                        if (Number.isFinite(sm.points)) targetTeams[code].pts = sm.points;
-                        targetTeams[code].gd = targetTeams[code].gf - targetTeams[code].ga;
+                        if (Number.isFinite(sm.pointsFor)) t.gf = sm.pointsFor;
+                        if (Number.isFinite(sm.pointsAgainst)) t.ga = sm.pointsAgainst;
+                        if (Number.isFinite(sm.points)) t.pts = sm.points;
+                        t.gd = t.gf - t.ga;
+
+                        // Empirical Bayes xG/xGA update anchored to immutable baseXg/baseXga (idempotent across repeated syncs)
+                        const baseXg = Number(t.baseXg ?? t.xg ?? cfg.muLeague ?? 1.38);
+                        const baseXga = Number(t.baseXga ?? t.xga ?? cfg.muLeague ?? 1.38);
+                        t.baseXg = baseXg;
+                        t.baseXga = baseXga;
+                        if (t.played > 0 && Number.isFinite(t.gf) && Number.isFinite(t.ga)) {
+                            const blendedXg = (baseXg * kShrink + t.gf) / (kShrink + t.played);
+                            const blendedXga = (baseXga * kShrink + t.ga) / (kShrink + t.played);
+                            t.xg = Number(Math.min(3.8, Math.max(0.45, blendedXg)).toFixed(2));
+                            t.xga = Number(Math.min(3.5, Math.max(0.45, blendedXga)).toFixed(2));
+                            t.shots = Math.max(8, Math.round(t.xg * 8.2));
+                            t.sot = Math.max(3, Math.round(t.xg * 3.1));
+                            t.bigChances = Math.max(1, Math.round(t.xg * 1.5));
+                            t.poss = Math.min(68, Math.max(40, Math.round(47 + (t.xg - t.xga) * 9)));
+                        }
                         standingsUpdated = true;
                     });
                 };
@@ -1332,6 +1352,206 @@
                 };
             } catch (err) {
                 return { error: err?.message || 'ESPN fetch failed', apiCalls };
+            }
+        },
+
+        // Lightweight DB-First Auto-Recorder: called on League/Round dropdown changes (and init).
+        // Makes 0 API calls unless the selected round has overdue unfinished fixtures past full-time (~115m after kickoff).
+        async syncOverdueRoundFixtures(leagueKey, roundCode) {
+            const cfg = cfgs[leagueKey];
+            const lg = this.getLeague(leagueKey);
+            if (!cfg || !lg || !roundCode) return { skipped: true, apiCalls: 0, scoresUpdated: 0 };
+
+            const nowMs = Date.now();
+            const ttlMs = this.AUTO_CHECK_TTL_MS || (5 * 60 * 1000);
+            const fmtYmd = (d) => `${d.getUTCFullYear()}${String(d.getUTCMonth() + 1).padStart(2, '0')}${String(d.getUTCDate()).padStart(2, '0')}`;
+            const roundFixes = this.getRoundFixtures(leagueKey, roundCode);
+
+            const overdueDateSet = new Set();
+            roundFixes.forEach(f => {
+                if (f.status === 'FT') return;
+                const st = String(f.status || '').toUpperCase();
+                if (st === 'PPD' || st === 'POSTPONED' || st === 'SUSP') return;
+                if (!f.utcIso) return;
+                const kickMs = new Date(f.utcIso).getTime();
+                if (isNaN(kickMs)) return;
+                // Only check matches whose full-time window (~115 min after kickoff) has already passed
+                if (kickMs + 115 * 60 * 1000 <= nowMs) {
+                    const ymd = fmtYmd(new Date(kickMs));
+                    const cacheKey = `${leagueKey}:${ymd}`;
+                    if (!this._autoCheckCache[cacheKey] || (nowMs - this._autoCheckCache[cacheKey]) > ttlMs) {
+                        overdueDateSet.add(ymd);
+                    }
+                }
+            });
+
+            const targetDates = Array.from(overdueDateSet).sort().slice(0, 4);
+            if (targetDates.length === 0) {
+                return { skipped: true, apiCalls: 0, scoresUpdated: 0, activeRound: lg.activeRound };
+            }
+
+            // Mark checked immediately to avoid duplicate fetches on rapid dropdown switches
+            targetDates.forEach(ymd => { this._autoCheckCache[`${leagueKey}:${ymd}`] = nowMs; });
+
+            const targetTeams = lg.teams;
+            const idToCode = {};
+            const exactAbbrToCode = {};
+            const teamMeta = [];
+            Object.keys(targetTeams).forEach(c => {
+                const t = targetTeams[c];
+                if (t.espnId) idToCode[String(t.espnId)] = c;
+                exactAbbrToCode[c.toUpperCase()] = c;
+                if (t.short) exactAbbrToCode[String(t.short).toUpperCase()] = c;
+                const kws = Array.from(new Set([
+                    normalizeClubName(t.name),
+                    ...(EXTRA_NAME_ALIASES[`${leagueKey}:${c}`] || []).map(normalizeClubName)
+                ].filter(Boolean)));
+                teamMeta.push({ code: c, keywords: kws });
+            });
+            const matchByName = (tObj) => {
+                const cands = [tObj?.displayName, tObj?.shortDisplayName, tObj?.name, tObj?.location]
+                    .map(normalizeClubName)
+                    .filter(s => s && s.length >= 2);
+                for (const cand of cands) {
+                    const hits = teamMeta.filter(m => m.keywords.includes(cand));
+                    if (hits.length === 1) return hits[0].code;
+                }
+                for (const cand of cands) {
+                    if (cand.length < 4) continue;
+                    const hits = teamMeta.filter(m => m.keywords.some(kw => kw.length >= 4 && (cand.includes(kw) || kw.includes(cand))));
+                    if (hits.length === 1) return hits[0].code;
+                }
+                return null;
+            };
+            const resolveTeamCode = (tObj) => {
+                if (!tObj) return null;
+                const numId = (tObj.id !== undefined && tObj.id !== null && /^\d+$/.test(String(tObj.id))) ? Number(tObj.id) : null;
+                const idHit = (numId !== null && idToCode[String(numId)]) ? idToCode[String(numId)] : null;
+                let resolved = matchByName(tObj) || idHit || null;
+                if (!resolved) {
+                    const raw = String(tObj.abbreviation || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+                    const ambigUel = (leagueKey === 'UEL' && (raw === 'LEV' || raw === 'CEL' || raw === 'LIL'));
+                    if (raw && !ambigUel) {
+                        resolved = exactAbbrToCode[raw] || (SAFE_ABBR_ALIASES[raw] && targetTeams[SAFE_ABBR_ALIASES[raw]] ? SAFE_ABBR_ALIASES[raw] : null);
+                    }
+                }
+                return resolved;
+            };
+
+            let apiCalls = 0;
+            let scoresUpdated = 0;
+            const fetchJson = (u) => {
+                apiCalls++;
+                return fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
+            };
+
+            try {
+                const sbResponses = await Promise.all(
+                    targetDates.map(ymd => fetchJson(`https://site.api.espn.com/apis/site/v2/sports/soccer/${cfg.espnSlug}/scoreboard?dates=${ymd}`))
+                );
+
+                const harvestedOverlay = new Map();
+                sbResponses.forEach(data => {
+                    (data?.events || []).forEach(ev => {
+                        const comp = ev?.competitions?.[0];
+                        if (!comp || !Array.isArray(comp.competitors) || comp.competitors.length < 2) return;
+                        const homeComp = comp.competitors.find(c => c.homeAway === 'home');
+                        const awayComp = comp.competitors.find(c => c.homeAway === 'away');
+                        const hCode = resolveTeamCode(homeComp?.team);
+                        const aCode = resolveTeamCode(awayComp?.team);
+                        if (!hCode || !aCode) return;
+
+                        const stType = comp.status?.type || ev.status?.type || {};
+                        const state = stType.state || 'pre';
+                        const rawSt = `${stType.name || ''} ${stType.description || ''} ${stType.shortDetail || ''}`;
+                        const isPpd = /postponed|ppd/i.test(rawSt);
+                        const isSusp = /suspended|susp|abandoned/i.test(rawSt);
+                        const isCompleted = (Boolean(stType.completed) || state === 'post') && !isPpd && !isSusp;
+                        const isLive = state === 'in';
+                        const hScore = parseScoreSafe(homeComp?.score);
+                        const aScore = parseScoreSafe(awayComp?.score);
+                        const utcIso = ev.date || comp.date || null;
+                        const ts = utcIso ? new Date(utcIso).getTime() : NaN;
+                        const statusText = isCompleted ? 'FT' : (isLive ? (stType.shortDetail || 'LIVE') : (isSusp ? 'SUSP' : (isPpd ? 'PPD' : 'UPCOMING')));
+
+                        const key = `${hCode}-${aCode}`;
+                        if (!harvestedOverlay.has(key)) harvestedOverlay.set(key, []);
+                        harvestedOverlay.get(key).push({ utcIso, ts, status: statusText, isLive, isCompleted, hScore, aScore });
+                    });
+                });
+
+                (lg.fixtures || []).forEach(f => {
+                    const candidates = harvestedOverlay.get(`${f.homeCode}-${f.awayCode}`);
+                    if (!candidates || candidates.length === 0) return;
+                    const fMs = f.utcIso ? new Date(f.utcIso).getTime() : NaN;
+                    const inWindow = candidates.filter(ov => isNaN(fMs) || isNaN(ov.ts) || Math.abs(fMs - ov.ts) <= 28 * 86400000);
+                    if (!inWindow.length) return;
+                    inWindow.sort((a, b) => {
+                        const ar = a.isCompleted ? 2 : (a.isLive ? 1 : 0);
+                        const br = b.isCompleted ? 2 : (b.isLive ? 1 : 0);
+                        if (ar !== br) return br - ar;
+                        return Math.abs((fMs || 0) - (a.ts || 0)) - Math.abs((fMs || 0) - (b.ts || 0));
+                    });
+                    const ov = inWindow[0];
+                    if (ov.utcIso) f.utcIso = ov.utcIso;
+                    if ((ov.isCompleted || ov.isLive) && ov.hScore !== undefined && ov.aScore !== undefined) {
+                        const changed = (f.status !== ov.status || f.hScore !== ov.hScore || f.aScore !== ov.aScore || f.isLive !== ov.isLive);
+                        f.status = ov.status;
+                        f.isLive = ov.isLive;
+                        f.hScore = ov.hScore;
+                        f.aScore = ov.aScore;
+                        delete f.statusNote;
+                        if (changed) scoresUpdated++;
+                    } else if (ov.status === 'PPD' || ov.status === 'SUSP') {
+                        if (f.status !== ov.status) scoresUpdated++;
+                        f.status = ov.status;
+                        f.isLive = false;
+                        f.statusNote = ov.status === 'SUSP' ? 'Suspended • Awaiting Resumption' : 'Postponed (Cup / Schedule)';
+                    }
+                });
+
+                let formsUpdated = 0;
+                if (scoresUpdated > 0) {
+                    // Fetch standings once so table & Empirical Bayes xG/xGA stay synced with newly locked FT results
+                    const stRes = await fetchJson(`https://site.api.espn.com/apis/v2/sports/soccer/${cfg.espnSlug}/standings`);
+                    const kShrink = Number(cfg.shrinkageK || 10);
+                    const procStandings = (entries) => {
+                        (entries || []).forEach(ent => {
+                            const code = resolveTeamCode(ent.team);
+                            if (!code || !targetTeams[code]) return;
+                            const t = targetTeams[code];
+                            const sm = {};
+                            (ent.stats || []).forEach(s => { sm[s.name] = Number(s.value); });
+                            if (Number.isFinite(sm.gamesPlayed)) t.played = sm.gamesPlayed;
+                            if (Number.isFinite(sm.pointsFor)) t.gf = sm.pointsFor;
+                            if (Number.isFinite(sm.pointsAgainst)) t.ga = sm.pointsAgainst;
+                            if (Number.isFinite(sm.points)) t.pts = sm.points;
+                            t.gd = t.gf - t.ga;
+                            const baseXg = Number(t.baseXg ?? t.xg ?? cfg.muLeague ?? 1.38);
+                            const baseXga = Number(t.baseXga ?? t.xga ?? cfg.muLeague ?? 1.38);
+                            t.baseXg = baseXg; t.baseXga = baseXga;
+                            if (t.played > 0 && Number.isFinite(t.gf) && Number.isFinite(t.ga)) {
+                                t.xg = Number(Math.min(3.8, Math.max(0.45, (baseXg * kShrink + t.gf) / (kShrink + t.played))).toFixed(2));
+                                t.xga = Number(Math.min(3.5, Math.max(0.45, (baseXga * kShrink + t.ga) / (kShrink + t.played))).toFixed(2));
+                                t.shots = Math.max(8, Math.round(t.xg * 8.2));
+                                t.sot = Math.max(3, Math.round(t.xg * 3.1));
+                                t.bigChances = Math.max(1, Math.round(t.xg * 1.5));
+                            }
+                        });
+                    };
+                    if (stRes?.standings?.entries) procStandings(stRes.standings.entries);
+                    (stRes?.children || []).forEach(ch => { if (ch.standings?.entries) procStandings(ch.standings.entries); });
+
+                    formsUpdated = this.refreshFormsFromFixtures(leagueKey, lg);
+                    lg.standings = this.buildStandingsSnapshot(targetTeams, cfg.phaseType || 'LEAGUE', leagueKey);
+                    lg.activeRound = this.resolveCurrentRoundFromFixtures(leagueKey, lg.fixtures);
+                    lg.lastSyncedAt = new Date().toISOString();
+                    this.save();
+                }
+
+                return { skipped: false, apiCalls, scoresUpdated, formsUpdated, activeRound: lg.activeRound };
+            } catch (err) {
+                return { skipped: false, error: err?.message || 'Auto-check failed', apiCalls, scoresUpdated: 0 };
             }
         }
     };
