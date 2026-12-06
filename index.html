@@ -1580,6 +1580,7 @@
             if (roundFixes.length > 0) {
                 selectQuickPressMatch(roundFixes[0].homeCode, roundFixes[0].awayCode, roundFixes[0].round);
             }
+            autoRecordOverdueRound(false);
         }
 
         function getFilteredRoundFixtures() {
@@ -1775,6 +1776,7 @@
             initSelectors();
             onTeamSelect(true);
             renderStandingsTables();
+            autoRecordOverdueRound(true);
         }
 
         /* =========================================================================
@@ -2328,6 +2330,38 @@
             }
         }
 
+        async function autoRecordOverdueRound(allowAdvance = false) {
+            if (typeof DB.syncOverdueRoundFixtures !== 'function') return;
+            const reqLeague = activeLeagueKey;
+            const reqRound = currentRoundFilter;
+            if (!reqLeague || !reqRound) return;
+
+            const res = await DB.syncOverdueRoundFixtures(reqLeague, reqRound);
+            if (!res || res.skipped || res.error || !res.scoresUpdated) return;
+            // Data is already persisted into FootballDB; only update UI if user is still viewing this league
+            if (activeLeagueKey !== reqLeague) return;
+
+            const roundAdvanced = Boolean(allowAdvance && res.activeRound && res.activeRound !== reqRound);
+            populateRoundFilterDropdown(roundAdvanced);
+            renderTeamCustomDropdown('home', '');
+            renderTeamCustomDropdown('away', '');
+            if (roundAdvanced) {
+                const nextFixes = getFilteredRoundFixtures();
+                const firstNext = nextFixes.find(f => f.status !== 'FT') || nextFixes[0];
+                if (firstNext) {
+                    selectQuickPressMatch(firstNext.homeCode, firstNext.awayCode, firstNext.round);
+                } else {
+                    onTeamSelect(false);
+                }
+            } else {
+                renderQuickPressBar();
+                onTeamSelect(false);
+            }
+            renderStandingsTables();
+            const jumpTxt = roundAdvanced ? ` • Advanced to ${res.activeRound}` : '';
+            setApiStatus(`Auto-recorded ${res.scoresUpdated} finished match${res.scoresUpdated > 1 ? 'es' : ''} into FootballDB (${res.apiCalls} call${res.apiCalls > 1 ? 's' : ''}${jumpTxt}).`, 'bg-[#00ff85]');
+        }
+
         /* =========================================================================
          * 7. BOOTSTRAP
          * ========================================================================= */
@@ -2338,7 +2372,7 @@
             } catch (e) {}
 
             const badge = document.getElementById('dbCacheBadge');
-            if (badge) badge.textContent = `⚡ FootballDB • ${DB.DB_VERSION || 'v76'}`;
+            if (badge) badge.textContent = `⚡ FootballDB • ${DB.DB_VERSION || 'v77'}`;
 
             renderTimezoneCustomDropdown('');
             renderLeagueCustomDropdown();
@@ -2347,6 +2381,7 @@
             initSelectors();
             onTeamSelect(true);
             renderStandingsTables();
+            autoRecordOverdueRound(true);
         });
     </script>
 </body>
