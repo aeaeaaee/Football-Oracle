@@ -739,6 +739,72 @@
         UNL: unlFixtures
     };
 
+    // Static DraftKings odds snapshot (Dec 20, 2026) so Fair vs Bookmaker comparison & 👍 value picks work out-of-the-box with 0 API calls.
+    // Format: [homeDec, drawDec, awayDec, homeAm, drawAm, awayAm, overUnder?, overDec?, underDec?] — automatically refreshed when Sync Live ESPN runs.
+    const SEED_DRAFTKINGS_ODDS = {
+        "PL:MW16:BHA-IPS": [1.294,5.75,10,"-340","+475","+900",3.5,2.4,1.571],
+        "PL:MW16:NFO-EVE": [2.3,3.2,3.3,"+130","+220","+230",2.5,2.1,1.741],
+        "PL:MW16:SUN-CRY": [2.45,3.2,3.05,"+145","+220","+205",2.5,2.05,1.769],
+        "PL:MW16:ARS-MUN": [1.385,5.25,7.5,"-260","+425","+650",3.5,2.15,1.69],
+        "PL:MW16:CHE-AVL": [2.05,3.9,3.3,"+105","+290","+230",3.5,2.3,1.625],
+        "PL:MW17:AVL-LEE": [2.25,3.45,3.05,"+125","+245","+205",2.5,1.87,1.909],
+        "PL:MW17:EVE-SUN": [1.833,3.55,4.3,"-120","+255","+330",2.5,2.1,1.714],
+        "PL:MW17:FUL-BHA": [3.6,3.55,2,"+260","+255","+100",2.5,1.741,2.05],
+        "PL:MW17:IPS-BRE": [3.95,4,1.8,"+295","+300","-125",2.5,1.625,2.25],
+        "PL:MW17:TOT-BOU": [2.05,3.6,3.35,"+105","+260","+235",2.5,1.741,2.05],
+        "PL:MW17:HUL-LIV": [5.5,4.4,1.556,"+450","+340","-180",2.5,1.625,2.25],
+        "PL:MW17:NEW-MCI": [3.9,4.1,1.8,"+290","+310","-125",3.5,2.25,1.606],
+        "PL:MW17:COV-CHE": [4.3,4.2,1.714,"+330","+320","-140",3.5,2.35,1.571],
+        "PL:MW17:MUN-NFO": [2.15,3.55,3.25,"+115","+255","+225",2.5,1.8,2],
+        "PL:MW17:CRY-ARS": [6.5,4.7,1.444,"+550","+370","-225",2.5,1.571,2.35],
+        "LALIGA:MD17:RAY-MAL": [1.5,4.5,6,"-200","+350","+500",2.5,1.625,2.3],
+        "LALIGA:MD17:CEL-ATM": [3.8,3.3,2.05,"+280","+230","+105",2.5,2.2,1.667],
+        "LALIGA:MD17:GET-LEV": [2.45,3.15,3.05,"+145","+215","+205",2.5,2.05,1.769],
+        "LALIGA:MD17:ALA-ELC": [1.8,3.65,4.5,"-125","+265","+350",2.5,1.87,1.909],
+        "LALIGA:MD17:DEP-RMA": [13,7.5,1.19,"+1200","+650","-525",3.5,1.833,1.952],
+        "LALIGA:MD17:ATH-BET": [1.909,3.85,3.75,"-110","+285","+275",2.5,1.69,2.15],
+        "SERIEA:SA16:ATA-NAP": [2.45,3.65,2.55,"+145","+265","+155",3.5,2,1.769],
+        "SERIEA:SA16:FIO-BOL": [2.1,3.25,3.4,"+110","+225","+240",2.5,1.833,1.909],
+        "SERIEA:SA16:GEN-UDI": [2.2,3,3.45,"+120","+200","+245",2.5,2.25,1.625],
+        "SERIEA:SA16:TOR-CAG": [2.05,3.15,3.7,"+105","+215","+270",2.5,2.1,1.714],
+        "SERIEA:SA16:VEN-MON": [2.35,3.25,2.9,"+135","+225","+190",2.5,1.8,2],
+        "SERIEA:SA17:CAG-GEN": [2.6,2.9,2.65,"+160","+190","+165",2.5,2.35,1.526],
+        "SERIEA:SA17:TOR-VEN": [2.2,3.25,2.9,"+120","+225","+190",2.5,1.909,1.8],
+        "SERIEA:SA17:FIO-LAZ": [2.6,3.35,2.4,"+160","+235","+140",2.5,1.69,2.05],
+        "SERIEA:SA17:ROM-FRO": [1.351,5.25,5.75,"-285","+425","+475",3.5,1.588,2.25],
+        "SERIEA:SA17:MON-MIL": [4.3,3.6,1.69,"+330","+260","-145",2.5,1.741,1.952],
+        "BUNDESLIGA:BL14:SCF-STU": [1.952,3.55,3.45,"-105","+255","+245",2.5,1.606,2.3],
+        "BUNDESLIGA:BL14:UNB-TSG": [3.75,4.1,1.741,"+275","+310","-135",3.5,2,1.8],
+        "BUNDESLIGA:BL14:S04-BMG": [2.25,3.5,2.8,"+125","+250","+180",2.5,1.588,2.35]
+    };
+
+    function applySeedDraftKingsOdds(lk, fixtures) {
+        let applied = 0;
+        (fixtures || []).forEach(f => {
+            if (f.espnOdds && f.espnOdds.homeDec) return;
+            const row = SEED_DRAFTKINGS_ODDS[`${lk}:${f.round}:${f.homeCode}-${f.awayCode}`];
+            if (!row) return;
+            const obj = {
+                provider: 'DraftKings',
+                homeDec: row[0],
+                drawDec: row[1],
+                awayDec: row[2],
+                homeAm: row[3] || '',
+                drawAm: row[4] || '',
+                awayAm: row[5] || '',
+                updatedAt: '2026-12-20T10:19:00Z'
+            };
+            if (row.length >= 9) {
+                obj.overUnder = row[6];
+                obj.overDec = row[7];
+                obj.underDec = row[8];
+            }
+            f.espnOdds = obj;
+            applied++;
+        });
+        return applied;
+    }
+
     /* =========================================================================
      * 3. AUTHORITATIVE FootballDB & ESPN INGESTION LAYER
      * ========================================================================= */
@@ -855,6 +921,7 @@
             const cfg = cfgs[lk];
             const tCopy = JSON.parse(JSON.stringify(seedTeams[lk]));
             const fCopy = JSON.parse(JSON.stringify(seedFixtures[lk]));
+            applySeedDraftKingsOdds(lk, fCopy);
             const lg = {
                 teams: tCopy,
                 fixtures: fCopy,
@@ -890,6 +957,7 @@
                                     parsed.leagues[lk] = this.buildSeedLeague(lk);
                                     repaired = true;
                                 } else {
+                                    if (applySeedDraftKingsOdds(lk, lg.fixtures) > 0) repaired = true;
                                     lg.standings = this.buildStandingsSnapshot(lg.teams, cfgs[lk].phaseType, lk);
                                     lg.activeRound = this.resolveCurrentRoundFromFixtures(lk, lg.fixtures);
                                 }
@@ -908,6 +976,7 @@
                             Object.keys(cfgs).forEach(lk => {
                                 if (lk !== 'UNL' && prev.leagues[lk]?.teams && Array.isArray(prev.leagues[lk]?.fixtures)) {
                                     const lg = prev.leagues[lk];
+                                    applySeedDraftKingsOdds(lk, lg.fixtures);
                                     lg.standings = this.buildStandingsSnapshot(lg.teams, cfgs[lk].phaseType, lk);
                                     lg.activeRound = this.resolveCurrentRoundFromFixtures(lk, lg.fixtures);
                                     migratedLeagues[lk] = lg;
