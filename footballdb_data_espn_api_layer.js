@@ -894,7 +894,18 @@
         },
 
         getRoundFixtures(lk, rc) {
-            return (this.getLeague(lk)?.fixtures || []).filter(f => f.round === rc);
+            return (this.getLeague(lk)?.fixtures || [])
+                .filter(f => f.round === rc)
+                .sort((a, b) => {
+                    const ta = a.utcIso ? Date.parse(a.utcIso) : Number.POSITIVE_INFINITY;
+                    const tb = b.utcIso ? Date.parse(b.utcIso) : Number.POSITIVE_INFINITY;
+                    const na = Number.isNaN(ta) ? Number.POSITIVE_INFINITY : ta;
+                    const nb = Number.isNaN(tb) ? Number.POSITIVE_INFINITY : tb;
+                    if (na !== nb) return na - nb;
+                    const hCmp = String(a.homeCode || '').localeCompare(String(b.homeCode || ''));
+                    if (hCmp !== 0) return hCmp;
+                    return String(a.awayCode || '').localeCompare(String(b.awayCode || ''));
+                });
         },
 
         refreshFormsFromFixtures(leagueKey, lg, extraMatchesByTeam = null) {
@@ -1155,10 +1166,11 @@
                     });
                 }
 
-                // Skip dates already covered in defaultSb unless unfinished matches remain beyond defaultSb
+                // Skip dates already covered in defaultSb and prioritize dates closest to today so the current round always syncs first
+                const ymdToMs = (ymd) => Date.UTC(Number(ymd.slice(0, 4)), Number(ymd.slice(4, 6)) - 1, Number(ymd.slice(6, 8)), 12);
                 const targetDates = Array.from(unfinishedDates)
                     .filter(ymd => !defaultSbDates.has(ymd))
-                    .sort()
+                    .sort((a, b) => Math.abs(ymdToMs(a) - nowMs) - Math.abs(ymdToMs(b) - nowMs))
                     .slice(0, 6);
 
                 const sbResponses = [defaultSb];
@@ -1440,6 +1452,7 @@
 
             let apiCalls = 0;
             let scoresUpdated = 0;
+            let timesUpdated = 0;
             const fetchJson = (u) => {
                 apiCalls++;
                 return fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
@@ -1493,7 +1506,10 @@
                         return Math.abs((fMs || 0) - (a.ts || 0)) - Math.abs((fMs || 0) - (b.ts || 0));
                     });
                     const ov = inWindow[0];
-                    if (ov.utcIso) f.utcIso = ov.utcIso;
+                    if (ov.utcIso && f.utcIso !== ov.utcIso) {
+                        f.utcIso = ov.utcIso;
+                        timesUpdated++;
+                    }
                     if ((ov.isCompleted || ov.isLive) && ov.hScore !== undefined && ov.aScore !== undefined) {
                         const changed = (f.status !== ov.status || f.hScore !== ov.hScore || f.aScore !== ov.aScore || f.isLive !== ov.isLive);
                         f.status = ov.status;
@@ -1547,9 +1563,11 @@
                     lg.activeRound = this.resolveCurrentRoundFromFixtures(leagueKey, lg.fixtures);
                     lg.lastSyncedAt = new Date().toISOString();
                     this.save();
+                } else if (timesUpdated > 0) {
+                    this.save();
                 }
 
-                return { skipped: false, apiCalls, scoresUpdated, formsUpdated, activeRound: lg.activeRound };
+                return { skipped: false, apiCalls, scoresUpdated, timesUpdated, formsUpdated, activeRound: lg.activeRound };
             } catch (err) {
                 return { skipped: false, error: err?.message || 'Auto-check failed', apiCalls, scoresUpdated: 0 };
             }

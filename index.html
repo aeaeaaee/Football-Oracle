@@ -1099,7 +1099,20 @@
                     this.state = { version: this.DB_VERSION, leagues };
                 },
                 getLeague(lk) { return this.state.leagues[lk] || null; },
-                getRoundFixtures(lk, rc) { return (this.getLeague(lk)?.fixtures || []).filter(f => f.round === rc); },
+                getRoundFixtures(lk, rc) {
+                    return (this.getLeague(lk)?.fixtures || [])
+                        .filter(f => f.round === rc)
+                        .sort((a, b) => {
+                            const ta = a.utcIso ? Date.parse(a.utcIso) : Number.POSITIVE_INFINITY;
+                            const tb = b.utcIso ? Date.parse(b.utcIso) : Number.POSITIVE_INFINITY;
+                            const na = Number.isNaN(ta) ? Number.POSITIVE_INFINITY : ta;
+                            const nb = Number.isNaN(tb) ? Number.POSITIVE_INFINITY : tb;
+                            if (na !== nb) return na - nb;
+                            const hCmp = String(a.homeCode || '').localeCompare(String(b.homeCode || ''));
+                            if (hCmp !== 0) return hCmp;
+                            return String(a.awayCode || '').localeCompare(String(b.awayCode || ''));
+                        });
+                },
                 async syncFromESPN(lk, _force, options = {}) {
                     const cfg = cfgs[lk], lg = this.getLeague(lk);
                     if (!cfg || !lg) return { error: 'Unknown league' };
@@ -2337,9 +2350,14 @@
             if (!reqLeague || !reqRound) return;
 
             const res = await DB.syncOverdueRoundFixtures(reqLeague, reqRound);
-            if (!res || res.skipped || res.error || !res.scoresUpdated) return;
+            if (!res || res.skipped || res.error || (!res.scoresUpdated && !res.timesUpdated)) return;
             // Data is already persisted into FootballDB; only update UI if user is still viewing this league
             if (activeLeagueKey !== reqLeague) return;
+            if (!res.scoresUpdated && res.timesUpdated) {
+                renderQuickPressBar();
+                updateMatchKickoffBar();
+                return;
+            }
 
             const roundAdvanced = Boolean(allowAdvance && res.activeRound && res.activeRound !== reqRound);
             populateRoundFilterDropdown(roundAdvanced);
