@@ -1664,7 +1664,7 @@
                         : (spec ? `⚠ ${formatKickoffLocal(f.utcIso, true)}` : formatKickoffLocal(f.utcIso, true)));
                 const valInfo = (f.status !== 'FT' && !f.isLive && f.espnOdds) ? evaluateMatchValue(f, lg, LEAGUE_META[activeLeagueKey] || LEAGUE_META.PL) : null;
                 const valBadgeHtml = valInfo?.bestPick
-                    ? `<span class="ml-1 px-1 py-0.2 rounded bg-emerald-500/20 text-[#00ff85] border border-emerald-500/40 font-black text-[9px]" title="Recommended ${valInfo.bestPick.label}: Fair ${valInfo.bestPick.fairOdds.toFixed(2)} vs ESPN ${valInfo.bestPick.bookOdds.toFixed(2)}">${valInfo.bestPick.thumbs}</span>`
+                    ? `<span class="ml-1 px-1 py-0.2 rounded bg-emerald-500/20 text-[#00ff85] border border-emerald-500/40 font-black text-[9px]" title="Recommended ${valInfo.bestPick.label}: Fair ${valInfo.bestPick.fairOdds.toFixed(2)} vs ESPN ${valInfo.bestPick.bookOdds.toFixed(2)}">👍</span>`
                     : '';
                 return `<button type="button" onclick="selectQuickPressMatch('${f.homeCode}','${f.awayCode}','${f.round}')" title="${spec ? spec.label.replace(/"/g, '&quot;') : ''}" class="qp-card p-2 text-left cursor-pointer ${isSel ? 'is-selected' : ''}">
                     <div class="flex items-center justify-between gap-1">
@@ -2231,16 +2231,18 @@
                 const fair = prob > 0.005 ? (1 / prob) : 99.0;
                 const implied = 1 / bookDec;
                 const evPct = (prob * bookDec - 1) * 100;
-                const thumbs = getValueThumbs(evPct, prob);
+                const isStrong = evPct >= 10.0 && prob >= 0.20;
                 if (lblEl) lblEl.textContent = provider;
                 valEl.textContent = bookDec.toFixed(2);
-                valEl.className = thumbs
+                valEl.className = isStrong
                     ? 'font-black text-[#00ff85]'
-                    : 'font-extrabold text-gray-200';
+                    : (evPct > 0 ? 'font-extrabold text-emerald-200' : 'font-extrabold text-gray-200');
 
-                if (thumbs) {
-                    pillEl.textContent = thumbs;
-                    pillEl.className = 'px-1.5 py-0.5 rounded font-black text-[10px] bg-[#00ff85]/20 text-[#00ff85] border border-[#00ff85]/50';
+                if (evPct > 0) {
+                    pillEl.textContent = `+${evPct.toFixed(1)}% EV`;
+                    pillEl.className = isStrong
+                        ? 'px-1.5 py-0.5 rounded font-black text-[9px] bg-[#00ff85]/20 text-[#00ff85] border border-[#00ff85]/50'
+                        : 'px-1.5 py-0.5 rounded font-bold text-[9px] bg-emerald-950/60 text-emerald-300/85 border border-emerald-700/40';
                 } else {
                     pillEl.textContent = '';
                     pillEl.className = 'hidden';
@@ -2267,12 +2269,12 @@
                         }
                     }
                     const pUnderLine = Math.max(0, 1 - pOverLine);
-                    const overThumbs = getValueThumbs((pOverLine * eo.overDec - 1) * 100, pOverLine);
-                    const underThumbs = getValueThumbs((pUnderLine * eo.underDec - 1) * 100, pUnderLine);
-                    const overThumb = overThumbs ? ` ${overThumbs}` : '';
-                    const underThumb = underThumbs ? ` ${underThumbs}` : '';
+                    const evOver = (pOverLine * eo.overDec - 1) * 100;
+                    const evUnder = (pUnderLine * eo.underDec - 1) * 100;
+                    const overPos = evOver > 0 ? ` (+${evOver.toFixed(1)}% EV)` : '';
+                    const underPos = evUnder > 0 ? ` (+${evUnder.toFixed(1)}% EV)` : '';
                     totBadge.classList.remove('hidden');
-                    totBadge.innerHTML = `${provider} O/U ${line}: <span class="${overThumb ? 'text-[#00ff85]' : 'text-purple-200'}">O ${eo.overDec.toFixed(2)}${overThumb}</span> / <span class="${underThumb ? 'text-[#00ff85]' : 'text-purple-200'}">U ${eo.underDec.toFixed(2)}${underThumb}</span>`;
+                    totBadge.innerHTML = `${provider} O/U ${line}: <span class="${evOver >= 10 && pOverLine >= 0.2 ? 'text-[#00ff85]' : (evOver > 0 ? 'text-emerald-200' : 'text-purple-200')}">O ${eo.overDec.toFixed(2)}${overPos}</span> / <span class="${evUnder >= 10 && pUnderLine >= 0.2 ? 'text-[#00ff85]' : (evUnder > 0 ? 'text-emerald-200' : 'text-purple-200')}">U ${eo.underDec.toFixed(2)}${underPos}</span>`;
                     totBadge.title = `Model P(Over ${line}) = ${(pOverLine * 100).toFixed(1)}% (Fair ${(pOverLine > 0.01 ? 1 / pOverLine : 99).toFixed(2)}) vs P(Under ${line}) = ${(pUnderLine * 100).toFixed(1)}% (Fair ${(pUnderLine > 0.01 ? 1 / pUnderLine : 99).toFixed(2)})`;
                 } else {
                     totBadge.classList.add('hidden');
