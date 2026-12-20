@@ -298,7 +298,7 @@
                         <span>💎 Recommended Value Matches</span>
                         <span id="valuePicksMetaBadge" class="px-2 py-0.5 rounded-full bg-purple-950/80 text-[10px] font-bold text-purple-200 border border-purple-700/60 normal-case">Scanning Round...</span>
                     </h2>
-                    <p class="text-[11px] text-purple-200/75 mt-0.5">Upcoming matches where ESPN bookmaker odds exceed our Poisson Fair Odds (EV ≥ +5% &amp; Win Prob ≥ 20%) • Click any pick to inspect</p>
+                    <p class="text-[11px] text-purple-200/75 mt-0.5">Upcoming matches where ESPN bookmaker odds offer strong value over our Fair Odds • Click any pick to inspect</p>
                 </div>
                 <span id="valuePicksProviderTag" class="hidden px-2.5 py-1 rounded-lg bg-[#0b0f1b] border border-emerald-500/30 text-[10px] font-bold text-emerald-300">Bookmaker: DraftKings</span>
             </div>
@@ -1664,7 +1664,7 @@
                         : (spec ? `⚠ ${formatKickoffLocal(f.utcIso, true)}` : formatKickoffLocal(f.utcIso, true)));
                 const valInfo = (f.status !== 'FT' && !f.isLive && f.espnOdds) ? evaluateMatchValue(f, lg, LEAGUE_META[activeLeagueKey] || LEAGUE_META.PL) : null;
                 const valBadgeHtml = valInfo?.bestPick
-                    ? `<span class="ml-1 px-1 py-0.2 rounded bg-emerald-500/20 text-[#00ff85] border border-emerald-500/40 font-black text-[8px]" title="Recommended ${valInfo.bestPick.label}: Fair ${valInfo.bestPick.fairOdds.toFixed(2)} vs ESPN ${valInfo.bestPick.bookOdds.toFixed(2)} (+${valInfo.bestPick.evPct.toFixed(1)}% EV)">+${Math.round(valInfo.bestPick.evPct)}% EV</span>`
+                    ? `<span class="ml-1 px-1 py-0.2 rounded bg-emerald-500/20 text-[#00ff85] border border-emerald-500/40 font-black text-[9px]" title="Recommended ${valInfo.bestPick.label}: Fair ${valInfo.bestPick.fairOdds.toFixed(2)} vs ESPN ${valInfo.bestPick.bookOdds.toFixed(2)}">👍</span>`
                     : '';
                 return `<button type="button" onclick="selectQuickPressMatch('${f.homeCode}','${f.awayCode}','${f.round}')" title="${spec ? spec.label.replace(/"/g, '&quot;') : ''}" class="qp-card p-2 text-left cursor-pointer ${isSel ? 'is-selected' : ''}">
                     <div class="flex items-center justify-between gap-1">
@@ -2187,9 +2187,9 @@
                 return { ...o, fairOdds, impliedProb, evPct, probEdgePp, oddsDiff };
             });
 
-            // Guardrails: require EV >= +5% and model win prob >= 20% to filter noisy extreme longshots
+            // Guardrails: require EV >= +10% and model win prob >= 20% to highlight only clear value picks
             const qualified = outcomes
-                .filter(o => o.evPct >= 5.0 && o.prob >= 0.20)
+                .filter(o => o.evPct >= 10.0 && o.prob >= 0.20)
                 .sort((a, b) => b.evPct - a.evPct);
             const bestAny = outcomes.slice().sort((a, b) => b.evPct - a.evPct)[0] || null;
             const bestPick = qualified[0] || null;
@@ -2201,8 +2201,7 @@
                 provider: eo.provider || 'ESPN',
                 outcomes,
                 bestPick,
-                bestAny,
-                tier: bestPick ? (bestPick.evPct >= 12.0 && bestPick.prob >= 0.30 ? 'STRONG' : 'VALUE') : null
+                bestAny
             };
         }
 
@@ -2226,27 +2225,23 @@
                 const fair = prob > 0.005 ? (1 / prob) : 99.0;
                 const implied = 1 / bookDec;
                 const evPct = (prob * bookDec - 1) * 100;
-                const edgePp = (prob - implied) * 100;
+                const isRecommended = evPct >= 10.0 && prob >= 0.20;
                 if (lblEl) lblEl.textContent = provider;
                 valEl.textContent = bookDec.toFixed(2);
-                valEl.className = evPct >= 5.0 && prob >= 0.20
+                valEl.className = isRecommended
                     ? 'font-black text-[#00ff85]'
-                    : (evPct > 0 ? 'font-extrabold text-emerald-200' : 'font-extrabold text-gray-200');
+                    : 'font-extrabold text-gray-200';
 
-                const sign = evPct >= 0 ? '+' : '';
-                pillEl.textContent = `${sign}${evPct.toFixed(1)}% EV`;
-                if (evPct >= 12.0 && prob >= 0.30) {
-                    pillEl.className = 'px-1.5 py-0.5 rounded font-black text-[9px] bg-[#00ff85]/20 text-[#00ff85] border border-[#00ff85]/50';
-                } else if (evPct >= 5.0 && prob >= 0.20) {
-                    pillEl.className = 'px-1.5 py-0.5 rounded font-black text-[9px] bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
-                } else if (evPct > 0) {
-                    pillEl.className = 'px-1.5 py-0.5 rounded font-bold text-[9px] bg-emerald-950/60 text-emerald-300/80 border border-emerald-700/40';
+                if (isRecommended) {
+                    pillEl.textContent = '👍';
+                    pillEl.className = 'px-1.5 py-0.5 rounded font-black text-[10px] bg-[#00ff85]/20 text-[#00ff85] border border-[#00ff85]/50';
                 } else {
-                    pillEl.className = 'px-1.5 py-0.5 rounded font-semibold text-[9px] bg-slate-800/80 text-slate-400 border border-slate-700/50';
+                    pillEl.textContent = '';
+                    pillEl.className = 'hidden';
                 }
                 if (rowEl) {
                     const amTxt = bookAm ? ` (${bookAm})` : '';
-                    rowEl.title = `${provider}${amTxt} • Book Implied ${(implied * 100).toFixed(1)}% vs Fair ${(prob * 100).toFixed(1)}% (Fair ${fair.toFixed(2)}, ${edgePp >= 0 ? '+' : ''}${edgePp.toFixed(1)}pp edge)`;
+                    rowEl.title = `${provider}${amTxt} • Book Implied ${(implied * 100).toFixed(1)}% vs Fair ${(prob * 100).toFixed(1)}% (Fair ${fair.toFixed(2)})`;
                 }
             };
 
@@ -2266,14 +2261,10 @@
                         }
                     }
                     const pUnderLine = Math.max(0, 1 - pOverLine);
-                    const evOver = (pOverLine * eo.overDec - 1) * 100;
-                    const evUnder = (pUnderLine * eo.underDec - 1) * 100;
-                    const bestTot = evOver >= evUnder
-                        ? { lbl: `O${line}`, dec: eo.overDec, fair: pOverLine > 0.01 ? (1 / pOverLine) : 99, ev: evOver }
-                        : { lbl: `U${line}`, dec: eo.underDec, fair: pUnderLine > 0.01 ? (1 / pUnderLine) : 99, ev: evUnder };
+                    const overThumb = ((pOverLine * eo.overDec - 1) * 100 >= 10.0 && pOverLine >= 0.20) ? ' 👍' : '';
+                    const underThumb = ((pUnderLine * eo.underDec - 1) * 100 >= 10.0 && pUnderLine >= 0.20) ? ' 👍' : '';
                     totBadge.classList.remove('hidden');
-                    const evTone = bestTot.ev >= 5 ? 'text-[#00ff85]' : 'text-purple-200';
-                    totBadge.innerHTML = `${provider} O/U ${line}: O ${eo.overDec.toFixed(2)} / U ${eo.underDec.toFixed(2)} • <span class="${evTone}">${bestTot.lbl} ${bestTot.ev >= 0 ? '+' : ''}${bestTot.ev.toFixed(1)}% EV</span>`;
+                    totBadge.innerHTML = `${provider} O/U ${line}: <span class="${overThumb ? 'text-[#00ff85]' : 'text-purple-200'}">O ${eo.overDec.toFixed(2)}${overThumb}</span> / <span class="${underThumb ? 'text-[#00ff85]' : 'text-purple-200'}">U ${eo.underDec.toFixed(2)}${underThumb}</span>`;
                     totBadge.title = `Model P(Over ${line}) = ${(pOverLine * 100).toFixed(1)}% (Fair ${(pOverLine > 0.01 ? 1 / pOverLine : 99).toFixed(2)}) vs P(Under ${line}) = ${(pUnderLine * 100).toFixed(1)}% (Fair ${(pUnderLine > 0.01 ? 1 / pUnderLine : 99).toFixed(2)})`;
                 } else {
                     totBadge.classList.add('hidden');
@@ -2331,26 +2322,17 @@
             }
 
             if (picks.length === 0) {
-                const closest = evaluated
-                    .filter(e => e.bestAny && e.bestAny.evPct > -2)
-                    .sort((a, b) => b.bestAny.evPct - a.bestAny.evPct)[0];
-                const closestTxt = closest
-                    ? ` Closest edge: <button type="button" onclick="selectQuickPressMatch('${closest.fixture.homeCode}','${closest.fixture.awayCode}','${closest.fixture.round}')" class="underline text-emerald-300 font-bold cursor-pointer">${closest.ht.short} vs ${closest.at.short} (${closest.bestAny.shortLabel}: Fair ${closest.bestAny.fairOdds.toFixed(2)} vs ESPN ${closest.bestAny.bookOdds.toFixed(2)}, ${closest.bestAny.evPct >= 0 ? '+' : ''}${closest.bestAny.evPct.toFixed(1)}% EV)</button>.`
-                    : '';
                 host.innerHTML = `<div class="col-span-full rounded-xl bg-[#0b0f1b]/80 border border-gray-800 px-3.5 py-3 text-xs text-gray-300">
-                    ESPN bookmaker lines closely match our Poisson fair odds across all ${withOdds.length} priced fixtures — no +5% EV edges (with ≥ 20% win prob) right now.${closestTxt}
+                    ESPN bookmaker lines closely match our Fair Odds across all ${withOdds.length} priced fixtures in this round — no strong value picks right now.
                 </div>`;
                 return;
             }
 
             host.innerHTML = picks.map(item => {
-                const { fixture: f, ht, at, bestPick: p, tier } = item;
+                const { fixture: f, ht, at, bestPick: p } = item;
                 const isSel = (f.homeCode === curH && f.awayCode === curA);
                 const hFb = ht.fallbackLogo || makeSvgCrest(ht.short, ht.color);
                 const aFb = at.fallbackLogo || makeSvgCrest(at.short, at.color);
-                const tierBadge = tier === 'STRONG'
-                    ? `<span class="px-1.5 py-0.5 rounded bg-[#00ff85]/20 text-[#00ff85] border border-[#00ff85]/50 text-[9px] font-black">🔥 STRONG VALUE</span>`
-                    : `<span class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 text-[9px] font-black">✅ VALUE EDGE</span>`;
                 const sideTone = p.side === 'H' ? 'text-[#00ff85]' : (p.side === 'A' ? 'text-cyan-300' : 'text-amber-300');
                 return `<button type="button" onclick="selectQuickPressMatch('${f.homeCode}','${f.awayCode}','${f.round}')" class="rounded-xl p-3 text-left transition cursor-pointer bg-[#0b0f1b]/90 hover:bg-[#141b30] border ${isSel ? 'border-[#00ff85] ring-1 ring-[#00ff85]/50' : 'border-emerald-500/30 hover:border-emerald-400/60'} space-y-2">
                     <div class="flex items-center justify-between gap-2">
@@ -2359,7 +2341,7 @@
                             <span class="text-xs font-extrabold text-white truncate">${ht.short} vs ${at.short}</span>
                             <img src="${at.logo || aFb}" onerror="this.onerror=null;this.src='${aFb}'" alt="${at.short}" class="club-badge w-4 h-4" />
                         </div>
-                        ${tierBadge}
+                        <span class="px-2 py-0.5 rounded bg-[#00ff85]/20 text-[#00ff85] border border-[#00ff85]/50 text-[10px] font-black">👍 Recommended</span>
                     </div>
                     <div class="flex items-center justify-between gap-2">
                         <span class="text-xs font-black ${sideTone} truncate">Back ${p.label}</span>
@@ -2367,11 +2349,7 @@
                     </div>
                     <div class="flex items-center justify-between gap-2 pt-1.5 border-t border-gray-800/90 text-[11px]">
                         <span class="text-gray-300 font-semibold">Fair <strong class="text-white">${p.fairOdds.toFixed(2)}</strong> → ESPN <strong class="text-[#00ff85]">${p.bookOdds.toFixed(2)}</strong></span>
-                        <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-[#00ff85] font-black text-[10px]">+${p.evPct.toFixed(1)}% EV</span>
-                    </div>
-                    <div class="flex items-center justify-between text-[10px] text-gray-400">
-                        <span>Model ${(p.prob * 100).toFixed(1)}% vs Book ${(p.impliedProb * 100).toFixed(1)}%</span>
-                        <span class="text-emerald-300/90 font-bold">+${p.probEdgePp.toFixed(1)}pp edge</span>
+                        <span class="text-[10px] text-gray-400">Model ${(p.prob * 100).toFixed(1)}% vs Book ${(p.impliedProb * 100).toFixed(1)}%</span>
                     </div>
                 </button>`;
             }).join('');
