@@ -1664,7 +1664,7 @@
                         : (spec ? `⚠ ${formatKickoffLocal(f.utcIso, true)}` : formatKickoffLocal(f.utcIso, true)));
                 const valInfo = (f.status !== 'FT' && !f.isLive && f.espnOdds) ? evaluateMatchValue(f, lg, LEAGUE_META[activeLeagueKey] || LEAGUE_META.PL) : null;
                 const valBadgeHtml = valInfo?.bestPick
-                    ? `<span class="ml-1 px-1 py-0.2 rounded bg-emerald-500/20 text-[#00ff85] border border-emerald-500/40 font-black text-[9px]" title="Recommended ${valInfo.bestPick.label}: Fair ${valInfo.bestPick.fairOdds.toFixed(2)} vs ESPN ${valInfo.bestPick.bookOdds.toFixed(2)}">👍</span>`
+                    ? `<span class="ml-1 px-1 py-0.2 rounded bg-emerald-500/20 text-[#00ff85] border border-emerald-500/40 font-black text-[9px]" title="Recommended ${valInfo.bestPick.label}: Fair ${valInfo.bestPick.fairOdds.toFixed(2)} vs ESPN ${valInfo.bestPick.bookOdds.toFixed(2)}">${valInfo.bestPick.thumbs}</span>`
                     : '';
                 return `<button type="button" onclick="selectQuickPressMatch('${f.homeCode}','${f.awayCode}','${f.round}')" title="${spec ? spec.label.replace(/"/g, '&quot;') : ''}" class="qp-card p-2 text-left cursor-pointer ${isSel ? 'is-selected' : ''}">
                     <div class="flex items-center justify-between gap-1">
@@ -2165,6 +2165,11 @@
             return { lambdaHome, lambdaAway, pHome, pDraw, pAway, pOver25, pBtts, pHomeCs, pAwayCs, grid, scores, hFormMult, aFormMult, rho, uefaCalOn };
         }
 
+        function getValueThumbs(evPct, prob) {
+            if (prob < 0.20 || evPct < 10.0) return '';
+            return evPct >= 20.0 ? '👍👍👍' : '👍';
+        }
+
         function evaluateMatchValue(f, lg, meta, precomputedRes = null) {
             if (!f || !f.espnOdds || !lg) return null;
             const ht = lg.teams?.[f.homeCode];
@@ -2184,7 +2189,8 @@
                 const evPct = (o.prob * o.bookOdds - 1) * 100;
                 const probEdgePp = (o.prob - impliedProb) * 100;
                 const oddsDiff = o.bookOdds - fairOdds;
-                return { ...o, fairOdds, impliedProb, evPct, probEdgePp, oddsDiff };
+                const thumbs = getValueThumbs(evPct, o.prob);
+                return { ...o, fairOdds, impliedProb, evPct, probEdgePp, oddsDiff, thumbs };
             });
 
             // Guardrails: require EV >= +10% and model win prob >= 20% to highlight only clear value picks
@@ -2225,15 +2231,15 @@
                 const fair = prob > 0.005 ? (1 / prob) : 99.0;
                 const implied = 1 / bookDec;
                 const evPct = (prob * bookDec - 1) * 100;
-                const isRecommended = evPct >= 10.0 && prob >= 0.20;
+                const thumbs = getValueThumbs(evPct, prob);
                 if (lblEl) lblEl.textContent = provider;
                 valEl.textContent = bookDec.toFixed(2);
-                valEl.className = isRecommended
+                valEl.className = thumbs
                     ? 'font-black text-[#00ff85]'
                     : 'font-extrabold text-gray-200';
 
-                if (isRecommended) {
-                    pillEl.textContent = '👍';
+                if (thumbs) {
+                    pillEl.textContent = thumbs;
                     pillEl.className = 'px-1.5 py-0.5 rounded font-black text-[10px] bg-[#00ff85]/20 text-[#00ff85] border border-[#00ff85]/50';
                 } else {
                     pillEl.textContent = '';
@@ -2261,8 +2267,10 @@
                         }
                     }
                     const pUnderLine = Math.max(0, 1 - pOverLine);
-                    const overThumb = ((pOverLine * eo.overDec - 1) * 100 >= 10.0 && pOverLine >= 0.20) ? ' 👍' : '';
-                    const underThumb = ((pUnderLine * eo.underDec - 1) * 100 >= 10.0 && pUnderLine >= 0.20) ? ' 👍' : '';
+                    const overThumbs = getValueThumbs((pOverLine * eo.overDec - 1) * 100, pOverLine);
+                    const underThumbs = getValueThumbs((pUnderLine * eo.underDec - 1) * 100, pUnderLine);
+                    const overThumb = overThumbs ? ` ${overThumbs}` : '';
+                    const underThumb = underThumbs ? ` ${underThumbs}` : '';
                     totBadge.classList.remove('hidden');
                     totBadge.innerHTML = `${provider} O/U ${line}: <span class="${overThumb ? 'text-[#00ff85]' : 'text-purple-200'}">O ${eo.overDec.toFixed(2)}${overThumb}</span> / <span class="${underThumb ? 'text-[#00ff85]' : 'text-purple-200'}">U ${eo.underDec.toFixed(2)}${underThumb}</span>`;
                     totBadge.title = `Model P(Over ${line}) = ${(pOverLine * 100).toFixed(1)}% (Fair ${(pOverLine > 0.01 ? 1 / pOverLine : 99).toFixed(2)}) vs P(Under ${line}) = ${(pUnderLine * 100).toFixed(1)}% (Fair ${(pUnderLine > 0.01 ? 1 / pUnderLine : 99).toFixed(2)})`;
@@ -2341,7 +2349,7 @@
                             <span class="text-xs font-extrabold text-white truncate">${ht.short} vs ${at.short}</span>
                             <img src="${at.logo || aFb}" onerror="this.onerror=null;this.src='${aFb}'" alt="${at.short}" class="club-badge w-4 h-4" />
                         </div>
-                        <span class="px-2 py-0.5 rounded bg-[#00ff85]/20 text-[#00ff85] border border-[#00ff85]/50 text-[10px] font-black">👍 Recommended</span>
+                        <span class="px-2 py-0.5 rounded bg-[#00ff85]/20 text-[#00ff85] border border-[#00ff85]/50 text-[10px] font-black">${p.thumbs} Recommended</span>
                     </div>
                     <div class="flex items-center justify-between gap-2">
                         <span class="text-xs font-black ${sideTone} truncate">Back ${p.label}</span>
