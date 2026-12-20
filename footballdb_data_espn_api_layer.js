@@ -95,9 +95,9 @@
             cupSlugs: [],
             matchesPerRound: 26,
             maxTeams: 54,
-            totalRounds: 6,
+            totalRounds: 8,
             roundPrefix: "UNL",
-            activeRound: "UNL6",
+            activeRound: "UNL7",
             phaseType: "GROUP_STAGE",
             totalGroups: 14,
             assocCoeff: 90.0,
@@ -359,60 +359,60 @@
             ARA: mkClub(19660, "FC Ararat-Armenia", "ARA", "#E30613", 1.14, 1.88, 5, 4, 16, 0, 36, 'LLLLL', 41.2, G('optimized/V7OOV2ZUfT1hBGq5AGnDsQ'))
         },
         UNL: {
-            FRA: mkNat(478,"France","FRA","Group A (League A1)",1,1,"#002395",2.12,0.88,6,13,5,13,'WWDWW',93.2),
-            ITA: mkNat(162,"Italy","ITA","Group A (League A1)",1,2,"#0064AA",1.82,0.96,6,11,7,11,'WDWLW',86.2),
-            BEL: mkNat(459,"Belgium","BEL","Group A (League A1)",1,3,"#E30613",1.64,1.22,6,8,9,6,'LWLDL',81.8),
-            TUR: mkNat(465,"Türkiye","TUR","Group A (League A1)",1,4,"#E30A17",1.48,1.44,6,7,12,4,'LLDLW',74.8),
-            NED: mkNat(449,"Netherlands","NED","Group B (League A2)",2,1,"#FF6600",2.02,0.98,6,13,6,13,'WDWWW',87.9),
-            GER: mkNat(481,"Germany","GER","Group B (League A2)",2,2,"#111827",2.15,0.94,6,14,7,12,'WWDWD',89.7),
-            GRE: mkNat(469,"Greece","GRE","Group B (League A2)",2,3,"#0D5EAF",1.42,1.24,6,7,9,6,'LWLDL',71.3),
-            SRB: mkNat(466,"Serbia","SRB","Group B (League A2)",2,4,"#C6363C",1.34,1.46,6,5,11,3,'DLLLD',70.5),
-            ESP: mkNat(164,"Spain","ESP","Group C (League A3)",3,1,"#AA151B",2.24,0.78,6,15,4,16,'WWWDW',96.2),
-            ENG: mkNat(448,"England","ENG","Group C (League A3)",3,2,"#002366",1.94,0.92,6,11,6,11,'WLWWD',90.6),
-            CRO: mkNat(477,"Croatia","CRO","Group C (League A3)",3,3,"#FF0000",1.56,1.18,6,7,8,6,'DWLLD',81.0),
-            CZE: mkNat(450,"Czechia","CZE","Group C (League A3)",3,4,"#11457E",1.36,1.42,6,5,11,2,'LLDLL',69.6),
-            POR: mkNat(482,"Portugal","POR","Group D (League A4)",4,1,"#006600",2.14,0.86,6,14,5,14,'WWDWW',88.8),
-            DEN: mkNat(479,"Denmark","DEN","Group D (League A4)",4,2,"#C60C30",1.66,1.04,6,9,7,9,'WDLWD',78.3),
-            NOR: mkNat(460,"Norway","NOR","Group D (League A4)",4,3,"#BA0C2F",1.72,1.18,6,10,9,8,'LWWLD',74.4),
-            WAL: mkNat(578,"Wales","WAL","Group D (League A4)",4,4,"#D30731",1.34,1.38,6,5,10,3,'DLLDL',70.0),
-            SUI: mkNat(475,"Switzerland","SUI","Group E (League B1)",5,1,"#D52B1E",1.78,1.02,6,11,6,13,'WWDWW',79.2),
-            SCO: mkNat(580,"Scotland","SCO","Group E (League B1)",5,2,"#002B7F",1.48,1.16,6,8,7,9,'WLWDW',71.3),
-            SVN: mkNat(472,"Slovenia","SVN","Group E (League B1)",5,3,"#005CE6",1.36,1.24,6,6,8,7,'DWLDL',68.7),
-            MKD: mkNat(461,"North Macedonia","MKD","Group E (League B1)",5,4,"#D20000",1.18,1.48,6,5,9,5,'LDLWL',56.9),
-            UKR: mkNat(457,"Ukraine","UKR","Group F (League B2)",6,1,"#005BBB",1.66,1.08,6,10,6,12,'WDWWD',74.8),
-            HUN: mkNat(458,"Hungary","HUN","Group F (League B2)",6,2,"#436F4D",1.54,1.12,6,9,7,10,'WWLDW',72.2),
-            GEO: mkNat(463,"Georgia","GEO","Group F (League B2)",6,3,"#FF0000",1.44,1.28,6,7,8,7,'DLWLW',65.2),
-            NIR: mkNat(581,"Northern Ireland","NIR","Group F (League B2)",6,4,"#007A3D",1.24,1.36,6,5,10,5,'LDLWL',58.2),
-            AUT: mkNat(455,"Austria","AUT","Group G (League B3)",7,1,"#ED2939",1.86,0.98,6,13,5,14,'WWWDW',78.3),
-            IRL: mkNat(467,"Republic of Ireland","IRL","Group G (League B3)",7,2,"#169B62",1.38,1.18,6,7,7,9,'WLDWW',63.5),
-            KOS: mkNat(18231,"Kosovo","KOS","Group G (League B3)",7,3,"#244AA5",1.34,1.32,6,6,9,7,'LWDLD',53.9),
-            ISR: mkNat(456,"Israel","ISR","Group G (League B3)",7,4,"#0038B8",1.26,1.54,6,5,10,4,'LLDWL',59.6),
-            SWE: mkNat(464,"Sweden","SWE","Group H (League B4)",8,1,"#006AA7",1.88,1.04,6,13,6,13,'WWDWW',73.1),
-            POL: mkNat(471,"Poland","POL","Group H (League B4)",8,2,"#DC143C",1.62,1.18,6,10,8,10,'WLWDW',70.9),
-            ROU: mkNat(473,"Romania","ROU","Group H (League B4)",8,3,"#002B7F",1.44,1.24,6,7,9,7,'DWLDL',67.0),
-            BIH: mkNat(452,"Bosnia & Herzegovina","BIH","Group H (League B4)",8,4,"#002395",1.24,1.52,6,5,12,4,'LLDLW',57.4),
-            ALB: mkNat(447,"Albania","ALB","Group I (League C1)",9,1,"#E41E20",1.52,0.96,6,10,5,13,'WWDWW',62.2),
-            FIN: mkNat(453,"Finland","FIN","Group I (League C1)",9,2,"#003580",1.38,1.12,6,8,6,10,'WDWLW',60.9),
-            BLR: mkNat(451,"Belarus","BLR","Group I (League C1)",9,3,"#D22730",1.14,1.28,6,5,7,7,'DLWDL',48.6),
-            SMR: mkNat(474,"San Marino","SMR","Group I (League C1)",9,4,"#5EB6E4",0.72,2.02,6,3,11,4,'LLDWL',18.1),
-            MNE: mkNat(454,"Montenegro","MNE","Group J (League C2)",10,1,"#C40308",1.46,1.06,6,9,6,12,'WDWWD',57.4),
-            ARM: mkNat(446,"Armenia","ARM","Group J (League C2)",10,2,"#D90012",1.38,1.18,6,8,7,10,'WWLDW',50.4),
-            CYP: mkNat(462,"Cyprus","CYP","Group J (League C2)",10,3,"#D57800",1.18,1.36,6,6,9,7,'LDWLD',42.5),
-            LVA: mkNat(470,"Latvia","LVA","Group J (League C2)",10,4,"#9E3039",1.06,1.52,6,4,10,4,'LLDWL',39.5),
-            SVK: mkNat(468,"Slovakia","SVK","Group K (League C3)",11,1,"#0B4EA2",1.62,0.94,6,11,5,14,'WWWDW',68.7),
-            KAZ: mkNat(476,"Kazakhstan","KAZ","Group K (League C3)",11,2,"#00AFCA",1.26,1.24,6,7,7,9,'WLDWD',47.8),
-            MDA: mkNat(480,"Moldova","MDA","Group K (League C3)",11,3,"#0046AE",1.14,1.32,6,5,8,6,'DWLLD',40.8),
-            FRO: mkNat(485,"Faroe Islands","FRO","Group K (League C3)",11,4,"#0065BD",0.98,1.56,6,4,10,4,'LLDWL',38.6),
-            ISL: mkNat(483,"Iceland","ISL","Group L (League C4)",12,1,"#02529C",1.56,1.08,6,10,6,13,'WWDWW',60.4),
-            BUL: mkNat(484,"Bulgaria","BUL","Group L (League C4)",12,2,"#00966E",1.32,1.14,6,7,6,9,'DWLWD',54.7),
-            LUX: mkNat(486,"Luxembourg","LUX","Group L (League C4)",12,3,"#00A1DE",1.22,1.28,6,6,8,7,'WLDLW',52.1),
-            EST: mkNat(487,"Estonia","EST","Group L (League C4)",12,4,"#0072CE",1.04,1.54,6,4,10,4,'LDLWL',41.6),
-            MLT: mkNat(488,"Malta","MLT","Group M (League D1)",13,1,"#CF142B",1.22,1.04,4,6,3,9,'WDWWD',32.9),
-            GIB: mkNat(17432,"Gibraltar","GIB","Group M (League D1)",13,2,"#DA000C",1.02,1.26,4,4,5,5,'DWLDL',25.0),
-            AND: mkNat(489,"Andorra","AND","Group M (League D1)",13,3,"#10069F",0.84,1.48,4,2,6,2,'LDLDL',27.7),
-            AZE: mkNat(490,"Azerbaijan","AZE","Group N (League D2)",14,1,"#00B5E2",1.34,0.98,4,7,3,10,'WWDWW',46.4),
-            LTU: mkNat(491,"Lithuania","LTU","Group N (League D2)",14,2,"#006A44",1.12,1.18,4,5,5,6,'WLDWL',38.1),
-            LIE: mkNat(492,"Liechtenstein","LIE","Group N (League D2)",14,3,"#002B7F",0.82,1.58,4,2,7,1,'LLDLL',21.5)
+            FRA: mkNat(478,"France","FRA","Group A (League A1)",1,1,"#002395",2.12,0.88,6,10,6,13,'WDWLW',93.2),
+            BEL: mkNat(459,"Belgium","BEL","Group A (League A1)",1,2,"#E30613",1.64,1.22,6,12,7,12,'LWLWW',81.8),
+            ITA: mkNat(162,"Italy","ITA","Group A (League A1)",1,3,"#0064AA",1.82,0.96,6,12,10,10,'WDWWL',86.2),
+            TUR: mkNat(465,"Türkiye","TUR","Group A (League A1)",1,4,"#E30A17",1.48,1.44,6,4,15,0,'LLLLL',74.8),
+            GER: mkNat(481,"Germany","GER","Group B (League A2)",2,1,"#111827",2.15,0.94,6,11,3,11,'LWDWW',89.7),
+            NED: mkNat(449,"Netherlands","NED","Group B (League A2)",2,2,"#FF6600",2.02,0.98,6,14,10,11,'WDWWL',87.9),
+            GRE: mkNat(455,"Greece","GRE","Group B (League A2)",2,3,"#0D5EAF",1.42,1.24,6,6,10,11,'WDDLW',71.3),
+            SRB: mkNat(6757,"Serbia","SRB","Group B (League A2)",2,4,"#C6363C",1.34,1.46,6,4,12,0,'LLLLL',70.5),
+            ENG: mkNat(448,"England","ENG","Group C (League A3)",3,1,"#002366",1.94,0.92,6,19,6,15,'WWWWW',90.6),
+            ESP: mkNat(164,"Spain","ESP","Group C (League A3)",3,2,"#AA151B",2.24,0.78,6,16,8,15,'WWWWL',96.2),
+            CRO: mkNat(477,"Croatia","CRO","Group C (League A3)",3,3,"#FF0000",1.56,1.18,6,7,17,6,'LLLLW',81.0),
+            CZE: mkNat(450,"Czechia","CZE","Group C (League A3)",3,4,"#11457E",1.36,1.42,6,3,14,0,'LLLLL',69.6),
+            POR: mkNat(482,"Portugal","POR","Group D (League A4)",4,1,"#006600",2.14,0.86,6,13,10,15,'WWWLW',88.8),
+            NOR: mkNat(464,"Norway","NOR","Group D (League A4)",4,2,"#BA0C2F",1.72,1.18,6,12,11,9,'LLLWW',74.4),
+            DEN: mkNat(479,"Denmark","DEN","Group D (League A4)",4,3,"#C60C30",1.66,1.04,6,13,11,9,'WLWWL',78.3),
+            WAL: mkNat(578,"Wales","WAL","Group D (League A4)",4,4,"#D30731",1.34,1.38,6,5,11,3,'LWLLL',70.0),
+            SUI: mkNat(475,"Switzerland","SUI","Group E (League B1)",5,1,"#D52B1E",1.78,1.02,6,15,1,16,'WWWDW',79.2),
+            SVN: mkNat(472,"Slovenia","SVN","Group E (League B1)",5,2,"#005CE6",1.36,1.24,6,8,3,11,'WLWDW',68.7),
+            SCO: mkNat(580,"Scotland","SCO","Group E (League B1)",5,3,"#002B7F",1.48,1.16,6,5,10,7,'LWLWL',71.3),
+            MKD: mkNat(463,"North Macedonia","MKD","Group E (League B1)",5,4,"#D20000",1.18,1.48,6,1,15,0,'LLLLL',56.9),
+            NIR: mkNat(586,"Northern Ireland","NIR","Group F (League B2)",6,1,"#007A3D",1.24,1.36,6,6,1,12,'DWDWD',58.2),
+            HUN: mkNat(480,"Hungary","HUN","Group F (League B2)",6,2,"#436F4D",1.54,1.12,6,6,3,11,'DWWWD',72.2),
+            UKR: mkNat(457,"Ukraine","UKR","Group F (League B2)",6,3,"#005BBB",1.66,1.08,6,3,6,7,'DLLLW',74.8),
+            GEO: mkNat(584,"Georgia","GEO","Group F (League B2)",6,4,"#FF0000",1.44,1.28,6,0,5,2,'DLDLL',65.2),
+            AUT: mkNat(474,"Austria","AUT","Group G (League B3)",7,1,"#ED2939",1.86,0.98,6,11,6,12,'WDDWD',78.3),
+            IRL: mkNat(476,"Republic of Ireland","IRL","Group G (League B3)",7,2,"#169B62",1.38,1.18,6,9,5,8,'WDDLW',63.5),
+            KOS: mkNat(18272,"Kosovo","KOS","Group G (League B3)",7,3,"#244AA5",1.34,1.32,6,3,7,6,'LDDDL',53.9),
+            ISR: mkNat(461,"Israel","ISR","Group G (League B3)",7,4,"#0038B8",1.26,1.54,6,3,8,4,'LDDDD',59.6),
+            SWE: mkNat(466,"Sweden","SWE","Group H (League B4)",8,1,"#006AA7",1.88,1.04,6,11,6,14,'WDWWD',73.1),
+            BIH: mkNat(452,"Bosnia & Herzegovina","BIH","Group H (League B4)",8,2,"#002395",1.24,1.52,6,10,7,11,'WDWLW',57.4),
+            POL: mkNat(471,"Poland","POL","Group H (League B4)",8,3,"#DC143C",1.62,1.18,6,9,7,5,'LWLLD',70.9),
+            ROU: mkNat(473,"Romania","ROU","Group H (League B4)",8,4,"#002B7F",1.44,1.24,6,6,16,3,'LLLWL',67.0),
+            ALB: mkNat(585,"Albania","ALB","Group I (League C1)",9,1,"#E41E20",1.52,0.96,6,12,3,15,'WLWWW',62.2),
+            BLR: mkNat(583,"Belarus","BLR","Group I (League C1)",9,2,"#D22730",1.14,1.28,6,7,4,10,'DWWWL',48.6),
+            FIN: mkNat(458,"Finland","FIN","Group I (League C1)",9,3,"#003580",1.38,1.12,6,16,6,10,'DWLLW',60.9),
+            SMR: mkNat(588,"San Marino","SMR","Group I (League C1)",9,4,"#5EB6E4",0.72,2.02,6,3,25,0,'LLLLL',18.1),
+            MNE: mkNat(6775,"Montenegro","MNE","Group J (League C2)",10,1,"#C40308",1.46,1.06,6,13,6,16,'WWDWW',57.4),
+            CYP: mkNat(445,"Cyprus","CYP","Group J (League C2)",10,2,"#D57800",1.18,1.36,6,7,8,8,'DWWDL',42.5),
+            ARM: mkNat(579,"Armenia","ARM","Group J (League C2)",10,3,"#D90012",1.38,1.18,6,5,6,6,'LLDDD',50.4),
+            LVA: mkNat(456,"Latvia","LVA","Group J (League C2)",10,4,"#9E3039",1.06,1.52,6,3,8,2,'DLLLD',39.5),
+            SVK: mkNat(468,"Slovakia","SVK","Group K (League C3)",11,1,"#0B4EA2",1.62,0.94,6,13,6,12,'WDWDD',68.7),
+            FRO: mkNat(447,"Faroe Islands","FRO","Group K (League C3)",11,2,"#0065BD",0.98,1.56,6,8,7,8,'DDDDW',38.6),
+            MDA: mkNat(483,"Moldova","MDA","Group K (League C3)",11,3,"#0046AE",1.14,1.32,6,5,10,7,'DWLWL',40.8),
+            KAZ: mkNat(2619,"Kazakhstan","KAZ","Group K (League C3)",11,4,"#00AFCA",1.26,1.24,6,8,11,3,'LLDLD',47.8),
+            ISL: mkNat(470,"Iceland","ISL","Group L (League C4)",12,1,"#02529C",1.56,1.08,6,15,1,14,'WWDWW',60.4),
+            EST: mkNat(444,"Estonia","EST","Group L (League C4)",12,2,"#0072CE",1.04,1.54,6,5,2,12,'DWDWW',41.6),
+            BUL: mkNat(462,"Bulgaria","BUL","Group L (League C4)",12,3,"#00966E",1.32,1.14,6,4,12,4,'DLWLL',54.7),
+            LUX: mkNat(582,"Luxembourg","LUX","Group L (League C4)",12,4,"#00A1DE",1.22,1.28,6,2,11,3,'LLLLL',52.1),
+            MLT: mkNat(453,"Malta","MLT","Group M (League D1)",13,1,"#CF142B",1.22,1.04,4,5,3,8,'WDWD',32.9),
+            AND: mkNat(587,"Andorra","AND","Group M (League D1)",13,2,"#10069F",0.84,1.48,4,3,3,4,'LDLW',27.7),
+            GIB: mkNat(16721,"Gibraltar","GIB","Group M (League D1)",13,3,"#DA000C",1.02,1.26,4,2,4,3,'DDLD',25.0),
+            AZE: mkNat(581,"Azerbaijan","AZE","Group N (League D2)",14,1,"#00B5E2",1.34,0.98,4,3,1,8,'DDWW',46.4),
+            LTU: mkNat(460,"Lithuania","LTU","Group N (League D2)",14,2,"#006A44",1.12,1.18,4,5,3,7,'WDLW',38.1),
+            LIE: mkNat(589,"Liechtenstein","LIE","Group N (League D2)",14,3,"#002B7F",0.82,1.58,4,1,5,1,'LDLL',21.5)
         }
     };
 
@@ -664,32 +664,16 @@
         ['UEL8','2027-01-28','LYO-LEV - 20:00|BEN-AZ - 20:00|JUV-RSO - 20:00|MIL-ARA - 20:00|MAR-AND - 20:00|TSG-FER - 20:00|VIK-JAG - 20:00|USG-CEL - 20:00|CLJ-NEC - 20:00|BOU-HBS - 20:00|SUN-LVS - 20:00|OMO-BES - 20:00|CLV-LIL - 20:00|OFI-LEC - 20:00|RBS-CRY - 20:00|SPA-REN - 20:00|DIN-STU - 20:00|TOR-OLY - 20:00']
     ]);
 
-    const buildUnl = (teamsObj) => {
-        const groups = new Map();
-        Object.keys(teamsObj).forEach(code => {
-            const t = teamsObj[code];
-            if (!groups.has(t.group)) groups.set(t.group, []);
-            groups.get(t.group).push({ code, order: t.groupOrder, rank: t.groupRank });
-        });
-        const sorted = Array.from(groups.values()).map(g => g.sort((a, b) => a.rank - b.rank)).sort((a, b) => a[0].order - b[0].order);
-        const s4 = [[[0,2],[1,3]],[[3,0],[2,1]],[[1,0],[3,2]],[[2,0],[3,1]],[[0,3],[1,2]],[[0,1],[2,3]]];
-        const s3 = [[[0,2]],[[2,1]],[[1,0]],[[2,0]],[[1,2]],[[0,1]]];
-        const dates = ['2026-09-24','2026-09-27','2026-10-01','2026-10-04','2026-11-13','2026-11-18'];
-        const out = [];
-        for (let r = 0; r < 6; r++) {
-            sorted.forEach((g, gi) => {
-                const pairs = g.length >= 4 ? s4[r] : s3[r];
-                pairs.forEach(([hi, ai]) => {
-                    const h = g[hi]?.code, a = g[ai]?.code;
-                    if (!h || !a) return;
-                    const hs = Math.min(3, Math.max(0, Math.round(teamsObj[h].xg)));
-                    const as = Math.min(2, Math.max(0, Math.round(teamsObj[a].xg * 0.7)));
-                    out.push(mkFix(`UNL${r+1}`, h, a, `${dates[r]}T19:45:00Z`, 'FT', hs, as));
-                });
-            });
-        }
-        return out;
-    };
+    const unlFixtures = parseCompactRounds([
+        ['UNL1','2026-09-26','AND-MLT 1:2 16:00 2026-09-24|AUT-ISR 3:1 18:45 2026-09-24|KOS-IRL 1:0 18:45 2026-09-24|LIE-LTU 0:2 18:45 2026-09-24|NED-GER 1:1 18:45 2026-09-24|NOR-DEN 3:2 18:45 2026-09-24|POR-WAL 1:0 18:45 2026-09-24|SRB-GRE 1:2 18:45 2026-09-24|ARM-LVA 2:0 16:00 2026-09-25|GEO-NIR 0:1 16:00 2026-09-25|HUN-UKR 0:1 18:45 2026-09-25|ITA-BEL 0:2 18:45 2026-09-25|MNE-CYP 2:1 18:45 2026-09-25|POL-BIH 0:0 18:45 2026-09-25|SWE-ROU 2:1 18:45 2026-09-25|TUR-FRA 0:1 18:45 2026-09-25|SVN-SCO 0:0 13:00|BUL-LUX 1:2 16:00|FRO-KAZ 1:1 16:00|ISL-EST 1:1 16:00|SMR-FIN 0:7 16:00|ALB-BLR 2:0 18:45|CZE-CRO 1:2 18:45|ENG-ESP 2:3 18:45|MKD-SUI 0:3 18:45|SVK-MDA 2:0 18:45'],
+        ['UNL2','2026-09-29','LTU-AZE 1:1 13:00 2026-09-27|AUT-KOS 3:1 16:00 2026-09-27|DEN-WAL 2:0 16:00 2026-09-27|GIB-AND 0:0 16:00 2026-09-27|SRB-NED 1:2 16:00 2026-09-27|GER-GRE 0:1 18:45 2026-09-27|ISR-IRL 0:3 18:45 2026-09-27|NOR-POR 1:2 18:45 2026-09-27|ARM-MNE 2:3 16:00 2026-09-28|GEO-UKR 0:0 16:00 2026-09-28|LVA-CYP 0:0 16:00 2026-09-28|BEL-FRA 0:1 18:45 2026-09-28|NIR-HUN 0:0 18:45 2026-09-28|ROU-BIH 2:4 18:45 2026-09-28|SWE-POL 3:1 18:45 2026-09-28|TUR-ITA 1:4 18:45 2026-09-28|FIN-BLR 0:0 16:00|MDA-FRO 1:1 16:00|BUL-EST 0:0 18:45|CZE-ENG 0:2 18:45|ESP-CRO 4:1 18:45|LUX-ISL 0:3 18:45|SCO-SUI 0:3 18:45|SMR-ALB 0:3 18:45|SVK-KAZ 2:1 18:45|SVN-MKD 2:0 18:45'],
+        ['UNL3','2026-10-02','AZE-LIE 0:0 16:00 2026-10-01|DEN-POR 2:4 18:45 2026-10-01|GER-SRB 2:0 18:45 2026-10-01|GRE-NED 2:2 18:45 2026-10-01|IRL-AUT 2:2 18:45 2026-10-01|ISR-KOS 0:0 18:45 2026-10-01|MLT-GIB 1:1 18:45 2026-10-01|WAL-NOR 2:1 18:45 2026-10-01|KAZ-MDA 1:2 14:00|CYP-ARM 2:0 16:00|LVA-MNE 1:2 16:00|BEL-TUR 3:0 18:45|BIH-SWE 1:1 18:45|FRA-ITA 1:1 18:45|FRO-SVK 1:1 18:45|HUN-GEO 1:0 18:45|POL-ROU 6:0 18:45|UKR-NIR 0:3 18:45|FIN-ALB 2:1 13:00 2026-10-03|BLR-SMR 4:0 16:00 2026-10-03|CRO-ENG 0:7 16:00 2026-10-03|EST-LUX 1:0 16:00 2026-10-03|ISL-BUL 3:0 16:00 2026-10-03|ESP-CZE 3:1 18:45 2026-10-03|MKD-SCO 0:2 18:45 2026-10-03|SUI-SVN 2:1 18:45 2026-10-03'],
+        ['UNL4','2026-10-06','AZE-LTU 1:0 13:00 2026-10-04|KOS-AUT 1:1 16:00 2026-10-04|MLT-AND 1:0 16:00 2026-10-04|GRE-GER 0:0 18:45 2026-10-04|IRL-ISR 1:1 18:45 2026-10-04|NED-SRB 2:1 18:45 2026-10-04|POR-NOR 2:1 18:45 2026-10-04|WAL-DEN 0:1 18:45 2026-10-04|CYP-LVA 2:1 16:00 2026-10-05|BIH-POL 1:0 18:45 2026-10-05|FRA-BEL 4:1 18:45 2026-10-05|ITA-TUR 3:1 18:45 2026-10-05|MNE-ARM 0:0 18:45 2026-10-05|NIR-GEO 0:0 18:45 2026-10-05|ROU-SWE 0:1 18:45 2026-10-05|UKR-HUN 1:2 18:45 2026-10-05|KAZ-FRO 2:2 14:00|ALB-SMR 2:1 18:45|BLR-FIN 1:0 18:45|CRO-ESP 1:2 18:45|ENG-CZE 3:0 18:45|EST-ISL 0:0 18:45|LUX-BUL 0:2 18:45|MDA-SVK 0:4 18:45|SCO-SVN 1:2 18:45|SUI-MKD 3:0 18:45'],
+        ['UNL5','2026-11-13','ARM-CYP 1:1 17:00 2026-11-12|TUR-BEL 1:2 17:00 2026-11-12|ALB-FIN 2:0 19:45 2026-11-12|CZE-ESP 0:2 19:45 2026-11-12|ENG-CRO 2:1 19:45 2026-11-12|ITA-FRA 3:1 19:45 2026-11-12|MNE-LVA 2:1 19:45 2026-11-12|SMR-BLR 0:2 19:45 2026-11-12|MDA-KAZ 2:1 17:00|AND-GIB 2:0 19:45|BUL-ISL 0:5 19:45|LIE-AZE 0:1 19:45|LUX-EST 0:1 19:45|NED-GRE 7:0 19:45|SCO-MKD 2:1 19:45|SRB-GER 1:3 19:45|SVK-FRO 2:2 19:45|SVN-SUI 0:0 19:45|KOS-ISR 0:0 14:00 2026-11-14|GEO-HUN 0:2 17:00 2026-11-14|NOR-WAL 3:1 17:00 2026-11-14|AUT-IRL 1:0 19:45 2026-11-14|NIR-UKR 1:0 19:45 2026-11-14|POR-DEN 1:4 19:45 2026-11-14|ROU-POL 2:1 19:45 2026-11-14|SWE-BIH 3:2 19:45 2026-11-14'],
+        ['UNL6','2026-11-16','CYP-MNE 1:4 14:00 2026-11-15|LVA-ARM 0:0 14:00 2026-11-15|BLR-ALB 0:2 17:00 2026-11-15|FIN-SMR 7:2 17:00 2026-11-15|BEL-ITA 4:1 19:45 2026-11-15|CRO-CZE 2:1 19:45 2026-11-15|ESP-ENG 2:3 19:45 2026-11-15|FRA-TUR 2:1 19:45 2026-11-15|FRO-MDA 1:0 15:00|KAZ-SVK 2:2 15:00|EST-BUL 2:1 17:00|ISL-LUX 3:0 17:00|LTU-LIE 2:1 17:00|GER-NED 5:0 19:45|GIB-MLT 1:1 19:45|GRE-SRB 1:0 19:45|MKD-SVN 0:3 19:45|SUI-SCO 4:0 19:45|BIH-ROU 2:1 19:45 2026-11-17|DEN-NOR 2:3 19:45 2026-11-17|HUN-NIR 1:1 19:45 2026-11-17|IRL-KOS 3:0 19:45 2026-11-17|ISR-AUT 1:1 19:45 2026-11-17|POL-SWE 1:1 19:45 2026-11-17|UKR-GEO 1:0 19:45 2026-11-17|WAL-POR 2:3 19:45 2026-11-17'],
+        ['UNL7','2027-03-25','CYP-MKD - 17:00|BEL-GER - 19:45|BIH-DEN - 19:45|BLR-ISR - 19:45|ESP-FRA - 19:45|HUN-SRB - 19:45|FRO-GEO - 14:00 2027-03-27|EST-ROU - 17:00 2027-03-27|NOR-ENG - 17:00 2027-03-27|IRL-CRO - 19:45 2027-03-27|NED-POR - 19:45 2027-03-27|SVN-WAL - 19:45 2027-03-27'],
+        ['UNL8','2027-03-28','MKD-CYP - 13:00|SRB-HUN - 16:00|DEN-BIH - 18:45|FRA-ESP - 18:45|GER-BEL - 18:45|ISR-BLR - 18:45|GEO-FRO - 16:00 2027-03-30|CRO-IRL - 18:45 2027-03-30|ENG-NOR - 18:45 2027-03-30|POR-NED - 18:45 2027-03-30|ROU-EST - 18:45 2027-03-30|WAL-SVN - 18:45 2027-03-30']
+    ]);
 
     const seedFixtures = {
         PL: buildRemainingRounds(Object.keys(seedTeams.PL), plCore, 'MW', 38, '2026-08-22'),
@@ -698,20 +682,20 @@
         BUNDESLIGA: buildRemainingRounds(Object.keys(seedTeams.BUNDESLIGA), blCore, 'BL', 34, '2026-08-29'),
         UCL: uclFixtures,
         UEL: uelFixtures,
-        UNL: buildUnl(seedTeams.UNL)
+        UNL: unlFixtures
     };
 
     /* =========================================================================
      * 3. AUTHORITATIVE FootballDB & ESPN INGESTION LAYER
      * ========================================================================= */
     const FootballDB = {
-        DB_VERSION: 'v77',
-        STORAGE_KEY: 'football_predictor_db_v77',
+        DB_VERSION: 'v78',
+        STORAGE_KEY: 'football_predictor_db_v78',
         FORM_CACHE_TTL_MS: 12 * 3600 * 1000,
         AUTO_CHECK_TTL_MS: 5 * 60 * 1000,
         _autoCheckCache: {},
         SOURCE: 'external',
-        state: { version: 'v77', leagues: {} },
+        state: { version: 'v78', leagues: {} },
 
         makeCrestSvg: makeSvgCrest,
 
@@ -735,7 +719,7 @@
                 return { code, ...t, played, pts, gf, ga, gd: gf - ga, ppg: played > 0 ? pts / played : 1.0 };
             });
             if (phaseType === 'GROUP_STAGE') {
-                entries.sort((a, b) => (a.groupOrder || 99) - (b.groupOrder || 99) || b.pts - a.pts || b.gd - a.gd || b.gf - a.gf);
+                entries.sort((a, b) => (a.groupOrder || 99) - (b.groupOrder || 99) || b.pts - a.pts || (a.groupRank || 99) - (b.groupRank || 99) || b.gd - a.gd || b.gf - a.gf);
                 const gPos = {};
                 entries.forEach(e => {
                     gPos[e.group] = (gPos[e.group] || 0) + 1;
@@ -861,6 +845,27 @@
                             return;
                         }
                     }
+                    // Seamless migration from v77: preserve user's synced club leagues while refreshing UNL with verified 2026-27 ESPN results
+                    const prevRaw = localStorage.getItem('football_predictor_db_v77');
+                    if (prevRaw) {
+                        const prev = JSON.parse(prevRaw);
+                        if (prev && prev.leagues) {
+                            const migratedLeagues = {};
+                            Object.keys(cfgs).forEach(lk => {
+                                if (lk !== 'UNL' && prev.leagues[lk]?.teams && Array.isArray(prev.leagues[lk]?.fixtures)) {
+                                    const lg = prev.leagues[lk];
+                                    lg.standings = this.buildStandingsSnapshot(lg.teams, cfgs[lk].phaseType, lk);
+                                    lg.activeRound = this.resolveCurrentRoundFromFixtures(lk, lg.fixtures);
+                                    migratedLeagues[lk] = lg;
+                                } else {
+                                    migratedLeagues[lk] = this.buildSeedLeague(lk);
+                                }
+                            });
+                            this.state = { version: this.DB_VERSION, leagues: migratedLeagues };
+                            this.save();
+                            return;
+                        }
+                    }
                 }
             } catch (e) {}
 
@@ -876,6 +881,7 @@
             try {
                 if (typeof localStorage !== 'undefined') {
                     localStorage.removeItem(this.STORAGE_KEY);
+                    localStorage.removeItem('football_predictor_db_v77');
                 }
             } catch (e) {}
             const leagues = {};
@@ -1097,6 +1103,7 @@
                         if (Number.isFinite(sm.pointsFor)) t.gf = sm.pointsFor;
                         if (Number.isFinite(sm.pointsAgainst)) t.ga = sm.pointsAgainst;
                         if (Number.isFinite(sm.points)) t.pts = sm.points;
+                        if (Number.isFinite(sm.rank)) t.groupRank = sm.rank;
                         t.gd = t.gf - t.ga;
 
                         // Empirical Bayes xG/xGA update anchored to immutable baseXg/baseXga (idempotent across repeated syncs)
