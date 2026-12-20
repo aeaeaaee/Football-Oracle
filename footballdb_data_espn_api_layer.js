@@ -1181,7 +1181,7 @@
                 onProgress(`Syncing ${cfg.name} standings & live scoreboard...`);
                 const fmtYmd = (d) => `${d.getUTCFullYear()}${String(d.getUTCMonth() + 1).padStart(2, '0')}${String(d.getUTCDate()).padStart(2, '0')}`;
                 const minWinMs = nowMs - 14 * 86400000;
-                const maxWinMs = nowMs + 7 * 86400000;
+                const maxWinMs = nowMs + 2 * 86400000;
 
                 const standingsUrl = `https://site.api.espn.com/apis/v2/sports/soccer/${cfg.espnSlug}/standings`;
                 const defaultSbUrl = `https://site.api.espn.com/apis/site/v2/sports/soccer/${cfg.espnSlug}/scoreboard`;
@@ -1273,7 +1273,9 @@
                     }
                     if (!f.utcIso) return;
                     const ms = new Date(f.utcIso).getTime();
-                    if (!isNaN(ms) && ((ms >= minWinMs && ms <= maxWinMs) || (focusRound && f.round === focusRound && ms <= nowMs + 14 * 86400000))) {
+                    const inCoreWin = !isNaN(ms) && ms >= minWinMs && ms <= maxWinMs;
+                    const needsFocusOdds = Boolean(focusRound && f.round === focusRound && !f.espnOdds?.homeDec && !isNaN(ms) && ms > maxWinMs && ms <= nowMs + 14 * 86400000);
+                    if (inCoreWin || needsFocusOdds) {
                         unfinishedDates.add(fmtYmd(new Date(ms)));
                     }
                 });
@@ -1626,11 +1628,10 @@
                         const utcIso = ev.date || comp.date || null;
                         const ts = utcIso ? new Date(utcIso).getTime() : NaN;
                         const statusText = isCompleted ? 'FT' : (isLive ? (stType.shortDetail || 'LIVE') : (isSusp ? 'SUSP' : (isPpd ? 'PPD' : 'UPCOMING')));
-                        const espnOdds = parseEspnOdds(comp);
 
                         const key = `${hCode}-${aCode}`;
                         if (!harvestedOverlay.has(key)) harvestedOverlay.set(key, []);
-                        harvestedOverlay.get(key).push({ utcIso, ts, status: statusText, isLive, isCompleted, hScore, aScore, espnOdds });
+                        harvestedOverlay.get(key).push({ utcIso, ts, status: statusText, isLive, isCompleted, hScore, aScore });
                     });
                 });
 
@@ -1649,10 +1650,6 @@
                     const ov = inWindow[0];
                     if (ov.utcIso && f.utcIso !== ov.utcIso) {
                         f.utcIso = ov.utcIso;
-                        timesUpdated++;
-                    }
-                    if (ov.espnOdds) {
-                        f.espnOdds = ov.espnOdds;
                         timesUpdated++;
                     }
                     if ((ov.isCompleted || ov.isLive) && ov.hScore !== undefined && ov.aScore !== undefined) {
