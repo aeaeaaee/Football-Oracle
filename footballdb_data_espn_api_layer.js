@@ -123,6 +123,60 @@
         return Number.isFinite(num) ? num : undefined;
     }
 
+    function parseAmericanToDecimal(raw) {
+        if (raw === undefined || raw === null || raw === '') return null;
+        const s = String(raw).trim().toUpperCase();
+        if (s === 'EVEN' || s === 'EV' || s === 'PK') return 2.0;
+        const n = Number(s.replace(/^\+/, ''));
+        if (!Number.isFinite(n) || n === 0) return null;
+        const dec = n > 0 ? (1 + n / 100) : (1 + 100 / Math.abs(n));
+        return (Number.isFinite(dec) && dec > 1.01) ? Number(dec.toFixed(3)) : null;
+    }
+
+    function parseEspnOdds(comp) {
+        const list = Array.isArray(comp?.odds) ? comp.odds : [];
+        const o = list.find(x => x && typeof x === 'object');
+        if (!o) return null;
+
+        const homeAmRaw = o.moneyline?.home?.close?.odds ?? o.moneyline?.home?.open?.odds ?? o.homeTeamOdds?.moneyLine;
+        const drawAmRaw = o.moneyline?.draw?.close?.odds ?? o.moneyline?.draw?.open?.odds ?? o.drawOdds?.moneyLine;
+        const awayAmRaw = o.moneyline?.away?.close?.odds ?? o.moneyline?.away?.open?.odds ?? o.awayTeamOdds?.moneyLine;
+
+        const homeDec = parseAmericanToDecimal(homeAmRaw);
+        const drawDec = parseAmericanToDecimal(drawAmRaw);
+        const awayDec = parseAmericanToDecimal(awayAmRaw);
+        if (!homeDec || !drawDec || !awayDec) return null;
+
+        const overUnder = Number.isFinite(Number(o.overUnder)) ? Number(o.overUnder) : null;
+        const overDec = parseAmericanToDecimal(o.total?.over?.close?.odds ?? o.total?.over?.open?.odds);
+        const underDec = parseAmericanToDecimal(o.total?.under?.close?.odds ?? o.total?.under?.open?.odds);
+
+        const fmtAm = (v) => {
+            if (v === undefined || v === null || v === '') return '';
+            const s = String(v).trim();
+            if (/^[+-]/.test(s) || /^ev/i.test(s)) return s;
+            const n = Number(s);
+            return Number.isFinite(n) ? (n > 0 ? `+${n}` : `${n}`) : s;
+        };
+
+        const out = {
+            provider: o.provider?.displayName || o.provider?.name || 'ESPN',
+            homeDec,
+            drawDec,
+            awayDec,
+            homeAm: fmtAm(homeAmRaw),
+            drawAm: fmtAm(drawAmRaw),
+            awayAm: fmtAm(awayAmRaw),
+            updatedAt: new Date().toISOString()
+        };
+        if (overUnder !== null && overDec && underDec) {
+            out.overUnder = overUnder;
+            out.overDec = overDec;
+            out.underDec = underDec;
+        }
+        return out;
+    }
+
     /* =========================================================================
      * 2. VERIFIED 2026-27 TEAM ROSTERS, ALIASES & FULL-SEASON FIXTURE SEEDS (v76)
      * ========================================================================= */
@@ -1049,6 +1103,7 @@
             let apiCalls = 0;
             let standingsUpdated = false;
             let scoresUpdated = 0;
+            let oddsUpdated = 0;
             let harvestedCount = 0;
             let formsUpdated = 0;
 
@@ -1057,7 +1112,7 @@
                 onProgress(`Syncing ${cfg.name} standings & live scoreboard...`);
                 const fmtYmd = (d) => `${d.getUTCFullYear()}${String(d.getUTCMonth() + 1).padStart(2, '0')}${String(d.getUTCDate()).padStart(2, '0')}`;
                 const minWinMs = nowMs - 14 * 86400000;
-                const maxWinMs = nowMs + 2 * 86400000;
+                const maxWinMs = nowMs + 7 * 86400000;
 
                 const standingsUrl = `https://site.api.espn.com/apis/v2/sports/soccer/${cfg.espnSlug}/standings`;
                 const defaultSbUrl = `https://site.api.espn.com/apis/site/v2/sports/soccer/${cfg.espnSlug}/scoreboard`;
@@ -1140,6 +1195,7 @@
 
                 const unfinishedDates = new Set();
                 const ftCountByClub = {};
+                const focusRound = options.focusRound || null;
                 (lg.fixtures || []).forEach(f => {
                     if (f.status === 'FT') {
                         ftCountByClub[f.homeCode] = (ftCountByClub[f.homeCode] || 0) + 1;
@@ -1148,7 +1204,7 @@
                     }
                     if (!f.utcIso) return;
                     const ms = new Date(f.utcIso).getTime();
-                    if (!isNaN(ms) && ms >= minWinMs && ms <= maxWinMs) {
+                    if (!isNaN(ms) && ((ms >= minWinMs && ms <= maxWinMs) || (focusRound && f.round === focusRound && ms <= nowMs + 14 * 86400000))) {
                         unfinishedDates.add(fmtYmd(new Date(ms)));
                     }
                 });
@@ -1212,9 +1268,10 @@
                     const utcIso = ev.date || comp.date || null;
                     const ts = utcIso ? new Date(utcIso).getTime() : NaN;
                     const statusText = isCompleted ? 'FT' : (isLive ? (stType.shortDetail || 'LIVE') : (isSuspended ? 'SUSP' : (isPostponed ? 'PPD' : 'UPCOMING')));
+                    const espnOdds = parseEspnOdds(comp);
 
                     const key = `${hCode}-${aCode}`;
-                    const entry = { id: ev.id ? String(ev.id) : '', hCode, aCode, utcIso, ts, status: statusText, isLive, isCompleted, hScore, aScore };
+                    const entry = { id: ev.id ? String(ev.id) : '', hCode, aCode, utcIso, ts, status: statusText, isLive, isCompleted, hScore, aScore, espnOdds };
                     if (!harvestedOverlay.has(key)) harvestedOverlay.set(key, []);
                     const list = harvestedOverlay.get(key);
 
@@ -1227,7 +1284,9 @@
                     } else {
                         const prev = list[dupIdx];
                         if ((entry.isCompleted && !prev.isCompleted) || (entry.isLive && !prev.isCompleted) || (entry.hScore !== undefined && prev.hScore === undefined)) {
-                            list[dupIdx] = entry;
+                            list[dupIdx] = { ...entry, espnOdds: entry.espnOdds || prev.espnOdds };
+                        } else if (!prev.espnOdds && entry.espnOdds) {
+                            prev.espnOdds = entry.espnOdds;
                         }
                     }
                 };
@@ -1260,6 +1319,10 @@
 
                     const ov = inWindow[0];
                     if (ov.utcIso) f.utcIso = ov.utcIso;
+                    if (ov.espnOdds) {
+                        f.espnOdds = ov.espnOdds;
+                        oddsUpdated++;
+                    }
                     if ((ov.isCompleted || ov.isLive) && ov.hScore !== undefined && ov.aScore !== undefined) {
                         const changed = (f.status !== ov.status || f.hScore !== ov.hScore || f.aScore !== ov.aScore || f.isLive !== ov.isLive);
                         f.status = ov.status;
@@ -1364,6 +1427,7 @@
                     apiCalls,
                     standingsUpdated,
                     scoresUpdated,
+                    oddsUpdated,
                     harvestedCount,
                     formsUpdated,
                     healedIdsCount: healedIds.size,
@@ -1493,10 +1557,11 @@
                         const utcIso = ev.date || comp.date || null;
                         const ts = utcIso ? new Date(utcIso).getTime() : NaN;
                         const statusText = isCompleted ? 'FT' : (isLive ? (stType.shortDetail || 'LIVE') : (isSusp ? 'SUSP' : (isPpd ? 'PPD' : 'UPCOMING')));
+                        const espnOdds = parseEspnOdds(comp);
 
                         const key = `${hCode}-${aCode}`;
                         if (!harvestedOverlay.has(key)) harvestedOverlay.set(key, []);
-                        harvestedOverlay.get(key).push({ utcIso, ts, status: statusText, isLive, isCompleted, hScore, aScore });
+                        harvestedOverlay.get(key).push({ utcIso, ts, status: statusText, isLive, isCompleted, hScore, aScore, espnOdds });
                     });
                 });
 
@@ -1515,6 +1580,10 @@
                     const ov = inWindow[0];
                     if (ov.utcIso && f.utcIso !== ov.utcIso) {
                         f.utcIso = ov.utcIso;
+                        timesUpdated++;
+                    }
+                    if (ov.espnOdds) {
+                        f.espnOdds = ov.espnOdds;
                         timesUpdated++;
                     }
                     if ((ov.isCompleted || ov.isLive) && ov.hScore !== undefined && ov.aScore !== undefined) {
