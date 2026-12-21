@@ -298,7 +298,7 @@
                         <span>💎 Recommended Value Matches</span>
                         <span id="valuePicksMetaBadge" class="px-2 py-0.5 rounded-full bg-purple-950/80 text-[10px] font-bold text-purple-200 border border-purple-700/60 normal-case">Scanning Round...</span>
                     </h2>
-                    <p class="text-[11px] text-purple-200/75 mt-0.5">Upcoming matches where ESPN bookmaker odds offer strong value over our Fair Odds • Click any pick to inspect</p>
+                    <p class="text-[11px] text-purple-200/75 mt-0.5">Upcoming matches where ESPN Home/Away bookmaker odds offer strong value over our Fair Odds • Click any pick to inspect</p>
                 </div>
                 <span id="valuePicksProviderTag" class="hidden px-2.5 py-1 rounded-lg bg-[#0b0f1b] border border-emerald-500/30 text-[10px] font-bold text-emerald-300">Bookmaker: DraftKings</span>
             </div>
@@ -2189,13 +2189,13 @@
                 const evPct = (o.prob * o.bookOdds - 1) * 100;
                 const probEdgePp = (o.prob - impliedProb) * 100;
                 const oddsDiff = o.bookOdds - fairOdds;
-                const thumbs = getValueThumbs(evPct, o.prob);
+                const thumbs = o.side === 'D' ? '' : getValueThumbs(evPct, o.prob);
                 return { ...o, fairOdds, impliedProb, evPct, probEdgePp, oddsDiff, thumbs };
             });
 
-            // Guardrails: require EV >= +10% and model win prob >= 20% to highlight only clear value picks
+            // Guardrails: exclude Draws (high variance), require EV >= +10% and win prob >= 20%
             const qualified = outcomes
-                .filter(o => o.evPct >= 10.0 && o.prob >= 0.20)
+                .filter(o => o.side !== 'D' && o.evPct >= 10.0 && o.prob >= 0.20)
                 .sort((a, b) => b.evPct - a.evPct);
             const bestAny = outcomes.slice().sort((a, b) => b.evPct - a.evPct)[0] || null;
             const bestPick = qualified[0] || null;
