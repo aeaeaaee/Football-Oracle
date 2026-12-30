@@ -820,9 +820,12 @@
     const FootballDB = {
         DB_VERSION: 'v79',
         STORAGE_KEY: 'football_predictor_db_v79',
+        FLAGGED_STORAGE_KEY: 'football_predictor_flagged_v1',
+        FLAGGED_EXPIRE_AFTER_FT_MS: 15 * 60 * 1000,
         FORM_CACHE_TTL_MS: 12 * 3600 * 1000,
         AUTO_CHECK_TTL_MS: 5 * 60 * 1000,
         _autoCheckCache: {},
+        _flaggedRecords: [],
         SOURCE: 'external',
         state: { version: 'v79', leagues: {} },
 
@@ -989,6 +992,7 @@
                             });
                             this.state = parsed;
                             if (repaired) this.save();
+                            this._loadFlaggedRecords();
                             return;
                         }
                     }
@@ -1016,6 +1020,7 @@
                         });
                         this.state = { version: this.DB_VERSION, leagues: migratedLeagues };
                         this.save();
+                        this._loadFlaggedRecords();
                         return;
                     }
                 }
@@ -1027,6 +1032,7 @@
             });
             this.state = { version: this.DB_VERSION, leagues };
             this.save();
+            this._loadFlaggedRecords();
         },
 
         resetToSeed() {
@@ -1534,6 +1540,7 @@
                 lg.activeRound = this.resolveCurrentRoundFromFixtures(leagueKey, lg.fixtures);
                 lg.lastSyncedAt = new Date().toISOString();
                 this.save();
+                this.refreshFlaggedRecordStatuses();
 
                 return {
                     apiCalls,
@@ -1746,14 +1753,228 @@
                     lg.activeRound = this.resolveCurrentRoundFromFixtures(leagueKey, lg.fixtures);
                     lg.lastSyncedAt = new Date().toISOString();
                     this.save();
+                    this.refreshFlaggedRecordStatuses();
                 } else if (timesUpdated > 0) {
                     this.save();
+                    this.refreshFlaggedRecordStatuses();
                 }
 
                 return { skipped: false, apiCalls, scoresUpdated, timesUpdated, formsUpdated, activeRound: lg.activeRound };
             } catch (err) {
                 return { skipped: false, error: err?.message || 'Auto-check failed', apiCalls, scoresUpdated: 0 };
             }
+        },
+
+        /* -------------------------------------------------------------------------
+         * FLAGGED MATCH RECORD STORE (Cross-Competition Tracker • Auto-Removes 15m after FT)
+         * ------------------------------------------------------------------------- */
+        _loadFlaggedRecords() {
+            try {
+                if (typeof localStorage !== 'undefined') {
+                    const raw = localStorage.getItem(this.FLAGGED_STORAGE_KEY);
+                    if (raw) {
+                        const parsed = JSON.parse(raw);
+                        if (Array.isArray(parsed)) {
+                            this._flaggedRecords = parsed;
+                            this.refreshFlaggedRecordStatuses();
+                            return;
+                        }
+                    }
+                }
+            } catch (e) {}
+            this._flaggedRecords = [];
+        },
+
+        _saveFlaggedRecords() {
+            try {
+                if (typeof localStorage !== 'undefined') {
+                    localStorage.setItem(this.FLAGGED_STORAGE_KEY, JSON.stringify(this._flaggedRecords || []));
+                }
+            } catch (e) {}
+        },
+
+        upsertFlaggedRecords(items, nowMs = Date.now()) {
+            if (!Array.isArray(items) || items.length === 0) return 0;
+            const byKey = new Map();
+            (this._flaggedRecords || []).forEach(r => byKey.set(r.key, r));
+            let changed = 0;
+
+            items.forEach(item => {
+                if (!item || !item.key) return;
+                const prev = byKey.get(item.key);
+                if (prev) {
+                    // Respect manual dismissal by the user
+                    if (prev.dismissed) return;
+                    // Freeze pre-match pick once the fixture is LIVE or FT
+                    if (prev.status === 'FT' || prev.isLive) return;
+                    const diff = (
+                        prev.pickSide !== item.pickSide ||
+                        prev.fairOdds !== item.fairOdds ||
+                        prev.bookOdds !== item.bookOdds ||
+                        prev.evPct !== item.evPct ||
+                        prev.thumbs !== item.thumbs ||
+                        prev.utcIso !== item.utcIso
+                    );
+                    if (diff) {
+                        Object.assign(prev, {
+                            utcIso: item.utcIso || prev.utcIso,
+                            pickSide: item.pickSide,
+                            pickLabel: item.pickLabel,
+                            modelProb: item.modelProb,
+                            fairOdds: item.fairOdds,
+                            bookOdds: item.bookOdds,
+                            evPct: item.evPct,
+                            thumbs: item.thumbs,
+                            provider: item.provider || prev.provider
+                        });
+                        changed++;
+                    }
+                } else {
+                    const rec = {
+                        key: item.key,
+                        leagueKey: item.leagueKey,
+                        leagueName: item.leagueName || cfgs[item.leagueKey]?.name || item.leagueKey,
+                        round: item.round,
+                        homeCode: item.homeCode,
+                        awayCode: item.awayCode,
+                        homeShort: item.homeShort || item.homeCode,
+                        awayShort: item.awayShort || item.awayCode,
+                        homeName: item.homeName || item.homeCode,
+                        awayName: item.awayName || item.awayCode,
+                        utcIso: item.utcIso || null,
+                        pickSide: item.pickSide,
+                        pickLabel: item.pickLabel,
+                        modelProb: item.modelProb,
+                        fairOdds: item.fairOdds,
+                        bookOdds: item.bookOdds,
+                        evPct: item.evPct,
+                        thumbs: item.thumbs || '👍',
+                        provider: item.provider || 'DraftKings',
+                        recordedAt: new Date(nowMs).toISOString(),
+                        status: 'UPCOMING',
+                        isLive: false,
+                        hScore: undefined,
+                        aScore: undefined,
+                        outcome: 'PENDING',
+                        finishedAtMs: null,
+                        dismissed: false
+                    };
+                    this._flaggedRecords.push(rec);
+                    byKey.set(rec.key, rec);
+                    changed++;
+                }
+            });
+
+            if (changed > 0) this._saveFlaggedRecords();
+            this.refreshFlaggedRecordStatuses(nowMs);
+            return changed;
+        },
+
+        refreshFlaggedRecordStatuses(nowMs = Date.now()) {
+            const expireMs = this.FLAGGED_EXPIRE_AFTER_FT_MS || (15 * 60 * 1000);
+            let changed = false;
+
+            (this._flaggedRecords || []).forEach(rec => {
+                if (rec.dismissed) return;
+                const lg = this.state?.leagues?.[rec.leagueKey];
+                const f = (lg?.fixtures || []).find(x =>
+                    x.round === rec.round && x.homeCode === rec.homeCode && x.awayCode === rec.awayCode
+                );
+                if (!f) return;
+
+                if (f.utcIso && rec.utcIso !== f.utcIso) { rec.utcIso = f.utcIso; changed = true; }
+                const nextLive = Boolean(f.isLive);
+                const nextStatus = f.status || 'UPCOMING';
+                if (rec.status !== nextStatus || rec.isLive !== nextLive || rec.hScore !== f.hScore || rec.aScore !== f.aScore) {
+                    rec.status = nextStatus;
+                    rec.isLive = nextLive;
+                    rec.hScore = f.hScore;
+                    rec.aScore = f.aScore;
+                    changed = true;
+                }
+
+                if (f.status === 'FT' && f.hScore !== undefined && f.aScore !== undefined) {
+                    const won = (rec.pickSide === 'H' && f.hScore > f.aScore) || (rec.pickSide === 'A' && f.aScore > f.hScore);
+                    const nextOutcome = won ? 'WON' : 'LOST';
+                    if (rec.outcome !== nextOutcome) {
+                        rec.outcome = nextOutcome;
+                        changed = true;
+                    }
+                    if (!rec.finishedAtMs) {
+                        const kickMs = rec.utcIso ? Date.parse(rec.utcIso) : NaN;
+                        const estFinishMs = !isNaN(kickMs) ? (kickMs + 115 * 60 * 1000) : nowMs;
+                        // If the match finished >15m ago before we observed FT, anchor to estimated FT so it auto-prunes promptly;
+                        // otherwise anchor to nowMs so the user gets a full 15-minute post-FT window to inspect the result.
+                        rec.finishedAtMs = (!isNaN(kickMs) && nowMs > estFinishMs + expireMs) ? estFinishMs : nowMs;
+                        changed = true;
+                    }
+                }
+            });
+
+            const prunedCount = this.pruneExpiredFlaggedRecords(nowMs, false);
+            if (changed || prunedCount > 0) this._saveFlaggedRecords();
+            return {
+                activeCount: (this._flaggedRecords || []).filter(r => !r.dismissed).length,
+                prunedCount
+            };
+        },
+
+        pruneExpiredFlaggedRecords(nowMs = Date.now(), saveNow = true) {
+            const expireMs = this.FLAGGED_EXPIRE_AFTER_FT_MS || (15 * 60 * 1000);
+            const before = (this._flaggedRecords || []).length;
+            this._flaggedRecords = (this._flaggedRecords || []).filter(rec => {
+                if (rec.dismissed) {
+                    // Drop old dismissed tombstones 24h after kickoff
+                    const kickMs = rec.utcIso ? Date.parse(rec.utcIso) : NaN;
+                    return isNaN(kickMs) || (nowMs - kickMs < 24 * 3600 * 1000);
+                }
+                if (rec.status === 'FT' && rec.finishedAtMs && (nowMs - rec.finishedAtMs >= expireMs)) {
+                    return false;
+                }
+                return true;
+            });
+            const pruned = before - this._flaggedRecords.length;
+            if (pruned > 0 && saveNow) this._saveFlaggedRecords();
+            return pruned;
+        },
+
+        getFlaggedRecords(nowMs = Date.now()) {
+            this.refreshFlaggedRecordStatuses(nowMs);
+            const expireMs = this.FLAGGED_EXPIRE_AFTER_FT_MS || (15 * 60 * 1000);
+            return (this._flaggedRecords || [])
+                .filter(r => !r.dismissed)
+                .map(r => {
+                    const remainingMs = (r.status === 'FT' && r.finishedAtMs)
+                        ? Math.max(0, expireMs - (nowMs - r.finishedAtMs))
+                        : null;
+                    return { ...r, remainingMs };
+                })
+                .sort((a, b) => {
+                    const rank = x => x.isLive ? 0 : (x.status === 'FT' ? 1 : 2);
+                    const ra = rank(a), rb = rank(b);
+                    if (ra !== rb) return ra - rb;
+                    if (ra === 1) return (b.finishedAtMs || 0) - (a.finishedAtMs || 0);
+                    const ta = a.utcIso ? Date.parse(a.utcIso) : Number.POSITIVE_INFINITY;
+                    const tb = b.utcIso ? Date.parse(b.utcIso) : Number.POSITIVE_INFINITY;
+                    return (Number.isNaN(ta) ? Number.POSITIVE_INFINITY : ta) - (Number.isNaN(tb) ? Number.POSITIVE_INFINITY : tb);
+                });
+        },
+
+        removeFlaggedRecord(key) {
+            const hit = (this._flaggedRecords || []).find(r => r.key === key);
+            if (!hit) return false;
+            hit.dismissed = true;
+            this._saveFlaggedRecords();
+            return true;
+        },
+
+        clearFlaggedRecords(onlyFinished = false) {
+            if (onlyFinished) {
+                this._flaggedRecords = (this._flaggedRecords || []).filter(r => r.status !== 'FT');
+            } else {
+                (this._flaggedRecords || []).forEach(r => { r.dismissed = true; });
+            }
+            this._saveFlaggedRecords();
         }
     };
 
