@@ -190,6 +190,7 @@
         .trim();
 
     const EXTRA_NAME_ALIASES = {
+        'LALIGA:DEP': ['deportivo', 'deportivo la coruna'], 'LALIGA:ALA': ['alaves', 'deportivo alaves'],
         'UCL:COM': ['como'], 'UCL:BOD': ['bodo', 'glimt', 'bodo glimt'], 'UCL:VIK': ['viking'],
         'UCL:SHK': ['shakhtar', 'donetsk'], 'UCL:BRU': ['brugge', 'club brugge'], 'UCL:SCP': ['sporting cp', 'sporting lisbon'],
         'UCL:GAL': ['galatasaray'], 'UCL:FEN': ['fenerbahce'], 'UCL:SLA': ['slavia prague', 'slavia praha'],
@@ -251,166 +252,166 @@
 
     const seedTeams = {
         PL: {
-            ARS: mkClub(359, "Arsenal", "ARS", "#EF0107", 2.02, 0.78, 13, 20, 10, 30, 1, 'WWDDD', 91.5),
-            MCI: mkClub(382, "Manchester City", "MCI", "#6CABDD", 2.15, 0.92, 13, 26, 16, 26, 2, 'LLDDW', 92.4),
-            LIV: mkClub(364, "Liverpool", "LIV", "#C8102E", 1.88, 0.98, 13, 21, 12, 25, 3, 'LWWDW', 91.2),
-            BHA: mkClub(331, "Brighton & Hove Albion", "BHA", "#0057B8", 1.94, 0.95, 13, 26, 10, 23, 4, 'WWLLD', 75.4),
-            BOU: mkClub(349, "Bournemouth", "BOU", "#DA291C", 1.56, 1.24, 13, 20, 15, 22, 5, 'WWWWD', 71.2, G('optimized/IcOt-hrK04B-RlRwI3R0yA')),
-            BRE: mkClub(337, "Brentford", "BRE", "#E30613", 1.72, 1.08, 13, 25, 12, 21, 6, 'WLWWD', 70.8),
-            LEE: mkClub(357, "Leeds United", "LEE", "#1D428A", 1.42, 1.08, 13, 17, 11, 20, 7, 'LWWWL', 65.8),
-            CHE: mkClub(363, "Chelsea", "CHE", "#034694", 1.82, 1.24, 13, 24, 24, 19, 8, 'WLLLW', 82.8),
-            NEW: mkClub(361, "Newcastle United", "NEW", "#241F20", 1.52, 1.38, 13, 18, 19, 19, 9, 'LDDWW', 78.6),
-            HUL: mkClub(306, "Hull City", "HUL", "#F5A12D", 1.32, 1.18, 13, 17, 14, 18, 10, 'DLWWD', 58.2, G('optimized/riiyZbb1JHuFQgZ3831jUQ')),
-            TOT: mkClub(367, "Tottenham Hotspur", "TOT", "#132257", 1.68, 1.18, 12, 14, 11, 18, 11, 'WWLWW', 80.5),
-            AVL: mkClub(362, "Aston Villa", "AVL", "#670E36", 1.45, 1.32, 13, 18, 20, 18, 12, 'DDDDW', 83.2),
-            EVE: mkClub(368, "Everton", "EVE", "#003399", 1.24, 1.24, 13, 14, 17, 17, 13, 'WWLDL', 68.5),
-            COV: mkClub(388, "Coventry City", "COV", "#0593D0", 1.28, 1.52, 13, 15, 24, 15, 14, 'WLWLW', 57.8, G('optimized/KHpmY4tIwqiutl8Cfl0MAw')),
-            NFO: mkClub(393, "Nottingham Forest", "NFO", "#DD0000", 1.18, 1.38, 13, 13, 18, 13, 15, 'LWLWD', 69.0),
-            IPS: mkClub(373, "Ipswich Town", "IPS", "#3A64A3", 1.34, 1.56, 13, 17, 26, 12, 16, 'DLLDL', 62.5),
-            FUL: mkClub(370, "Fulham", "FUL", "#111827", 1.32, 1.28, 12, 12, 15, 11, 17, 'WDDDL', 70.2),
-            SUN: mkClub(366, "Sunderland", "SUN", "#EB172B", 1.05, 1.62, 13, 9, 21, 9, 18, 'LWDLL', 63.0, G('optimized/CQFeTfHrtxqgr3VKWtTwfA')),
-            MUN: mkClub(360, "Manchester United", "MUN", "#DA291C", 1.35, 1.58, 13, 15, 29, 8, 19, 'LDLLL', 79.8),
-            CRY: mkClub(384, "Crystal Palace", "CRY", "#1B458F", 1.18, 1.72, 13, 15, 32, 7, 20, 'LLLLL', 70.4, G('optimized/8piQOzndGmApKYTcvyN9vA'))
+            ARS: mkClub(359, "Arsenal", "ARS", "#EF0107", 2.02, 0.78, 18, 31, 16, 41, 1, 'WWDDD', 91.5),
+            MCI: mkClub(382, "Manchester City", "MCI", "#6CABDD", 2.15, 0.92, 18, 34, 22, 35, 2, 'LLDDW', 92.4),
+            LIV: mkClub(364, "Liverpool", "LIV", "#C8102E", 1.88, 0.98, 17, 24, 17, 30, 5, 'LWWDW', 91.2),
+            BHA: mkClub(331, "Brighton & Hove Albion", "BHA", "#0057B8", 1.94, 0.95, 18, 37, 12, 34, 3, 'WWLLD', 75.4),
+            BOU: mkClub(349, "Bournemouth", "BOU", "#DA291C", 1.56, 1.24, 18, 24, 23, 26, 10, 'WWWWD', 71.2, G('optimized/IcOt-hrK04B-RlRwI3R0yA')),
+            BRE: mkClub(337, "Brentford", "BRE", "#E30613", 1.72, 1.08, 18, 32, 18, 29, 6, 'WLWWD', 70.8),
+            LEE: mkClub(357, "Leeds United", "LEE", "#1D428A", 1.42, 1.08, 18, 27, 14, 30, 4, 'LWWWL', 65.8),
+            CHE: mkClub(363, "Chelsea", "CHE", "#034694", 1.82, 1.24, 18, 37, 30, 29, 7, 'WLLLW', 82.8),
+            NEW: mkClub(361, "Newcastle United", "NEW", "#241F20", 1.52, 1.38, 18, 28, 25, 26, 9, 'LDDWW', 78.6),
+            HUL: mkClub(306, "Hull City", "HUL", "#F5A12D", 1.32, 1.18, 18, 23, 22, 25, 11, 'DLWWD', 58.2, G('optimized/riiyZbb1JHuFQgZ3831jUQ')),
+            TOT: mkClub(367, "Tottenham Hotspur", "TOT", "#132257", 1.68, 1.18, 18, 19, 18, 24, 12, 'WWLWW', 80.5),
+            AVL: mkClub(362, "Aston Villa", "AVL", "#670E36", 1.45, 1.32, 17, 31, 23, 28, 8, 'DDDDW', 83.2),
+            EVE: mkClub(368, "Everton", "EVE", "#003399", 1.24, 1.24, 18, 18, 25, 19, 14, 'WWLDL', 68.5),
+            COV: mkClub(388, "Coventry City", "COV", "#0593D0", 1.28, 1.52, 18, 19, 40, 16, 17, 'WLWLW', 57.8, G('optimized/KHpmY4tIwqiutl8Cfl0MAw')),
+            NFO: mkClub(393, "Nottingham Forest", "NFO", "#DD0000", 1.18, 1.38, 18, 19, 25, 19, 13, 'LWLWD', 69.0),
+            IPS: mkClub(373, "Ipswich Town", "IPS", "#3A64A3", 1.34, 1.56, 18, 18, 39, 13, 20, 'DLLDL', 62.5),
+            FUL: mkClub(370, "Fulham", "FUL", "#111827", 1.32, 1.28, 18, 16, 29, 13, 18, 'WDDDL', 70.2),
+            SUN: mkClub(366, "Sunderland", "SUN", "#EB172B", 1.05, 1.62, 18, 16, 27, 17, 16, 'LWDLL', 63.0, G('optimized/CQFeTfHrtxqgr3VKWtTwfA')),
+            MUN: mkClub(360, "Manchester United", "MUN", "#DA291C", 1.35, 1.58, 18, 25, 35, 17, 15, 'LDLLL', 79.8),
+            CRY: mkClub(384, "Crystal Palace", "CRY", "#1B458F", 1.18, 1.72, 18, 23, 41, 13, 19, 'LLLLL', 70.4, G('optimized/8piQOzndGmApKYTcvyN9vA'))
         },
         LALIGA: {
-            BAR: mkClub(83, "FC Barcelona", "BAR", "#A50044", 2.48, 0.96, 15, 58, 17, 42, 1, 'WWWWW', 91.4),
-            RMA: mkClub(86, "Real Madrid", "RMA", "#FEBE10", 2.24, 0.88, 15, 38, 13, 36, 2, 'WWWLW', 93.8),
-            ATM: mkClub(1068, "Atlético Madrid", "ATM", "#CB3524", 1.82, 0.82, 15, 30, 14, 34, 3, 'WLWWL', 86.5),
-            BET: mkClub(244, "Real Betis", "BET", "#0BB363", 1.56, 1.15, 14, 21, 17, 27, 4, 'DWWDL', 77.4),
-            SEV: mkClub(243, "Sevilla FC", "SEV", "#D41920", 1.36, 1.38, 14, 22, 22, 22, 5, 'WLDDW', 72.5),
-            RSO: mkClub(89, "Real Sociedad", "RSO", "#0067B1", 1.58, 1.38, 15, 25, 31, 22, 6, 'LWLLL', 75.2, G('optimized/w8tb1aeBfVZIj9tZXf7eZg')),
-            RAC: mkClub(87, "Racing Santander", "RAC", "#009640", 1.38, 1.82, 14, 23, 33, 20, 7, 'WLWWW', 56.2),
-            ATH: mkClub(93, "Athletic Club", "ATH", "#EE2523", 1.44, 1.04, 13, 19, 15, 19, 8, 'WWDLW', 74.6),
-            ALA: mkClub(96, "Deportivo Alavés", "ALA", "#0057A3", 1.32, 1.34, 14, 20, 19, 19, 9, 'DLDWW', 63.0),
-            VIL: mkClub(102, "Villarreal CF", "VIL", "#FFE667", 1.54, 1.32, 14, 21, 19, 18, 10, 'WLWLW', 75.8),
-            ESP: mkClub(88, "RCD Espanyol", "ESP", "#007FC8", 1.18, 1.16, 14, 14, 14, 16, 11, 'LWDWD', 61.8),
-            OSA: mkClub(97, "CA Osasuna", "OSA", "#D91A2A", 1.15, 1.48, 14, 14, 24, 16, 12, 'LLDWD', 65.5),
-            DEP: mkClub(90, "Deportivo La Coruña", "DEP", "#0055A4", 1.26, 1.28, 14, 17, 22, 15, 13, 'LWDLL', 59.0, G('24AIbS9gqrkm2oS_PKqKEw')),
-            RAY: mkClub(101, "Rayo Vallecano", "RAY", "#E53027", 1.24, 1.52, 13, 16, 22, 15, 14, 'LWLLW', 64.2),
-            CEL: mkClub(85, "Celta Vigo", "CEL", "#8AC3EE", 1.16, 1.08, 14, 12, 14, 13, 15, 'DLDLL', 67.8, G('optimized/wpdhixHP_sloegfP0UlwAw')),
-            VAL: mkClub(94, "Valencia CF", "VAL", "#FF6600", 1.02, 1.44, 14, 10, 21, 13, 16, 'LWLWD', 66.8),
-            GET: mkClub(2922, "Getafe CF", "GET", "#005999", 0.94, 1.42, 14, 8, 21, 13, 17, 'LWLLD', 63.8),
-            LEV: mkClub(1538, "Levante UD", "LEV", "#0055A4", 1.28, 1.52, 14, 18, 25, 12, 18, 'LLDDL', 59.4),
-            ELC: mkClub(3751, "Elche CF", "ELC", "#00843D", 1.18, 1.46, 14, 17, 24, 11, 19, 'WLLDL', 58.6),
-            MAL: mkClub(99, "Málaga CF", "MAL", "#009EE2", 0.96, 1.62, 14, 12, 28, 5, 20, 'DLLLL', 55.8, G('optimized/cPQnNrl3qcM5x70V14TuYA'))
+            BAR: mkClub(83, "FC Barcelona", "BAR", "#A50044", 2.48, 0.96, 18, 71, 18, 51, 1, 'WWWWW', 91.4),
+            RMA: mkClub(86, "Real Madrid", "RMA", "#FEBE10", 2.24, 0.88, 18, 47, 14, 43, 2, 'WWWLW', 93.8),
+            ATM: mkClub(1068, "Atlético Madrid", "ATM", "#CB3524", 1.82, 0.82, 18, 39, 22, 38, 3, 'WLWWL', 86.5),
+            BET: mkClub(244, "Real Betis", "BET", "#0BB363", 1.56, 1.15, 17, 29, 25, 31, 4, 'DWWDL', 77.4),
+            SEV: mkClub(243, "Sevilla FC", "SEV", "#D41920", 1.36, 1.38, 17, 32, 23, 29, 5, 'WLDDW', 72.5),
+            RSO: mkClub(89, "Real Sociedad", "RSO", "#0067B1", 1.58, 1.38, 18, 28, 37, 25, 8, 'LWLLL', 75.2, G('optimized/w8tb1aeBfVZIj9tZXf7eZg')),
+            RAC: mkClub(87, "Racing Santander", "RAC", "#009640", 1.38, 1.82, 17, 25, 40, 21, 12, 'WLWWW', 56.2),
+            ATH: mkClub(93, "Athletic Club", "ATH", "#EE2523", 1.44, 1.04, 17, 28, 18, 27, 6, 'WWDLW', 74.6),
+            ALA: mkClub(90, "Deportivo Alavés", "ALA", "#0057A3", 1.32, 1.34, 17, 20, 27, 19, 13, 'DLDWW', 63.0),
+            VIL: mkClub(102, "Villarreal CF", "VIL", "#FFE667", 1.54, 1.32, 17, 29, 21, 27, 7, 'WLWLW', 75.8),
+            ESP: mkClub(88, "RCD Espanyol", "ESP", "#007FC8", 1.18, 1.16, 17, 19, 17, 21, 10, 'LWDWD', 61.8),
+            OSA: mkClub(97, "CA Osasuna", "OSA", "#D91A2A", 1.15, 1.48, 17, 17, 32, 19, 14, 'LLDWD', 65.5),
+            DEP: mkClub(90, "Deportivo La Coruña", "DEP", "#0055A4", 1.26, 1.28, 17, 20, 27, 19, 13, 'LWDLL', 59.0, G('24AIbS9gqrkm2oS_PKqKEw')),
+            RAY: mkClub(101, "Rayo Vallecano", "RAY", "#E53027", 1.24, 1.52, 17, 21, 32, 21, 11, 'LWLLW', 64.2),
+            CEL: mkClub(85, "Celta Vigo", "CEL", "#8AC3EE", 1.16, 1.08, 17, 14, 21, 14, 17, 'DLDLL', 67.8, G('optimized/wpdhixHP_sloegfP0UlwAw')),
+            VAL: mkClub(94, "Valencia CF", "VAL", "#FF6600", 1.02, 1.44, 17, 15, 25, 17, 15, 'LWLWD', 66.8),
+            GET: mkClub(2922, "Getafe CF", "GET", "#005999", 0.94, 1.42, 17, 9, 26, 16, 16, 'LWLLD', 63.8),
+            LEV: mkClub(1538, "Levante UD", "LEV", "#0055A4", 1.28, 1.52, 17, 22, 31, 13, 18, 'LLDDL', 59.4),
+            ELC: mkClub(3751, "Elche CF", "ELC", "#00843D", 1.18, 1.46, 17, 17, 28, 12, 19, 'WLLDL', 58.6),
+            MAL: mkClub(99, "Málaga CF", "MAL", "#009EE2", 0.96, 1.62, 17, 15, 43, 5, 20, 'DLLLL', 55.8, G('optimized/cPQnNrl3qcM5x70V14TuYA'))
         },
         SERIEA: {
-            LAZ: mkClub(112, "Lazio", "LAZ", "#87D8F7", 1.98, 0.88, 13, 30, 10, 35, 1, 'WWDWW', 79.4, G('optimized/VCmS5WyitnqY3ECAr0UYGw')),
-            ROM: mkClub(104, "AS Roma", "ROM", "#8E1F2F", 2.28, 0.92, 13, 40, 11, 33, 2, 'WWWWW', 81.4, G('optimized/BQdP4jUBFJfG7U_JBsFIMg')),
-            INT: mkClub(110, "Inter Milan", "INT", "#010E80", 2.24, 1.04, 13, 36, 17, 32, 3, 'WLWDW', 89.2, G('optimized/l2-icwsMhIvsbRw8AwC1yg')),
-            MIL: mkClub(103, "AC Milan", "MIL", "#FB090B", 1.96, 1.02, 13, 29, 14, 30, 4, 'LWWWW', 82.6, G('optimized/0E1JciuKLW0EbG48I5cFRQ')),
-            COM: mkClub(2572, "Como 1907", "COM", "#0055A4", 1.72, 0.90, 13, 23, 10, 29, 5, 'WWLWW', 70.2, G('13phr148I8nZgDiw1df0dQ')),
-            FRO: mkClub(3267, "Frosinone", "FRO", "#FACC15", 1.74, 1.38, 13, 28, 20, 23, 6, 'WWLLW', 60.5, G('optimized/_J6w-PL2RjW-fRR-D7Dl-w')),
-            JUV: mkClub(111, "Juventus", "JUV", "#111827", 1.62, 1.08, 13, 19, 15, 21, 7, 'LWDWL', 84.5, G('optimized/Y5vu3UZBApWMe4i66MimpA')),
-            NAP: mkClub(114, "Napoli", "NAP", "#12A0D7", 1.66, 1.04, 13, 19, 14, 19, 8, 'WLDWD', 80.8, G('optimized/ueX_32AIja-hLmJSHpUuFg')),
-            BOL: mkClub(107, "Bologna", "BOL", "#1A2F48", 1.44, 1.12, 13, 17, 15, 19, 9, 'WWWDD', 73.2, G('optimized/WnKdNmw06v2lz7HjhqPRPw')),
-            ATA: mkClub(105, "Atalanta", "ATA", "#1E71B8", 1.76, 1.48, 13, 23, 25, 18, 10, 'DLWDW', 81.8, G('aRlyKnUTdE3GoCZaofdwvg')),
-            GEN: mkClub(3263, "Genoa", "GEN", "#AD1919", 1.18, 1.38, 13, 13, 20, 16, 11, 'WWLWL', 63.5, G('optimized/85QkdgIOpAt-_EuQ9mKTPg')),
-            CAG: mkClub(2925, "Cagliari", "CAG", "#002350", 1.08, 1.32, 13, 10, 18, 16, 12, 'LLWLL', 62.2, G('optimized/e9XfySyGdfyJ4UzEkYwENw')),
-            TOR: mkClub(239, "Torino", "TOR", "#8A1E03", 1.28, 1.42, 13, 16, 20, 14, 13, 'LLDLL', 66.8, G('optimized/ovE3HSEx4GWXkW8GU7KVhA')),
-            MON: mkClub(4007, "Monza", "MON", "#E30613", 1.36, 1.76, 13, 20, 29, 10, 14, 'LLLWL', 60.8, G('optimized/g2S0HUWrWZX9hwKC87W11Q')),
-            LEC: mkClub(113, "Lecce", "LEC", "#E30613", 1.14, 1.68, 13, 13, 27, 10, 15, 'LLDLL', 61.0, G('optimized/tIaC5FB7Gm8CIULc77qMjg')),
-            FIO: mkClub(109, "Fiorentina", "FIO", "#482E92", 1.42, 1.68, 13, 17, 29, 9, 16, 'DWDLL', 74.5, G('optimized/h-HS2cEVCwMJZFSlwYeWmA')),
-            UDI: mkClub(118, "Udinese", "UDI", "#111827", 1.22, 1.62, 13, 14, 26, 9, 17, 'DLLDW', 64.5, G('optimized/92Aw_iasBENKmzvdpbTpHQ')),
-            SAS: mkClub(3997, "Sassuolo", "SAS", "#00A752", 1.32, 1.84, 13, 16, 31, 9, 18, 'LLLLD', 62.0, G('optimized/GoeTFIVAZLA5JWk0-A6B0A')),
-            PAR: mkClub(115, "Parma", "PAR", "#1D428A", 1.04, 1.64, 13, 10, 25, 8, 19, 'DWLLL', 62.8, G('optimized/Pr7ZXZlx34eEXdUMTkLvkw')),
-            VEN: mkClub(1790, "Venezia", "VEN", "#006A4E", 0.96, 1.66, 13, 8, 25, 7, 20, 'LLWLD', 59.2, G('optimized/S5qwh0Wd4RMAX-XRKTNgmA'))
+            LAZ: mkClub(112, "Lazio", "LAZ", "#87D8F7", 1.98, 0.88, 16, 40, 15, 42, 1, 'WWDWW', 79.4, G('optimized/VCmS5WyitnqY3ECAr0UYGw')),
+            ROM: mkClub(104, "AS Roma", "ROM", "#8E1F2F", 2.28, 0.92, 16, 41, 17, 33, 4, 'WWWWW', 81.4, G('optimized/BQdP4jUBFJfG7U_JBsFIMg')),
+            INT: mkClub(110, "Inter Milan", "INT", "#010E80", 2.24, 1.04, 16, 48, 25, 37, 2, 'WLWDW', 89.2, G('optimized/l2-icwsMhIvsbRw8AwC1yg')),
+            MIL: mkClub(103, "AC Milan", "MIL", "#FB090B", 1.96, 1.02, 16, 32, 16, 35, 3, 'LWWWW', 82.6, G('optimized/0E1JciuKLW0EbG48I5cFRQ')),
+            COM: mkClub(2572, "Como 1907", "COM", "#0055A4", 1.72, 0.90, 16, 26, 14, 33, 5, 'WWLWW', 70.2, G('13phr148I8nZgDiw1df0dQ')),
+            FRO: mkClub(4057, "Frosinone", "FRO", "#FACC15", 1.74, 1.38, 16, 37, 32, 27, 7, 'WWLLW', 60.5, G('optimized/_J6w-PL2RjW-fRR-D7Dl-w')),
+            JUV: mkClub(111, "Juventus", "JUV", "#111827", 1.62, 1.08, 16, 27, 17, 27, 6, 'LWDWL', 84.5, G('optimized/Y5vu3UZBApWMe4i66MimpA')),
+            NAP: mkClub(114, "Napoli", "NAP", "#12A0D7", 1.66, 1.04, 16, 22, 18, 21, 10, 'WLDWD', 80.8, G('optimized/ueX_32AIja-hLmJSHpUuFg')),
+            BOL: mkClub(107, "Bologna", "BOL", "#1A2F48", 1.44, 1.12, 16, 22, 18, 25, 8, 'WWWDD', 73.2, G('optimized/WnKdNmw06v2lz7HjhqPRPw')),
+            ATA: mkClub(105, "Atalanta", "ATA", "#1E71B8", 1.76, 1.48, 16, 30, 29, 23, 9, 'DLWDW', 81.8, G('aRlyKnUTdE3GoCZaofdwvg')),
+            GEN: mkClub(3263, "Genoa", "GEN", "#AD1919", 1.18, 1.38, 16, 15, 27, 17, 14, 'WWLWL', 63.5, G('optimized/85QkdgIOpAt-_EuQ9mKTPg')),
+            CAG: mkClub(2925, "Cagliari", "CAG", "#002350", 1.08, 1.32, 16, 11, 22, 17, 13, 'LLWLL', 62.2, G('optimized/e9XfySyGdfyJ4UzEkYwENw')),
+            TOR: mkClub(239, "Torino", "TOR", "#8A1E03", 1.28, 1.42, 16, 22, 25, 19, 11, 'LLDLL', 66.8, G('optimized/ovE3HSEx4GWXkW8GU7KVhA')),
+            MON: mkClub(4007, "Monza", "MON", "#E30613", 1.36, 1.76, 16, 26, 31, 19, 12, 'LLLWL', 60.8, G('optimized/g2S0HUWrWZX9hwKC87W11Q')),
+            LEC: mkClub(113, "Lecce", "LEC", "#E30613", 1.14, 1.68, 16, 15, 33, 13, 16, 'LLDLL', 61.0, G('optimized/tIaC5FB7Gm8CIULc77qMjg')),
+            FIO: mkClub(109, "Fiorentina", "FIO", "#482E92", 1.42, 1.68, 16, 21, 34, 12, 17, 'DWDLL', 74.5, G('optimized/h-HS2cEVCwMJZFSlwYeWmA')),
+            UDI: mkClub(118, "Udinese", "UDI", "#111827", 1.22, 1.62, 16, 18, 33, 12, 18, 'DLLDW', 64.5, G('optimized/92Aw_iasBENKmzvdpbTpHQ')),
+            SAS: mkClub(3997, "Sassuolo", "SAS", "#00A752", 1.32, 1.84, 16, 22, 34, 15, 15, 'LLLLD', 62.0, G('optimized/GoeTFIVAZLA5JWk0-A6B0A')),
+            PAR: mkClub(115, "Parma", "PAR", "#1D428A", 1.04, 1.64, 16, 12, 30, 11, 20, 'DWLLL', 62.8, G('optimized/Pr7ZXZlx34eEXdUMTkLvkw')),
+            VEN: mkClub(17530, "Venezia", "VEN", "#006A4E", 0.96, 1.66, 16, 11, 28, 11, 19, 'LLWLD', 59.2, G('optimized/S5qwh0Wd4RMAX-XRKTNgmA'))
         },
         BUNDESLIGA: {
-            DOR: mkClub(124, "Borussia Dortmund", "DOR", "#FDE100", 1.92, 0.88, 11, 18, 9, 24, 1, 'WDWWL', 86.2),
-            BAY: mkClub(132, "Bayern Munich", "BAY", "#DC052D", 2.48, 0.92, 11, 30, 10, 23, 2, 'WDWDD', 92.6),
-            SCF: mkClub(126, "SC Freiburg", "SCF", "#111827", 1.85, 1.05, 11, 23, 12, 23, 3, 'LWWWD', 72.8),
-            RBL: mkClub(11420, "RB Leipzig", "RBL", "#DD0741", 2.15, 1.24, 11, 34, 16, 22, 4, 'WWWWD', 80.4),
-            LEV: mkClub(131, "Bayer Leverkusen", "LEV", "#E32221", 2.02, 1.48, 11, 26, 18, 22, 5, 'LLWWW', 86.8),
-            SVW: mkClub(137, "Werder Bremen", "SVW", "#1D9053", 1.62, 1.42, 11, 24, 18, 19, 6, 'WWLWD', 67.8),
-            SGE: mkClub(125, "Eintracht Frankfurt", "SGE", "#E1000F", 1.60, 1.72, 11, 18, 22, 16, 7, 'LWDWD', 76.8),
-            FCA: mkClub(3841, "FC Augsburg", "FCA", "#BA3733", 1.62, 1.75, 11, 27, 21, 15, 8, 'DLLWW', 64.5),
-            STU: mkClub(134, "VfB Stuttgart", "STU", "#E32219", 1.68, 1.46, 11, 17, 17, 14, 9, 'LWWDD', 73.5),
-            KOL: mkClub(122, "1. FC Köln", "KOL", "#ED1C24", 1.38, 1.44, 11, 16, 15, 13, 10, 'DDLDW', 62.8),
-            PAD: mkClub(3307, "SC Paderborn 07", "PAD", "#005CA9", 1.15, 1.28, 11, 16, 16, 13, 11, 'WDDLW', 56.5, G('3l_PPHbYMzjYiLFICHzI0g')),
-            M05: mkClub(2950, "1. FSV Mainz 05", "M05", "#C3141E", 1.54, 1.68, 11, 21, 23, 13, 12, 'LLLLW', 66.5),
-            ELV: mkClub(6426, "SV Elversberg", "ELV", "#0066B3", 1.58, 1.64, 11, 17, 24, 13, 13, 'LWLLL', 56.0, G('optimized/23mYCieJHbCn0bq8zzLk0Q')),
-            HSV: mkClub(127, "Hamburger SV", "HSV", "#005CA9", 1.32, 1.78, 11, 10, 24, 13, 14, 'LLWLD', 61.2),
-            TSG: mkClub(7911, "TSG Hoffenheim", "TSG", "#005B9C", 1.56, 1.58, 11, 16, 22, 12, 15, 'WLWLL', 67.4, G('optimized/zlO6wgTW2QB30eOypHGxDg')),
-            S04: mkClub(133, "FC Schalke 04", "S04", "#004D9D", 0.98, 1.36, 11, 6, 19, 7, 16, 'DLLDL', 59.0),
-            UNB: mkClub(598, "1. FC Union Berlin", "UNB", "#EB1923", 1.08, 1.82, 11, 9, 28, 7, 17, 'DDLLL', 66.0),
-            BMG: mkClub(268, "Borussia Mönchengladbach", "BMG", "#111827", 1.24, 2.02, 11, 15, 29, 5, 18, 'WDLLD', 65.2)
+            DOR: mkClub(124, "Borussia Dortmund", "DOR", "#FDE100", 1.92, 0.88, 14, 23, 13, 30, 3, 'WDWWL', 86.2),
+            BAY: mkClub(132, "Bayern Munich", "BAY", "#DC052D", 2.48, 0.92, 14, 34, 13, 29, 4, 'WDWDD', 92.6),
+            SCF: mkClub(126, "SC Freiburg", "SCF", "#111827", 1.85, 1.05, 14, 30, 15, 30, 2, 'LWWWD', 72.8),
+            RBL: mkClub(11420, "RB Leipzig", "RBL", "#DD0741", 2.15, 1.24, 14, 38, 23, 25, 5, 'WWWWD', 80.4),
+            LEV: mkClub(131, "Bayer Leverkusen", "LEV", "#E32221", 2.02, 1.48, 14, 36, 20, 31, 1, 'LLWWW', 86.8),
+            SVW: mkClub(137, "Werder Bremen", "SVW", "#1D9053", 1.62, 1.42, 14, 25, 25, 19, 10, 'WWLWD', 67.8),
+            SGE: mkClub(125, "Eintracht Frankfurt", "SGE", "#E1000F", 1.60, 1.72, 14, 23, 29, 20, 8, 'LWDWD', 76.8),
+            FCA: mkClub(3841, "FC Augsburg", "FCA", "#BA3733", 1.62, 1.75, 14, 34, 27, 21, 6, 'DLLWW', 64.5),
+            STU: mkClub(134, "VfB Stuttgart", "STU", "#E32219", 1.68, 1.46, 14, 22, 25, 17, 13, 'LWWDD', 73.5),
+            KOL: mkClub(122, "1. FC Köln", "KOL", "#ED1C24", 1.38, 1.44, 14, 22, 20, 17, 11, 'DDLDW', 62.8),
+            PAD: mkClub(3307, "SC Paderborn 07", "PAD", "#005CA9", 1.15, 1.28, 14, 19, 24, 13, 15, 'WDDLW', 56.5, G('3l_PPHbYMzjYiLFICHzI0g')),
+            M05: mkClub(2950, "1. FSV Mainz 05", "M05", "#C3141E", 1.54, 1.68, 14, 27, 30, 17, 12, 'LLLLW', 66.5),
+            ELV: mkClub(10388, "SV Elversberg", "ELV", "#0066B3", 1.58, 1.64, 14, 27, 28, 20, 7, 'LWLLL', 56.0, G('optimized/23mYCieJHbCn0bq8zzLk0Q')),
+            HSV: mkClub(127, "Hamburger SV", "HSV", "#005CA9", 1.32, 1.78, 14, 14, 29, 17, 14, 'LLWLD', 61.2),
+            TSG: mkClub(7911, "TSG Hoffenheim", "TSG", "#005B9C", 1.56, 1.58, 14, 25, 25, 19, 9, 'WLWLL', 67.4, G('optimized/zlO6wgTW2QB30eOypHGxDg')),
+            S04: mkClub(133, "FC Schalke 04", "S04", "#004D9D", 0.98, 1.36, 14, 11, 22, 13, 16, 'DLLDL', 59.0),
+            UNB: mkClub(598, "1. FC Union Berlin", "UNB", "#EB1923", 1.08, 1.82, 14, 12, 37, 7, 17, 'DDLLL', 66.0),
+            BMG: mkClub(268, "Borussia Mönchengladbach", "BMG", "#111827", 1.24, 2.02, 14, 19, 36, 6, 18, 'WDLLD', 65.2)
         },
         UCL: {
-            RMA: mkClub(86, "Real Madrid", "RMA", "#FEBE10", 2.34, 0.96, 5, 18, 8, 15, 1, 'WWWWW', 93.8),
-            PSG: mkClub(160, "Paris Saint-Germain", "PSG", "#004170", 2.38, 0.88, 5, 22, 7, 13, 2, 'WWWWD', 89.6),
-            COM: mkClub(2572, "Como 1907", "COM", "#0055A4", 2.18, 1.02, 5, 20, 6, 12, 3, 'WLWWW', 70.2, G('13phr148I8nZgDiw1df0dQ')),
-            BAR: mkClub(83, "FC Barcelona", "BAR", "#A50044", 2.36, 1.04, 5, 18, 7, 12, 4, 'WWLWW', 91.4),
-            LIV: mkClub(364, "Liverpool", "LIV", "#C8102E", 2.18, 1.18, 5, 17, 10, 12, 5, 'WWWLW', 91.2),
-            BET: mkClub(244, "Real Betis", "BET", "#0BB363", 1.72, 1.12, 5, 10, 6, 12, 6, 'WWWLW', 77.4),
-            ARS: mkClub(359, "Arsenal", "ARS", "#EF0107", 2.04, 0.80, 5, 9, 4, 11, 7, 'WWDWD', 91.5),
-            MCI: mkClub(382, "Manchester City", "MCI", "#6CABDD", 2.26, 0.98, 5, 14, 9, 10, 8, 'WLWWD', 92.4),
-            SCP: mkClub(2250, "Sporting CP", "SCP", "#008057", 1.74, 1.02, 5, 10, 6, 10, 9, 'WWLWD', 79.4),
-            DOR: mkClub(124, "Borussia Dortmund", "DOR", "#FDE100", 1.84, 1.06, 5, 8, 6, 10, 10, 'WLWWD', 86.2),
-            AVL: mkClub(362, "Aston Villa", "AVL", "#670E36", 1.82, 1.16, 5, 12, 7, 9, 11, 'WWWLL', 83.2),
-            INT: mkClub(110, "Inter Milan", "INT", "#010E80", 1.88, 1.02, 5, 10, 6, 9, 12, 'LLWWW', 89.2),
-            BRU: mkClub(570, "Club Brugge", "BRU", "#0066B2", 1.76, 1.24, 5, 11, 10, 9, 13, 'LWWWL', 74.8, G('optimized/5FQBXpID1LAQJb0BOnmTpw')),
-            GAL: mkClub(432, "Galatasaray", "GAL", "#A90432", 1.66, 1.28, 5, 9, 9, 9, 14, 'LLWWW', 71.8, G('optimized/XjWqAG8vQD_B6ffzIOan6g')),
-            BAY: mkClub(132, "Bayern Munich", "BAY", "#DC052D", 2.34, 0.94, 5, 13, 7, 8, 15, 'WDDWL', 92.6),
-            FEN: mkClub(436, "Fenerbahçe", "FEN", "#002D72", 1.44, 1.58, 5, 7, 11, 8, 16, 'DLDWW', 71.5, G('optimized/am1hqNcHXX7QHNzqOjT6qw')),
-            STU: mkClub(134, "VfB Stuttgart", "STU", "#E32219", 1.64, 1.14, 5, 7, 6, 7, 17, 'WWDLL', 73.5),
-            ATM: mkClub(1068, "Atlético Madrid", "ATM", "#CB3524", 1.62, 1.06, 5, 6, 5, 7, 18, 'LWDLW', 86.5),
-            MUN: mkClub(360, "Manchester United", "MUN", "#DA291C", 1.62, 1.38, 5, 10, 10, 7, 19, 'WLLWD', 79.8),
-            BOD: mkClub(2987, "Bodø/Glimt", "BOD", "#FFD100", 1.38, 1.38, 5, 5, 9, 7, 20, 'LWLDW', 65.8, G('optimized/LP_MW8fDEgJarq60qjdyvA')),
-            LAS: mkClub(419, "LASK", "LAS", "#111827", 1.48, 1.36, 5, 10, 10, 6, 21, 'LLWWL', 59.8, G('optimized/qq1stza-ORAmIqpXD-IaUA')),
-            POR: mkClub(437, "FC Porto", "POR", "#00428C", 1.58, 1.18, 5, 7, 7, 6, 22, 'LLLWW', 78.8),
-            RBL: mkClub(11420, "RB Leipzig", "RBL", "#DD0741", 1.72, 1.54, 5, 8, 12, 6, 23, 'LWLLW', 80.4),
-            VIL: mkClub(102, "Villarreal CF", "VIL", "#FFE667", 1.64, 1.68, 5, 9, 14, 6, 24, 'LWLLW', 75.8),
-            ROM: mkClub(104, "AS Roma", "ROM", "#8E1F2F", 1.78, 1.26, 5, 12, 10, 5, 25, 'DLWLD', 81.4),
-            SHK: mkClub(493, "Shakhtar Donetsk", "SHK", "#FF6600", 1.36, 1.12, 5, 4, 5, 4, 26, 'DWLLL', 67.2, G('optimized/3rx1dndeeE1gb97w6et-GA')),
-            VIK: mkClub(2989, "Viking FK", "VIK", "#1E3A8A", 1.54, 1.52, 5, 9, 12, 4, 27, 'LDLWL', 55.4, G('optimized/1z47bdpzXrZK9K4wu-8MVw')),
-            NAP: mkClub(114, "Napoli", "NAP", "#12A0D7", 1.64, 1.56, 5, 8, 13, 4, 28, 'LLWLD', 80.8, G('optimized/ueX_32AIja-hLmJSHpUuFg')),
-            LIL: mkClub(166, "Lille OSC", "LIL", "#E01E13", 1.36, 1.56, 5, 6, 11, 4, 29, 'LLLDW', 74.8, G('optimized/D2AQe8qoyPIP4K8MzLvwuA')),
-            PSV: mkClub(148, "PSV Eindhoven", "PSV", "#ED1C24", 1.42, 1.44, 5, 4, 9, 4, 30, 'DLWLL', 76.2),
-            AEK: mkClub(887, "AEK Athens", "AEK", "#FDB913", 1.26, 1.54, 5, 5, 12, 3, 31, 'WLLLL', 61.2, G('optimized/AsO4CJclxhZUbsowELZRTw')),
-            FEY: mkClub(142, "Feyenoord", "FEY", "#EE1C25", 1.32, 1.58, 5, 4, 12, 3, 32, 'LWLLL', 74.5),
-            SAB: mkClub(21296, "Sabah FK", "SAB", "#1D4ED8", 1.18, 1.64, 5, 5, 14, 3, 33, 'LWLLL', 44.5, G('optimized/v6mEQSNxXxroXdqhpR3rdQ')),
-            LEN: mkClub(175, "RC Lens", "LEN", "#E30613", 1.24, 1.88, 5, 5, 19, 3, 34, 'WLLLL', 68.5, G('optimized/TUvwItKazVFpgThEhhlN1Q')),
-            SLA: mkClub(482, "Slavia Prague", "SLA", "#D91A2A", 1.34, 1.52, 5, 5, 10, 1, 35, 'LLDLL', 65.4, G('optimized/gfoznySB_HVFREKTmomtlg')),
-            SLO: mkClub(511, "Slovan Bratislava", "SLO", "#0072CE", 0.92, 2.04, 5, 1, 19, 0, 36, 'LLLLL', 56.8, G('optimized/At_RY6yVgrmSW0hTKQ6X6Q'))
+            RMA: mkClub(86, "Real Madrid", "RMA", "#FEBE10", 2.34, 0.96, 6, 22, 10, 18, 1, 'WWWWW', 93.8),
+            PSG: mkClub(160, "Paris Saint-Germain", "PSG", "#004170", 2.38, 0.88, 6, 23, 8, 14, 3, 'WWWWD', 89.6),
+            COM: mkClub(2572, "Como 1907", "COM", "#0055A4", 2.18, 1.02, 6, 20, 6, 13, 4, 'WLWWW', 70.2, G('13phr148I8nZgDiw1df0dQ')),
+            BAR: mkClub(83, "FC Barcelona", "BAR", "#A50044", 2.36, 1.04, 6, 20, 8, 15, 2, 'WWLWW', 91.4),
+            LIV: mkClub(364, "Liverpool", "LIV", "#C8102E", 2.18, 1.18, 6, 18, 12, 12, 7, 'WWWLW', 91.2),
+            BET: mkClub(244, "Real Betis", "BET", "#0BB363", 1.72, 1.12, 6, 10, 6, 13, 5, 'WWWLW', 77.4),
+            ARS: mkClub(359, "Arsenal", "ARS", "#EF0107", 2.04, 0.80, 6, 11, 8, 11, 9, 'WWDWD', 91.5),
+            MCI: mkClub(382, "Manchester City", "MCI", "#6CABDD", 2.26, 0.98, 6, 15, 11, 10, 11, 'WLWWD', 92.4),
+            SCP: mkClub(2250, "Sporting CP", "SCP", "#008057", 1.74, 1.02, 6, 10, 6, 11, 8, 'WWLWD', 79.4),
+            DOR: mkClub(124, "Borussia Dortmund", "DOR", "#FDE100", 1.84, 1.06, 6, 10, 7, 13, 6, 'WLWWD', 86.2),
+            AVL: mkClub(362, "Aston Villa", "AVL", "#670E36", 1.82, 1.16, 6, 13, 8, 10, 10, 'WWWLL', 83.2),
+            INT: mkClub(110, "Inter Milan", "INT", "#010E80", 1.88, 1.02, 6, 11, 8, 9, 13, 'LLWWW', 89.2),
+            BRU: mkClub(570, "Club Brugge", "BRU", "#0066B2", 1.76, 1.24, 6, 12, 12, 9, 15, 'LWWWL', 74.8, G('optimized/5FQBXpID1LAQJb0BOnmTpw')),
+            GAL: mkClub(432, "Galatasaray", "GAL", "#A90432", 1.66, 1.28, 6, 12, 12, 10, 12, 'LLWWW', 71.8, G('optimized/XjWqAG8vQD_B6ffzIOan6g')),
+            BAY: mkClub(132, "Bayern Munich", "BAY", "#DC052D", 2.34, 0.94, 6, 16, 12, 8, 18, 'WDDWL', 92.6),
+            FEN: mkClub(436, "Fenerbahçe", "FEN", "#002D72", 1.44, 1.58, 6, 9, 13, 9, 17, 'DLDWW', 71.5, G('optimized/am1hqNcHXX7QHNzqOjT6qw')),
+            STU: mkClub(134, "VfB Stuttgart", "STU", "#E32219", 1.64, 1.14, 6, 7, 7, 7, 23, 'WWDLL', 73.5),
+            ATM: mkClub(1068, "Atlético Madrid", "ATM", "#CB3524", 1.62, 1.06, 6, 7, 6, 8, 19, 'LWDLW', 86.5),
+            MUN: mkClub(360, "Manchester United", "MUN", "#DA291C", 1.62, 1.38, 6, 11, 11, 8, 20, 'WLLWD', 79.8),
+            BOD: mkClub(2980, "Bodø/Glimt", "BOD", "#FFD100", 1.38, 1.38, 6, 5, 13, 7, 28, 'LWLDW', 65.8, G('optimized/LP_MW8fDEgJarq60qjdyvA')),
+            LAS: mkClub(4411, "LASK", "LAS", "#111827", 1.48, 1.36, 6, 12, 12, 7, 22, 'LLWWL', 59.8, G('optimized/qq1stza-ORAmIqpXD-IaUA')),
+            POR: mkClub(437, "FC Porto", "POR", "#00428C", 1.58, 1.18, 6, 9, 8, 9, 14, 'LLLWW', 78.8),
+            RBL: mkClub(11420, "RB Leipzig", "RBL", "#DD0741", 1.72, 1.54, 6, 9, 13, 7, 26, 'LWLLW', 80.4),
+            VIL: mkClub(102, "Villarreal CF", "VIL", "#FFE667", 1.64, 1.68, 6, 13, 16, 9, 16, 'LWLLW', 75.8),
+            ROM: mkClub(104, "AS Roma", "ROM", "#8E1F2F", 1.78, 1.26, 6, 12, 10, 6, 29, 'DLWLD', 81.4),
+            SHK: mkClub(493, "Shakhtar Donetsk", "SHK", "#FF6600", 1.36, 1.12, 6, 7, 5, 7, 21, 'DWLLL', 67.2, G('optimized/3rx1dndeeE1gb97w6et-GA')),
+            VIK: mkClub(510, "Viking FK", "VIK", "#1E3A8A", 1.54, 1.52, 6, 12, 14, 7, 24, 'LDLWL', 55.4, G('optimized/1z47bdpzXrZK9K4wu-8MVw')),
+            NAP: mkClub(114, "Napoli", "NAP", "#12A0D7", 1.64, 1.56, 6, 10, 14, 7, 25, 'LLWLD', 80.8, G('optimized/ueX_32AIja-hLmJSHpUuFg')),
+            LIL: mkClub(166, "Lille OSC", "LIL", "#E01E13", 1.36, 1.56, 6, 7, 11, 7, 27, 'LLLDW', 74.8, G('optimized/D2AQe8qoyPIP4K8MzLvwuA')),
+            PSV: mkClub(148, "PSV Eindhoven", "PSV", "#ED1C24", 1.42, 1.44, 6, 5, 10, 5, 31, 'DLWLL', 76.2),
+            AEK: mkClub(887, "AEK Athens", "AEK", "#FDB913", 1.26, 1.54, 6, 8, 15, 4, 33, 'WLLLL', 61.2, G('optimized/AsO4CJclxhZUbsowELZRTw')),
+            FEY: mkClub(142, "Feyenoord", "FEY", "#EE1C25", 1.32, 1.58, 6, 6, 15, 3, 34, 'LWLLL', 74.5),
+            SAB: mkClub(21922, "Sabah FK", "SAB", "#1D4ED8", 1.18, 1.64, 6, 7, 18, 3, 35, 'LWLLL', 44.5, G('optimized/v6mEQSNxXxroXdqhpR3rdQ')),
+            LEN: mkClub(175, "RC Lens", "LEN", "#E30613", 1.24, 1.88, 6, 9, 19, 6, 30, 'WLLLL', 68.5, G('optimized/TUvwItKazVFpgThEhhlN1Q')),
+            SLA: mkClub(494, "Slavia Prague", "SLA", "#D91A2A", 1.34, 1.52, 6, 10, 13, 4, 32, 'LLDLL', 65.4, G('optimized/gfoznySB_HVFREKTmomtlg')),
+            SLO: mkClub(521, "Slovan Bratislava", "SLO", "#0072CE", 0.92, 2.04, 6, 1, 22, 0, 36, 'LLLLL', 56.8, G('optimized/At_RY6yVgrmSW0hTKQ6X6Q'))
         },
         UEL: {
-            BOU: mkClub(349, "AFC Bournemouth", "BOU", "#DA291C", 1.98, 0.88, 5, 13, 3, 15, 1, 'WWWWW', 71.2, G('optimized/IcOt-hrK04B-RlRwI3R0yA')),
-            JUV: mkClub(111, "Juventus", "JUV", "#111827", 2.04, 0.96, 5, 15, 5, 13, 2, 'WWDWW', 84.5, G('optimized/Y5vu3UZBApWMe4i66MimpA')),
-            FER: mkClub(322, "Ferencváros", "FER", "#1B7E3C", 1.92, 0.94, 5, 11, 3, 13, 3, 'WWWWD', 63.8, G('optimized/LrmKpl-VKgGyE5F3HK7Quw')),
-            LEV: mkClub(131, "Bayer Leverkusen", "LEV", "#E32221", 2.06, 0.92, 5, 10, 1, 12, 4, 'WWWLW', 86.8, G('optimized/0zIcXiwD_JGY482DFC28Lw')),
-            BEN: mkClub(1929, "SL Benfica", "BEN", "#E30613", 2.22, 0.86, 5, 13, 7, 12, 5, 'WWWWL', 81.2, G('optimized/nFwABZ-4n_A3BGXT9A7Adg')),
-            USG: mkClub(5807, "Union Saint-Gilloise", "USG", "#FACC15", 1.88, 0.84, 5, 12, 4, 11, 6, 'WDWWD', 68.5, G('optimized/6X2ZgFpkGODBF70ZiTGKrw')),
-            BES: mkClub(1895, "Beşiktaş", "BES", "#111827", 1.84, 1.32, 5, 13, 9, 10, 7, 'WWDLW', 64.2),
-            NEC: mkClub(154, "NEC Nijmegen", "NEC", "#D5001C", 1.62, 1.48, 5, 11, 10, 10, 8, 'LDWWW', 58.4, G('optimized/z6E6BNnp8PjBXtfAiZ6yNg')),
-            OLY: mkClub(435, "Olympiacos", "OLY", "#D71920", 1.68, 0.82, 5, 6, 5, 10, 9, 'WWWDL', 70.8, G('optimized/FqnQ9nu7UDiSgnXKohdIgg')),
-            AZ: mkClub(140, "AZ Alkmaar", "AZ", "#DB0029", 1.68, 1.12, 5, 11, 6, 9, 10, 'LWWLW', 72.2, G('optimized/Lhhh1mbsrqH2K1AfXFazrQ')),
-            AND: mkClub(558, "RSC Anderlecht", "AND", "#50287D", 1.62, 1.06, 5, 9, 4, 9, 11, 'LLWWW', 66.2, G('optimized/nS8-epK4BE-qZHtK5M9Ejg')),
-            CRY: mkClub(384, "Crystal Palace", "CRY", "#1B458F", 1.74, 1.22, 5, 11, 7, 8, 12, 'WLDDW', 70.4, G('optimized/8piQOzndGmApKYTcvyN9vA')),
-            SUN: mkClub(366, "Sunderland", "SUN", "#EB172B", 1.44, 1.24, 5, 5, 5, 8, 13, 'WWDLD', 63.0, G('optimized/CQFeTfHrtxqgr3VKWtTwfA')),
-            LYO: mkClub(167, "Olympique Lyonnais", "LYO", "#003399", 1.72, 1.26, 5, 6, 7, 8, 14, 'WWLDD', 76.8),
-            TSG: mkClub(7911, "TSG Hoffenheim", "TSG", "#005B9C", 1.62, 1.28, 5, 9, 7, 7, 15, 'LLWDW', 67.4, G('optimized/zlO6wgTW2QB30eOypHGxDg')),
-            LVS: mkClub(442, "Levski Sofia", "LVS", "#004B9B", 1.42, 1.08, 5, 4, 4, 7, 16, 'LDWWL', 47.5, G('optimized/N-qUcR8Qj7BHaPZFfFCKtA')),
-            DIN: mkClub(597, "Dinamo Zagreb", "DIN", "#0055A4", 1.54, 1.16, 5, 5, 6, 7, 17, 'DWLWL', 63.5, G('optimized/izGdPix_nDr8lff08dKicA')),
-            RBS: mkClub(2790, "Red Bull Salzburg", "RBS", "#DD0741", 1.44, 1.48, 5, 5, 8, 7, 18, 'WLDLW', 65.4, G('optimized/vQhr4NoE_4Yg1IhUZvbRNw')),
-            VIK: mkClub(9662, "Viktoria Plzeň", "VIK", "#C8102E", 1.36, 1.42, 5, 7, 7, 6, 19, 'LLLWW', 63.4, G('optimized/dnvPJ6VYR1VLNuX5PbJs6A')),
-            MIL: mkClub(103, "AC Milan", "MIL", "#FB090B", 1.68, 1.34, 5, 8, 9, 6, 20, 'LWLLW', 82.6),
-            OFI: mkClub(3052, "OFI Crete", "OFI", "#111827", 1.46, 1.18, 5, 6, 7, 6, 21, 'WLLWL', 52.8, G('optimized/ezuzu6wyOo9NJQs3rET2XA')),
-            REN: mkClub(169, "Stade Rennais", "REN", "#E30613", 1.56, 1.04, 5, 5, 6, 6, 22, 'DWDDL', 71.5, G('optimized/guI8eg4hoTyIp6rO1opjxA')),
-            TOR: mkClub(21766, "SCU Torreense", "TOR", "#1D4ED8", 1.52, 1.46, 5, 8, 11, 6, 23, 'WLLWL', 51.5, G('optimized/o7J4HSqLU_3kP8BoUKsZkg')),
-            MAR: mkClub(176, "Olympique Marseille", "OM", "#009EE0", 1.52, 1.36, 5, 3, 6, 6, 24, 'LLLWW', 76.4, G('optimized/WnFwNAD9wIdfewRHSq79WQ')),
-            CEL: mkClub(256, "Celtic FC", "CEL", "#008037", 1.58, 1.62, 5, 8, 12, 6, 25, 'LLLWW', 65.8, G('optimized/2d1R7XIFALAHj2A9ECBJeA')),
-            OMO: mkClub(2547, "Omonia Nicosia", "OMO", "#00843D", 1.48, 1.34, 5, 7, 11, 6, 26, 'WWLLL', 54.2, G('optimized/_2KHYX9Tp4eId6vblz7-lg')),
-            RSO: mkClub(89, "Real Sociedad", "RSO", "#0067B1", 1.82, 1.08, 5, 10, 6, 5, 27, 'LDWDL', 75.2, G('optimized/w8tb1aeBfVZIj9tZXf7eZg')),
-            CLJ: mkClub(3112, "NK Celje", "CLJ", "#0055A4", 1.42, 1.54, 5, 5, 9, 5, 28, 'LLDWD', 51.2, G('optimized/aJC0yT_e1TKoQnRIbC8qYg')),
-            SPA: mkClub(481, "Sparta Prague", "SPA", "#9E1B32", 1.58, 1.26, 5, 8, 10, 4, 29, 'WDLLL', 64.8, G('optimized/fVL-ka8BmNfPNZWDYElVLw')),
-            JAG: mkClub(6465, "Jagiellonia Białystok", "JAG", "#FACC15", 1.38, 1.44, 5, 5, 8, 4, 30, 'LWLLD', 56.5, G('optimized/AjR_YaBdXnYeNt36YIvMog')),
-            STU: mkClub(424, "SK Sturm Graz", "STU", "#111827", 1.36, 1.38, 5, 4, 9, 4, 31, 'DLWLL', 60.5),
-            CLV: mkClub(85, "Celta Vigo", "CLV", "#8AC3EE", 1.46, 1.26, 5, 5, 8, 3, 32, 'LLWLL', 67.8, G('optimized/wpdhixHP_sloegfP0UlwAw')),
-            LIL: mkClub(430, "Lillestrøm SK", "LIL", "#FACC15", 1.16, 1.68, 5, 2, 10, 2, 33, 'LDLLD', 50.8, G('optimized/MEtt5nmxvSjxKpUnhpn17w')),
-            LEC: mkClub(2542, "Lech Poznań", "LEC", "#0055A4", 1.18, 1.78, 5, 4, 14, 2, 34, 'LLDLD', 57.8, G('optimized/llb7BEhclH9k0ioe8rTU_Q')),
-            HBS: mkClub(6135, "Hapoel Be'er Sheva", "HBS", "#D71920", 1.12, 1.58, 5, 2, 10, 1, 35, 'DLLLL', 52.4, G('optimized/q_9HJ9ZnqqLHaw2MaA-Glg')),
-            ARA: mkClub(19660, "FC Ararat-Armenia", "ARA", "#E30613", 1.14, 1.88, 5, 4, 16, 0, 36, 'LLLLL', 41.2, G('optimized/V7OOV2ZUfT1hBGq5AGnDsQ'))
+            BOU: mkClub(349, "AFC Bournemouth", "BOU", "#DA291C", 1.98, 0.88, 6, 15, 6, 15, 4, 'WWWWW', 71.2, G('optimized/IcOt-hrK04B-RlRwI3R0yA')),
+            JUV: mkClub(111, "Juventus", "JUV", "#111827", 2.04, 0.96, 6, 20, 6, 16, 1, 'WWDWW', 84.5, G('optimized/Y5vu3UZBApWMe4i66MimpA')),
+            FER: mkClub(622, "Ferencváros", "FER", "#1B7E3C", 1.92, 0.94, 6, 12, 5, 13, 5, 'WWWWD', 63.8, G('optimized/LrmKpl-VKgGyE5F3HK7Quw')),
+            LEV: mkClub(131, "Bayer Leverkusen", "LEV", "#E32221", 2.06, 0.92, 6, 14, 1, 15, 2, 'WWWLW', 86.8, G('optimized/0zIcXiwD_JGY482DFC28Lw')),
+            BEN: mkClub(1929, "SL Benfica", "BEN", "#E30613", 2.22, 0.86, 6, 19, 8, 15, 3, 'WWWWL', 81.2, G('optimized/nFwABZ-4n_A3BGXT9A7Adg')),
+            USG: mkClub(5807, "Union Saint-Gilloise", "USG", "#FACC15", 1.88, 0.84, 6, 14, 6, 12, 7, 'WDWWD', 68.5, G('optimized/6X2ZgFpkGODBF70ZiTGKrw')),
+            BES: mkClub(1895, "Beşiktaş", "BES", "#111827", 1.84, 1.32, 6, 13, 13, 10, 11, 'WWDLW', 64.2),
+            NEC: mkClub(147, "NEC Nijmegen", "NEC", "#D5001C", 1.62, 1.48, 6, 14, 12, 13, 6, 'LDWWW', 58.4, G('optimized/z6E6BNnp8PjBXtfAiZ6yNg')),
+            OLY: mkClub(435, "Olympiacos", "OLY", "#D71920", 1.68, 0.82, 6, 7, 6, 11, 9, 'WWWDL', 70.8, G('optimized/FqnQ9nu7UDiSgnXKohdIgg')),
+            AZ: mkClub(140, "AZ Alkmaar", "AZ", "#DB0029", 1.68, 1.12, 6, 12, 6, 12, 8, 'LWWLW', 72.2, G('optimized/Lhhh1mbsrqH2K1AfXFazrQ')),
+            AND: mkClub(441, "RSC Anderlecht", "AND", "#50287D", 1.62, 1.06, 6, 10, 8, 9, 15, 'LLWWW', 66.2, G('optimized/nS8-epK4BE-qZHtK5M9Ejg')),
+            CRY: mkClub(384, "Crystal Palace", "CRY", "#1B458F", 1.74, 1.22, 6, 13, 9, 9, 13, 'WLDDW', 70.4, G('optimized/8piQOzndGmApKYTcvyN9vA')),
+            SUN: mkClub(366, "Sunderland", "SUN", "#EB172B", 1.44, 1.24, 6, 5, 8, 8, 22, 'WWDLD', 63.0, G('optimized/CQFeTfHrtxqgr3VKWtTwfA')),
+            LYO: mkClub(167, "Olympique Lyonnais", "LYO", "#003399", 1.72, 1.26, 6, 8, 9, 9, 18, 'WWLDD', 76.8),
+            TSG: mkClub(7911, "TSG Hoffenheim", "TSG", "#005B9C", 1.62, 1.28, 6, 13, 8, 10, 10, 'LLWDW', 67.4, G('optimized/zlO6wgTW2QB30eOypHGxDg')),
+            LVS: mkClub(490, "Levski Sofia", "LVS", "#004B9B", 1.42, 1.08, 6, 7, 7, 8, 21, 'LDWWL', 47.5, G('optimized/N-qUcR8Qj7BHaPZFfFCKtA')),
+            DIN: mkClub(597, "Dinamo Zagreb", "DIN", "#0055A4", 1.54, 1.16, 6, 6, 8, 7, 23, 'DWLWL', 63.5, G('optimized/izGdPix_nDr8lff08dKicA')),
+            RBS: mkClub(2790, "Red Bull Salzburg", "RBS", "#DD0741", 1.44, 1.48, 6, 6, 8, 10, 12, 'WLDLW', 65.4, G('optimized/vQhr4NoE_4Yg1IhUZvbRNw')),
+            VIK: mkClub(11706, "Viktoria Plzeň", "VIK", "#C8102E", 1.36, 1.42, 6, 10, 9, 9, 16, 'LLLWW', 63.4, G('optimized/dnvPJ6VYR1VLNuX5PbJs6A')),
+            MIL: mkClub(103, "AC Milan", "MIL", "#FB090B", 1.68, 1.34, 6, 11, 9, 9, 14, 'LWLLW', 82.6),
+            OFI: mkClub(1010, "OFI Crete", "OFI", "#111827", 1.46, 1.18, 6, 7, 13, 6, 28, 'WLLWL', 52.8, G('optimized/ezuzu6wyOo9NJQs3rET2XA')),
+            REN: mkClub(169, "Stade Rennais", "REN", "#E30613", 1.56, 1.04, 6, 7, 7, 9, 17, 'DWDDL', 71.5, G('optimized/guI8eg4hoTyIp6rO1opjxA')),
+            TOR: mkClub(21615, "SCU Torreense", "TOR", "#1D4ED8", 1.52, 1.46, 6, 10, 14, 6, 25, 'WLLWL', 51.5, G('optimized/o7J4HSqLU_3kP8BoUKsZkg')),
+            MAR: mkClub(176, "Olympique Marseille", "OM", "#009EE0", 1.52, 1.36, 6, 4, 7, 7, 24, 'LLLWW', 76.4, G('optimized/WnFwNAD9wIdfewRHSq79WQ')),
+            CEL: mkClub(256, "Celtic FC", "CEL", "#008037", 1.58, 1.62, 6, 11, 14, 9, 19, 'LLLWW', 65.8, G('optimized/2d1R7XIFALAHj2A9ECBJeA')),
+            OMO: mkClub(617, "Omonia Nicosia", "OMO", "#00843D", 1.48, 1.34, 6, 9, 14, 6, 27, 'WWLLL', 54.2, G('optimized/_2KHYX9Tp4eId6vblz7-lg')),
+            RSO: mkClub(89, "Real Sociedad", "RSO", "#0067B1", 1.82, 1.08, 6, 13, 8, 8, 20, 'LDWDL', 75.2, G('optimized/w8tb1aeBfVZIj9tZXf7eZg')),
+            CLJ: mkClub(3362, "NK Celje", "CLJ", "#0055A4", 1.42, 1.54, 6, 6, 10, 6, 26, 'LLDWD', 51.2, G('optimized/aJC0yT_e1TKoQnRIbC8qYg')),
+            SPA: mkClub(433, "Sparta Prague", "SPA", "#9E1B32", 1.58, 1.26, 6, 8, 11, 4, 31, 'WDLLL', 64.8, G('optimized/fVL-ka8BmNfPNZWDYElVLw')),
+            JAG: mkClub(11505, "Jagiellonia Białystok", "JAG", "#FACC15", 1.38, 1.44, 6, 7, 10, 5, 29, 'LWLLD', 56.5, G('optimized/AjR_YaBdXnYeNt36YIvMog')),
+            STU: mkClub(3746, "SK Sturm Graz", "STU", "#111827", 1.36, 1.38, 6, 4, 10, 4, 33, 'DLWLL', 60.5),
+            CLV: mkClub(85, "Celta Vigo", "CLV", "#8AC3EE", 1.46, 1.26, 6, 6, 9, 4, 32, 'LLWLL', 67.8, G('optimized/wpdhixHP_sloegfP0UlwAw')),
+            LIL: mkClub(987, "Lillestrøm SK", "LIL", "#FACC15", 1.16, 1.68, 6, 5, 13, 3, 34, 'LDLLD', 50.8, G('optimized/MEtt5nmxvSjxKpUnhpn17w')),
+            LEC: mkClub(2990, "Lech Poznań", "LEC", "#0055A4", 1.18, 1.78, 6, 6, 15, 5, 30, 'LLDLD', 57.8, G('optimized/llb7BEhclH9k0ioe8rTU_Q')),
+            HBS: mkClub(13083, "Hapoel Be'er Sheva", "HBS", "#D71920", 1.12, 1.58, 6, 3, 15, 1, 35, 'DLLLL', 52.4, G('optimized/q_9HJ9ZnqqLHaw2MaA-Glg')),
+            ARA: mkClub(20024, "FC Ararat-Armenia", "ARA", "#E30613", 1.14, 1.88, 6, 6, 19, 0, 36, 'LLLLL', 41.2, G('optimized/V7OOV2ZUfT1hBGq5AGnDsQ'))
         },
         UNL: {
             FRA: mkNat(478,"France","FRA","Group A (League A1)",1,1,"#002395",2.12,0.88,6,10,6,13,'WDWLW',93.2),
@@ -549,13 +550,13 @@
         ['MW10','2026-11-07','EVE-COV 3:1 20:00 2026-11-06|LEE-TOT 1:0 12:30|ARS-HUL 1:0 15:00|FUL-NEW 1:1 15:00|NFO-MCI 3:1 17:30|BHA-BRE 2:0 14:00 2026-11-08|CRY-LIV 1:3 14:00 2026-11-08|IPS-BOU 1:2 14:00 2026-11-08|SUN-CHE 1:0 14:00 2026-11-08|MUN-AVL 4:4 16:30 2026-11-08'],
         ['MW11','2026-11-21','MCI-FUL 1:1 12:30|TOT-IPS 2:0 15:00|COV-CRY 3:2 15:00|AVL-SUN 0:0 15:00|BOU-NFO 2:0 15:00|CHE-LEE 1:4 15:00|NEW-ARS 2:2 17:30|HUL-BHA 2:0 14:00 2026-11-22|LIV-MUN 4:0 16:30 2026-11-22|BRE-EVE 4:0 20:00 2026-11-23'],
         ['MW12','2026-11-28','NFO-CHE 3:2 20:00 2026-11-27|LEE-COV 3:0 15:00|MUN-BRE 0:4 15:00|IPS-AVL 2:2 17:30|EVE-LIV 1:1 12:00 2026-11-29|BHA-NEW 0:1 14:05 2026-11-29|CRY-HUL 2:3 14:05 2026-11-29|SUN-TOT 0:2 14:05 2026-11-29|FUL-BOU 1:2 14:05 2026-11-29|ARS-MCI 2:2 16:30 2026-11-29'],
-        ['MW13','2026-12-02','COV-IPS 2:0 20:00 2026-12-01|CHE-CRY 2:1 19:30|HUL-NFO 1:1 19:30|LIV-SUN 2:1 19:30|MCI-LEE 2:0 19:30|AVL-EVE 2:1 20:15|BOU-BHA 0:0 20:15|BRE-ARS 1:1 20:15|NEW-MUN 2:1 20:15|TOT-FUL - 20:00 2026-12-03'],
-        ['MW14','2026-12-05','CHE-LIV - 12:30|AVL-CRY - 15:00|BOU-HUL - 15:00|MUN-COV - 15:00|LEE-IPS - 15:00|NFO-BHA - 17:30|BRE-MCI - 20:00|EVE-FUL - 14:00 2026-12-06|NEW-SUN - 14:00 2026-12-06|TOT-ARS - 16:30 2026-12-06','15:00'],
-        ['MW15','2026-12-12','FUL-BRE - 15:00|IPS-NEW - 15:00|LIV-LEE - 15:00|MCI-CHE - 17:30|ARS-BOU - 14:00 2026-12-13|BHA-EVE - 14:00 2026-12-13|SUN-NFO - 14:00 2026-12-13|COV-AVL - 16:30 2026-12-13|CRY-MUN - 19:00 2026-12-13|HUL-TOT - 20:00 2026-12-14','15:00'],
-        ['MW16','2026-12-19','BRE-NEW - 12:30|BOU-COV - 15:00|LEE-FUL - 15:00|MCI-HUL - 15:00|LIV-TOT - 17:30|BHA-IPS - 14:00 2026-12-20|NFO-EVE - 14:00 2026-12-20|SUN-CRY - 14:00 2026-12-20|ARS-MUN - 16:30 2026-12-20|CHE-AVL - 20:00 2026-12-21','15:00'],
-        ['MW17','2026-12-26','AVL-LEE - 12:30|EVE-SUN - 15:00|FUL-BHA - 15:00|IPS-BRE - 15:00|TOT-BOU - 15:00|HUL-LIV - 17:30|NEW-MCI - 20:00|COV-CHE - 14:00 2026-12-27|MUN-NFO - 16:30 2026-12-27|CRY-ARS - 19:00 2026-12-27','15:00'],
-        ['MW18','2026-12-30','HUL-LEE - 19:30 2026-12-29|TOT-BHA - 19:30 2026-12-29|EVE-MCI - 20:15 2026-12-29|COV-BRE - 19:30|CRY-BOU - 19:30|FUL-ARS - 19:30|MUN-SUN - 19:30|NEW-NFO - 19:30|AVL-LIV - 20:15|IPS-CHE - 20:15','19:30'],
-        ['MW19','2027-01-02','LEE-EVE - 20:00 2027-01-01|BHA-MUN - 12:30|ARS-IPS - 15:00|BRE-CRY - 15:00|LIV-COV - 15:00|NFO-FUL - 15:00|SUN-HUL - 15:00|BOU-AVL - 17:30|CHE-NEW - 14:00 2027-01-03|MCI-TOT - 16:30 2027-01-03','15:00'],
+        ['MW13','2026-12-02','COV-IPS 2:0 20:00 2026-12-01|CHE-CRY 2:1 19:30|HUL-NFO 1:1 19:30|LIV-SUN 2:1 19:30|MCI-LEE 2:0 19:30|AVL-EVE 2:1 20:15|BOU-BHA 0:0 20:15|BRE-ARS 1:1 20:15|NEW-MUN 2:1 20:15|TOT-FUL 1:1 20:00 2026-12-03'],
+        ['MW14','2026-12-05','CHE-LIV 3:0 12:30|AVL-CRY 3:3 15:00|BOU-HUL 0:2 15:00|LEE-IPS 2:1 15:00|MUN-COV 3:1 16:35|NFO-BHA 0:0 17:30|BRE-MCI 1:1 20:00|EVE-FUL 2:2 14:00 2026-12-06|NEW-SUN 0:1 14:00 2026-12-06|TOT-ARS 1:1 16:30 2026-12-06'],
+        ['MW15','2026-12-13','FUL-BRE 0:2 15:00 2026-12-12|IPS-NEW 0:3 15:00 2026-12-12|LIV-LEE 0:0 15:00 2026-12-12|MCI-CHE 3:3 17:30 2026-12-12|ARS-BOU 4:1 14:00|BHA-EVE 2:1 14:00|SUN-NFO 2:2 14:00|COV-AVL 0:6 16:30|CRY-MUN 2:1 19:00|HUL-TOT 2:0 20:00 2026-12-14'],
+        ['MW16','2026-12-19','BRE-NEW 1:4 12:30|BOU-COV 1:1 15:00|LEE-FUL 3:0 15:00|MCI-HUL 2:1 15:00|LIV-TOT 2:1 17:30|BHA-IPS 4:0 14:00 2026-12-20|NFO-EVE 2:1 14:00 2026-12-20|SUN-CRY 2:2 14:00 2026-12-20|ARS-MUN 3:2 16:30 2026-12-20|CHE-AVL 0:2 20:00 2026-12-21'],
+        ['MW17','2026-12-26','AVL-LEE 2:0 12:30|EVE-SUN 0:2 15:00|FUL-BHA 0:4 15:00|IPS-BRE 0:0 15:00|TOT-BOU 1:0 15:00|HUL-LIV 1:1 17:30|NEW-MCI 1:2 20:00|COV-CHE 1:3 14:00 2026-12-27|MUN-NFO 2:0 16:30 2026-12-27|CRY-ARS 1:1 19:00 2026-12-27'],
+        ['MW18','2026-12-30','HUL-LEE 0:5 19:30 2026-12-29|TOT-BHA 1:1 19:30 2026-12-29|EVE-MCI 0:0 20:15 2026-12-29|COV-BRE 1:3 19:30|CRY-BOU 0:2 19:30|FUL-ARS 1:2 19:30|MUN-SUN 2:0 19:30|NEW-NFO 2:2 19:30|AVL-LIV - 20:15|IPS-CHE 0:4 20:15'],
+        ['MW19','2027-01-02','LEE-EVE - 20:00 2027-01-01|BHA-MUN - 12:30|ARS-IPS - 15:00|BRE-CRY - 15:00|LIV-COV - 15:00|NFO-FUL - 15:00|SUN-HUL - 15:00|BOU-AVL - 17:30|CHE-NEW - 14:00 2027-01-03|MCI-TOT - 16:30 2027-01-03'],
         ['MW20','2027-01-06','ARS-BRE - 19:30 2027-01-05|BHA-BOU - 19:30 2027-01-05|EVE-AVL - 19:30 2027-01-05|NFO-HUL - 19:30 2027-01-05|SUN-LIV - 20:15 2027-01-05|CRY-CHE - 19:30|FUL-TOT - 19:30|IPS-COV - 19:30|LEE-MCI - 20:15|MUN-NEW - 20:00 2027-01-07','19:30'],
         ['MW21','2027-01-16','COV-EVE - 12:30|CHE-SUN - 15:00|HUL-ARS - 15:00|LIV-CRY - 15:00|MCI-NFO - 15:00|NEW-FUL - 15:00|AVL-MUN - 17:30|BOU-IPS - 14:00 2027-01-17|TOT-LEE - 16:30 2027-01-17|BRE-BHA - 20:00 2027-01-18','15:00'],
         ['MW22','2027-01-23','FUL-AVL - 15:00|IPS-HUL - 15:00|ARS-NEW - 17:30|BHA-MCI - 20:00|CRY-TOT - 14:00 2027-01-24|EVE-BRE - 14:00 2027-01-24|NFO-BOU - 14:00 2027-01-24|SUN-COV - 14:00 2027-01-24|MUN-LIV - 16:30 2027-01-24|LEE-CHE - 20:00 2027-01-25','15:00'],
@@ -585,18 +586,18 @@
         ['MD5','2026-09-13','SEV-VAL 1:0 19:00 2026-09-11|RAC-ALA 2:1 12:00 2026-09-12|OSA-ESP 0:2 14:15 2026-09-12|ATH-ELC 1:1 16:30 2026-09-12|RMA-RAY 4:1 19:00 2026-09-12|CEL-MAL 1:1 12:00|LEV-BAR 2:4 14:15|GET-DEP 1:1 16:30|RSO-ATM 0:3 19:00|VIL-BET 1:2 19:00 2026-09-14'],
         ['MD6','2026-09-16','RSO-CEL 0:0 19:00 2026-09-03|RAY-ESP 2:1 17:00 2026-09-15|ALA-VAL 0:1 17:00 2026-09-15|ELC-RMA 2:3 19:00 2026-09-15|ATM-OSA 4:0 17:00|DEP-SEV 0:1 17:00|BAR-RAC 7:2 19:30|BET-GET 1:0 15:00 2026-09-17|MAL-VIL 1:3 19:30 2026-09-17|LEV-ATH 3:1 18:00 2026-10-21'],
         ['MD7','2026-09-20','ESP-ELC 1:3 19:00 2026-09-18|OSA-RAY 1:1 12:00 2026-09-19|ATH-ALA 0:0 14:15 2026-09-19|CEL-RAC 5:0 16:30 2026-09-19|SEV-BAR 1:3 19:00 2026-09-19|GET-MAL 1:0 12:00|ATM-RMA 2:1 14:15|DEP-BET 1:1 16:30|VIL-LEV 3:1 16:30|VAL-RSO 2:3 19:00'],
-        ['MD8','2026-10-11','MAL-ESP 1:1 19:00 2026-10-09|ALA-ATM 1:2 14:15 2026-10-10|BAR-GET 3:0 16:30 2026-10-10|RMA-VIL 1:0 19:00 2026-10-10|RAY-ATH RESCHED 19:00 2026-12-09|ELC-CEL 0:0 12:00|RSO-DEP 3:2 14:15|BET-OSA 5:2 16:30|RAC-VAL 2:2 19:00|LEV-SEV 3:3 19:00 2026-10-12'],
+        ['MD8','2026-10-11','MAL-ESP 1:1 19:00 2026-10-09|ALA-ATM 1:2 14:15 2026-10-10|BAR-GET 3:0 16:30 2026-10-10|RMA-VIL 1:0 19:00 2026-10-10|ELC-CEL 0:0 12:00|RSO-DEP 3:2 14:15|BET-OSA 5:2 16:30|RAC-VAL 2:2 19:00|LEV-SEV 3:3 19:00 2026-10-12|RAY-ATH 0:5 19:00 2026-12-09'],
         ['MD9','2026-10-18','DEP-LEV 1:1 19:00 2026-10-16|ESP-ATM 0:1 12:00 2026-10-17|VIL-ELC 0:0 14:15 2026-10-17|BET-BAR 2:5 16:30 2026-10-17|VAL-ATH 0:0 19:00 2026-10-17|OSA-RAC 2:0 12:00|CEL-ALA 2:1 14:15|MAL-RSO 2:5 16:30|RMA-SEV 4:1 19:00|GET-RAY 1:1 19:00 2026-10-19'],
         ['MD10','2026-10-25','ALA-MAL 1:1 19:00 2026-10-23|RAY-ELC 0:3 12:00 2026-10-24|RAC-ESP 2:1 14:15 2026-10-24|VAL-VIL 1:2 16:30 2026-10-24|ATM-DEP 1:0 19:00 2026-10-24|ATH-GET 4:0 13:00|CEL-BET 0:0 15:15|RSO-LEV 2:1 17:30|BAR-RMA 1:2 20:00|SEV-OSA 2:0 20:00 2026-10-26'],
         ['MD11','2026-11-01','VIL-ESP 0:1 20:00 2026-10-30|LEV-ATM 0:2 13:00 2026-10-31|RAY-CEL 3:0 15:15 2026-10-31|BET-MAL 2:1 17:30 2026-10-31|BAR-ALA 6:1 20:00 2026-10-31|GET-SEV 3:1 13:00|RAC-RMA 0:3 15:15|ELC-VAL 0:1 17:30|ATH-RSO 2:1 20:00|DEP-OSA 2:1 20:00 2026-11-02'],
         ['MD12','2026-11-08','SEV-ALA 0:0 20:00 2026-11-06|MAL-RAC 1:2 13:00 2026-11-07|ESP-DEP 0:0 15:15 2026-11-07|OSA-ATH 1:1 17:30 2026-11-07|VAL-RMA 0:3 20:00 2026-11-07|ELC-BET 0:2 13:00|RSO-RAY 1:0 15:15|CEL-LEV 0:0 17:30|VIL-GET 2:0 17:30|ATM-BAR 1:2 20:00'],
         ['MD13','2026-11-21','ATH-ESP 0:1 20:00 2026-11-20|ALA-DEP 3:1 13:00|RAY-VAL 0:1 15:15|SEV-BET 1:1 17:30|RMA-CEL 2:1 20:00|BAR-VIL 3:2 13:00 2026-11-22|RAC-RSO 3:2 15:15 2026-11-22|OSA-MAL 1:0 17:30 2026-11-22|GET-ATM 0:3 20:00 2026-11-22|LEV-ELC 1:1 20:00 2026-11-23'],
         ['MD14','2026-11-28','LEV-RAC 1:3 20:00 2026-11-27|BET-RAY 0:1 13:00|MAL-ATH 3:4 15:15|ELC-ATM 2:3 17:30|RMA-ALA 1:2 20:00|VAL-OSA 1:1 13:00 2026-11-29|DEP-BAR 1:5 15:15 2026-11-29|CEL-VIL 1:2 17:30 2026-11-29|RSO-SEV 2:4 20:00 2026-11-29|ESP-GET 0:0 20:00 2026-11-30'],
-        ['MD15','2026-12-05','ALA-ESP - 20:00 2026-12-04|RAC-DEP - 13:00|RAY-LEV - 15:15|VIL-RSO - 17:30|BAR-CEL - 20:00|OSA-ELC - 13:00 2026-12-06|ATH-RMA - 15:15 2026-12-06|GET-VAL - 17:30 2026-12-06|ATM-BET - 20:00 2026-12-06|SEV-MAL - 20:00 2026-12-07'],
-        ['MD16','2026-12-13','ELC-SEV - 20:00 2026-12-11|LEV-ALA - 13:00 2026-12-12|VIL-RAY - 15:15 2026-12-12|MAL-BAR - 17:30 2026-12-12|BET-RAC - 20:00 2026-12-12|ATM-VAL - 13:00|DEP-ATH - 15:15|RSO-GET - 17:30|RMA-OSA - 20:00|ESP-CEL - 20:00 2026-12-14','16:00'],
-        ['MD17','2026-12-20','SEV-RAC - 13:00 2026-12-19|VAL-ESP - 15:15 2026-12-19|OSA-VIL - 17:30 2026-12-19|BAR-RSO - 20:00 2026-12-19|RAY-MAL - 13:00|CEL-ATM - 15:15|GET-LEV - 16:00|ALA-ELC - 17:30|DEP-RMA - 20:00|ATH-BET - 20:00 2026-12-21','16:00'],
-        ['MD18','2027-01-03','BET-ALA|CEL-DEP|ESP-BAR|LEV-VAL|MAL-ELC|RAC-ATH|RAY-ATM|RMA-GET|RSO-OSA|VIL-SEV','16:00'],
-        ['MD19','2027-01-10','ALA-RSO|ATH-VIL|ATM-RAC|DEP-RAY|ELC-GET|ESP-BET|OSA-BAR|RMA-LEV|SEV-CEL|VAL-MAL','16:00'],
+        ['MD15','2026-12-05','ALA-ESP 2:2 20:00 2026-12-04|RAC-DEP 1:2 13:00|RAY-LEV 2:1 15:15|VIL-RSO 3:1 17:30|BAR-CEL 4:1 20:00|OSA-ELC 2:0 13:00 2026-12-06|ATH-RMA 1:1 15:15 2026-12-06|GET-VAL 0:3 17:30 2026-12-06|ATM-BET 5:6 20:00 2026-12-06|SEV-MAL 6:1 20:00 2026-12-07'],
+        ['MD16','2026-12-12','ELC-SEV 0:0 20:00 2026-12-11|LEV-ALA 3:3 13:00|VIL-RAY 2:0 15:15|MAL-BAR 0:6 17:30|BET-RAC 1:1 20:00|ATM-VAL 2:2 13:00 2026-12-13|DEP-ATH 1:1 15:15 2026-12-13|RSO-GET 2:0 17:30 2026-12-13|RMA-OSA 5:0 20:00 2026-12-13|ESP-CEL 1:1 20:00 2026-12-14'],
+        ['MD17','2026-12-20','SEV-RAC 4:0 13:00 2026-12-19|VAL-ESP 0:2 15:15 2026-12-19|OSA-VIL 1:3 17:30 2026-12-19|BAR-RSO 3:0 20:00 2026-12-19|RAY-MAL 3:2 13:00|CEL-ATM 0:2 15:15|ALA-ELC 2:0 17:30|GET-LEV 1:0 17:30|DEP-RMA 0:3 20:00|ATH-BET 2:1 20:00 2026-12-21'],
+        ['MD18','2027-01-03','RAY-ATM - 13:00 2027-01-02|LEV-VAL - 15:15 2027-01-02|RSO-OSA - 17:30 2027-01-02|ESP-BAR - 20:00 2027-01-02|VIL-SEV - 13:00|RMA-GET - 15:15|CEL-DEP - 16:00|MAL-ELC - 17:30|RAC-ATH - 17:30|BET-ALA - 20:00 2027-01-04'],
+        ['MD19','2027-01-10','ELC-GET - 20:00 2027-01-08|ALA-RSO - 16:00|ATH-VIL - 16:00|ATM-RAC - 16:00|DEP-RAY - 16:00|ESP-BET - 16:00|OSA-BAR - 16:00|RMA-LEV - 16:00|SEV-CEL - 16:00|VAL-MAL - 16:00'],
         ['MD20','2027-01-17','ATM-RSO|BET-DEP|CEL-VAL|BAR-ELC|GET-ATH|LEV-ESP|MAL-RMA|RAC-OSA|RAY-SEV|VIL-ALA','16:00'],
         ['MD21','2027-01-24','ALA-BAR|ATH-LEV|DEP-ATM|ELC-RAY|ESP-VIL|GET-OSA|RAC-CEL|RMA-BET|RSO-MAL|VAL-SEV','16:00'],
         ['MD22','2027-01-31','ATM-ESP|BET-ELC|CEL-GET|BAR-VAL|LEV-RSO|MAL-ALA|OSA-DEP|RAY-RMA|SEV-ATH|VIL-RAC','16:00'],
@@ -632,11 +633,11 @@
         ['SA11','2026-11-07','CAG-FRO 1:0 14:00|VEN-UDI 2:1 14:00|PAR-BOL 1:2 17:00|INT-COM 2:0 19:45|NAP-LAZ 1:1 11:30 2026-11-08|MON-ATA 0:1 14:00 2026-11-08|TOR-LEC 1:1 14:00 2026-11-08|ROM-SAS 3:0 17:00 2026-11-08|GEN-MIL 1:2 17:00 2026-11-08|FIO-JUV 2:2 19:45 2026-11-08'],
         ['SA12','2026-11-21','COM-CAG 2:0 14:00|LAZ-LEC 3:0 14:00|PAR-ROM 1:5 17:00|NAP-TOR 1:0 19:45|JUV-VEN 4:0 11:30 2026-11-22|SAS-GEN 0:2 14:00 2026-11-22|BOL-UDI 1:1 14:00 2026-11-22|MIL-FRO 5:1 17:00 2026-11-22|ATA-INT 4:4 19:45 2026-11-22|MON-FIO 3:0 19:45 2026-11-23'],
         ['SA13','2026-11-28','VEN-BOL 0:0 19:45 2026-11-27|FRO-PAR 3:0 14:00|TOR-LAZ 1:2 17:00|INT-GEN 4:0 19:45|UDI-FIO 1:0 11:30 2026-11-29|SAS-NAP 0:0 14:00 2026-11-29|ROM-MON 4:0 17:00 2026-11-29|COM-JUV 3:0 19:45 2026-11-29|LEC-ATA 1:2 17:30 2026-11-30|CAG-MIL 0:1 19:45 2026-11-30'],
-        ['SA14','2026-12-05','BOL-ROM - 19:45 2026-12-04|MON-COM - 14:00|FRO-INT - 17:00|NAP-LEC - 19:45|GEN-TOR - 11:30 2026-12-06|LAZ-ATA - 14:00 2026-12-06|JUV-UDI - 17:00 2026-12-06|MIL-PAR - 19:45 2026-12-06|VEN-SAS - 17:30 2026-12-07|FIO-CAG - 19:45 2026-12-07'],
-        ['SA15','2026-12-12','UDI-FRO - 19:45 2026-12-11|CAG-VEN - 14:00|LEC-SAS - 17:00|COM-BOL - 19:45|LAZ-ROM - 11:30 2026-12-13|INT-TOR - 14:00 2026-12-13|PAR-FIO - 17:00 2026-12-13|NAP-MIL - 19:45 2026-12-13|ATA-GEN - 17:30 2026-12-14|JUV-MON - 19:45 2026-12-14'],
-        ['SA16','2026-12-19','SAS-PAR - 14:00|MIL-COM - 17:00|ROM-JUV - 19:45|ATA-NAP - 14:00|FIO-BOL - 14:00|FRO-LAZ - 14:00|GEN-UDI - 14:00|TOR-CAG - 14:00|VEN-MON - 14:00|LEC-INT - 14:00 2026-12-20','14:00'],
-        ['SA17','2027-01-02','CAG-GEN - 11:30|TOR-VEN - 14:00|FIO-LAZ - 14:00|ROM-FRO - 17:00|MON-MIL - 19:45|INT-SAS - 11:30 2027-01-03|COM-LEC - 14:00 2027-01-03|UDI-ATA - 14:00 2027-01-03|PAR-NAP - 17:00 2027-01-03|BOL-JUV - 19:45 2027-01-03','14:00'],
-        ['SA18','2027-01-06','GEN-MON - 17:30 2027-01-05|VEN-ROM - 17:30 2027-01-05|MIL-FIO - 19:45 2027-01-05|JUV-TOR - 11:30|FRO-BOL - 14:00|LEC-PAR - 14:00|ATA-COM - 17:00|LAZ-INT - 19:45|SAS-UDI - 17:30 2027-01-07|NAP-CAG - 19:45 2027-01-07','14:00'],
+        ['SA14','2026-12-06','BOL-ROM 1:0 19:45 2026-12-04|MON-COM 2:0 14:00 2026-12-05|FRO-INT 4:4 17:00 2026-12-05|NAP-LEC 0:1 19:45 2026-12-05|GEN-TOR 2:2 11:30|LAZ-ATA 2:2 14:00|JUV-UDI 4:0 17:00|MIL-PAR 1:0 19:45|VEN-SAS 2:1 17:30 2026-12-07|FIO-CAG 3:1 19:45 2026-12-07'],
+        ['SA15','2026-12-13','UDI-FRO 2:3 19:45 2026-12-11|CAG-VEN 0:0 14:00 2026-12-12|LEC-SAS 0:1 17:00 2026-12-12|COM-BOL 2:1 19:45 2026-12-12|LAZ-ROM 2:1 11:30|INT-TOR 3:3 14:00|PAR-FIO 1:0 17:00|NAP-MIL 1:1 19:45|ATA-GEN 3:0 17:30 2026-12-14|JUV-MON 1:2 19:45 2026-12-14'],
+        ['SA16','2026-12-20','FRO-LAZ 2:6 17:30 2026-12-18|LEC-INT 1:5 19:45 2026-12-18|SAS-PAR 4:1 14:00 2026-12-19|MIL-COM 1:1 17:00 2026-12-19|ROM-JUV 0:3 19:45 2026-12-19|FIO-BOL 1:3 11:30|TOR-CAG 1:0 14:00|VEN-MON 1:2 14:00|GEN-UDI 0:2 17:00|ATA-NAP 2:2 19:45'],
+        ['SA17','2027-01-02','CAG-GEN - 11:30|FIO-LAZ - 14:00|TOR-VEN - 14:00|ROM-FRO - 17:00|MON-MIL - 19:45|INT-SAS - 11:30 2027-01-03|COM-LEC - 14:00 2027-01-03|UDI-ATA - 14:00 2027-01-03|PAR-NAP - 17:00 2027-01-03|BOL-JUV - 19:45 2027-01-03'],
+        ['SA18','2027-01-06','GEN-MON - 17:30 2027-01-05|VEN-ROM - 17:30 2027-01-05|MIL-FIO - 19:45 2027-01-05|JUV-TOR - 11:30|FRO-BOL - 14:00|LEC-PAR - 14:00|ATA-COM - 17:00|LAZ-INT - 19:45|SAS-UDI - 17:30 2027-01-07|NAP-CAG - 19:45 2027-01-07'],
         ['SA19','2027-01-09','MON-FRO - 14:00|ROM-MIL - 17:00|BOL-GEN - 19:45|COM-LAZ - 11:30 2027-01-10|PAR-VEN - 14:00 2027-01-10|FIO-LEC - 14:00 2027-01-10|TOR-ATA - 17:00 2027-01-10|INT-JUV - 19:45 2027-01-10|CAG-SAS - 17:30 2027-01-11|UDI-NAP - 19:45 2027-01-11','14:00'],
         ['SA20','2027-01-16','MIL-TOR|ATA-ROM|CAG-COM|JUV-GEN|LAZ-BOL|PAR-INT|NAP-FIO|SAS-MON|VEN-FRO|LEC-UDI - 14:00 2027-01-17','14:00'],
         ['SA21','2027-01-23','ROM-UDI|BOL-ATA|COM-NAP|FIO-SAS|FRO-MIL|GEN-PAR|INT-VEN|JUV-CAG|MON-LAZ|LEC-TOR - 14:00 2027-01-24','14:00'],
@@ -671,10 +672,10 @@
         ['BL9','2026-11-07','HSV-BMG 3:1 19:30 2026-11-06|DOR-ELV 2:1 14:30|RBL-FCA 5:2 14:30|TSG-S04 2:1 14:30|SCF-UNB 2:0 14:30|M05-BAY 1:2 14:30|KOL-LEV 1:2 17:30|STU-SVW 1:0 14:30 2026-11-08|PAD-SGE 2:2 16:30 2026-11-08'],
         ['BL10','2026-11-21','BAY-KOL 1:1 19:30 2026-11-20|ELV-SCF 0:1 14:30|BMG-DOR 0:1 14:30|UNB-RBL 1:5 14:30|SGE-TSG 1:0 14:30|LEV-PAD 4:0 14:30|S04-STU 0:0 17:30|FCA-M05 3:1 14:30 2026-11-22|SVW-HSV 4:0 16:30 2026-11-22'],
         ['BL11','2026-11-28','SVW-BMG 3:3 19:30 2026-11-27|PAD-S04 8:1 14:30|KOL-ELV 5:0 14:30|HSV-BAY 0:0 14:30|M05-UNB 2:1 14:30|STU-SGE 2:2 17:30|SCF-RBL 2:2 14:30 2026-11-29|TSG-FCA 0:4 16:30 2026-11-29|DOR-LEV 1:2 18:30 2026-11-29'],
-        ['BL12','2026-12-05','BAY-PAD - 19:30 2026-12-04|RBL-M05 - 14:30|UNB-HSV - 14:30|SCF-TSG - 14:30|LEV-BMG - 14:30|FCA-KOL - 14:30|SGE-SVW - 17:30|S04-DOR - 14:30 2026-12-06|ELV-STU - 16:30 2026-12-06'],
-        ['BL13','2026-12-12','HSV-S04 - 19:30 2026-12-11|STU-UNB - 14:30|KOL-RBL - 14:30|PAD-ELV - 14:30|DOR-FCA - 14:30|BMG-SGE - 17:30|M05-SCF - 14:30 2026-12-13|TSG-BAY - 16:30 2026-12-13|SVW-LEV - 18:30 2026-12-13'],
-        ['BL14','2026-12-19','BAY-SVW - 19:30 2026-12-18|FCA-PAD - 14:30|M05-KOL - 14:30|LEV-SGE - 14:30|ELV-HSV - 14:30|RBL-DOR - 17:30|SCF-STU - 14:30 2026-12-20|UNB-TSG - 16:30 2026-12-20|S04-BMG - 18:30 2026-12-20','14:30'],
-        ['BL15','2027-01-09','DOR-M05 - 19:30 2027-01-08|PAD-RBL - 14:30|KOL-SCF - 14:30|SGE-S04 - 14:30|STU-FCA - 14:30|TSG-ELV - 14:30|BMG-BAY - 17:30|SVW-UNB - 14:30 2027-01-10|HSV-LEV - 16:30 2027-01-10','14:30'],
+        ['BL12','2026-12-05','BAY-PAD 1:0 19:30 2026-12-04|FCA-KOL 2:0 14:30|LEV-BMG 3:1 14:30|RBL-M05 1:3 14:30|SCF-TSG 1:1 14:30|UNB-HSV 1:2 14:30|SGE-SVW 2:1 17:30|S04-DOR 0:1 14:30 2026-12-06|ELV-STU 5:2 16:30 2026-12-06'],
+        ['BL13','2026-12-12','HSV-S04 1:3 19:30 2026-12-11|DOR-FCA 4:2 14:30|KOL-RBL 4:1 14:30|PAD-ELV 1:4 14:30|STU-UNB 2:1 14:30|BMG-SGE 2:2 17:30|M05-SCF 1:4 14:30 2026-12-13|TSG-BAY 3:1 16:30 2026-12-13|SVW-LEV 0:3 18:30 2026-12-13'],
+        ['BL14','2026-12-19','BAY-SVW 2:0 19:30 2026-12-18|ELV-HSV 1:1 14:30|FCA-PAD 3:2 14:30|LEV-SGE 4:1 14:30|M05-KOL 2:2 14:30|RBL-DOR 2:0 17:30|SCF-STU 2:1 14:30 2026-12-20|UNB-TSG 1:5 16:30 2026-12-20|S04-BMG 2:1 18:30 2026-12-20'],
+        ['BL15','2027-01-09','DOR-M05 - 19:30 2027-01-08|KOL-SCF - 14:30|PAD-RBL - 14:30|SGE-S04 - 14:30|STU-FCA - 14:30|TSG-ELV - 14:30|BMG-BAY - 17:30|SVW-UNB - 14:30 2027-01-10|HSV-LEV - 16:30 2027-01-10'],
         ['BL16','2027-01-13','RBL-STU - 17:30 2027-01-12|KOL-DOR - 19:30 2027-01-12|M05-TSG - 19:30 2027-01-12|FCA-BMG - 19:30 2027-01-12|ELV-SGE - 17:30|UNB-PAD - 19:30|SCF-HSV - 19:30|BAY-LEV - 19:30|S04-SVW - 19:30 2027-01-14','19:30'],
         ['BL17','2027-01-16','STU-M05 - 19:30 2027-01-15|PAD-KOL - 14:30|HSV-FCA - 14:30|BMG-UNB - 14:30|TSG-RBL - 14:30|DOR-SCF - 14:30|SGE-BAY - 17:30|SVW-ELV - 14:30 2027-01-17|LEV-S04 - 16:30 2027-01-17','14:30'],
         ['BL18','2027-01-23','SVW-SCF - 19:30 2027-01-22|PAD-M05 - 14:30|S04-FCA - 14:30|BMG-RBL - 14:30|STU-BAY - 14:30|HSV-DOR - 17:30|SGE-UNB - 14:30 2027-01-24|LEV-ELV - 16:30 2027-01-24|TSG-KOL - 18:30 2027-01-24','14:30'],
@@ -702,7 +703,7 @@
         ['UCL3','2026-10-20','FEN-SLA 2:2 16:45|SAB-DOR 1:2 16:45|ROM-SLO 4:0 19:00|POR-PSV 0:1 19:00|LIV-VIL 4:3 19:00|MCI-AEK 5:1 19:00|PSG-BAR 4:2 19:00|NAP-BOD 4:3 19:00|STU-ATM 1:1 19:00|COM-MUN 4:1 16:45 2026-10-21|LIL-GAL 2:4 16:45 2026-10-21|AVL-VIK 3:1 19:00 2026-10-21|BRU-LEN 3:0 19:00 2026-10-21|BAY-ARS 2:2 19:00 2026-10-21|INT-SHK 1:0 19:00 2026-10-21|RMA-RBL 4:1 19:00 2026-10-21|BET-FEY 1:0 19:00 2026-10-21|SCP-LAS 2:3 19:00 2026-10-21'],
         ['UCL4','2026-11-03','SHK-SCP 0:1 17:45|GAL-STU 2:0 17:45|ATM-BAY 0:2 20:00|BAR-AVL 3:0 20:00|FEY-INT 0:3 20:00|BOD-LIL 0:0 20:00|LAS-SLO 4:0 20:00|MUN-ROM 3:2 20:00|VIL-PSG 0:6 20:00|AEK-RMA 2:3 17:45 2026-11-04|FEN-LIV 3:2 17:45 2026-11-04|DOR-BET 2:1 20:00 2026-11-04|POR-NAP 4:1 20:00 2026-11-04|PSV-BRU 1:2 20:00 2026-11-04|RBL-MCI 2:3 20:00 2026-11-04|LEN-COM 1:9 20:00 2026-11-04|SLA-ARS 1:2 20:00 2026-11-04|VIK-SAB 4:1 20:00 2026-11-04'],
         ['UCL5','2026-11-24','BOD-LAS 1:0 17:45|GAL-AVL 1:0 17:45|ARS-DOR 1:1 20:00|COM-AEK 1:0 20:00|FEY-POR 0:1 20:00|MCI-NAP 2:2 20:00|RBL-LEN 3:1 20:00|RMA-PSV 5:1 20:00|SLO-BET 0:2 20:00|SAB-BAR 1:4 17:45 2026-11-25|SLA-VIL 0:1 17:45 2026-11-25|ATM-VIK 2:0 20:00 2026-11-25|BRU-LIV 0:3 20:00 2026-11-25|INT-STU 2:0 20:00 2026-11-25|SHK-FEN 0:1 20:00 2026-11-25|LIL-BAY 2:1 20:00 2026-11-25|PSG-ROM 2:2 20:00 2026-11-25|SCP-MUN 2:2 20:00 2026-11-25'],
-        ['UCL6','2026-12-08','VIK-FEY - 17:45|VIL-SAB - 17:45|AEK-GAL - 20:00|ROM-SCP - 20:00|AVL-PSG - 20:00|BAR-MCI - 20:00|BAY-SLA - 20:00|MUN-RBL - 20:00|NAP-BRU - 20:00|BET-COM - 17:45 2026-12-09|SLO-SHK - 17:45 2026-12-09|ARS-RMA - 20:00 2026-12-09|DOR-INT - 20:00 2026-12-09|LAS-FEN - 20:00 2026-12-09|LIV-POR - 20:00 2026-12-09|LEN-BOD - 20:00 2026-12-09|PSV-ATM - 20:00 2026-12-09|STU-LIL - 20:00 2026-12-09'],
+        ['UCL6','2026-12-08','VIK-FEY 3:2 17:45|VIL-SAB 4:2 17:45|AEK-GAL 3:3 20:00|AVL-PSG 1:1 20:00|BAR-MCI 2:1 20:00|BAY-SLA 3:5 20:00|MUN-RBL 1:1 20:00|NAP-BRU 2:1 20:00|ROM-SCP 0:0 20:00|BET-COM 0:0 17:45 2026-12-09|SLO-SHK 0:3 17:45 2026-12-09|ARS-RMA 2:4 20:00 2026-12-09|DOR-INT 2:1 20:00 2026-12-09|LAS-FEN 2:2 20:00 2026-12-09|LEN-BOD 4:0 20:00 2026-12-09|LIV-POR 1:2 20:00 2026-12-09|PSV-ATM 1:1 20:00 2026-12-09|STU-LIL 0:1 20:00 2026-12-09'],
         ['UCL7','2027-01-19','BOD-ATM - 17:45|GAL-FEY - 17:45|AEK-ROM - 20:00|AVL-DOR - 20:00|INT-LIV - 20:00|POR-SLA - 20:00|LIL-SLO - 20:00|RMA-LAS - 20:00|STU-BRU - 20:00|FEN-VIL - 17:45 2027-01-20|SAB-NAP - 17:45 2027-01-20|COM-PSG - 20:00 2027-01-20|MUN-BAY - 20:00 2027-01-20|RBL-SHK - 20:00 2027-01-20|LEN-MCI - 20:00 2027-01-20|BET-ARS - 20:00 2027-01-20|SCP-BAR - 20:00 2027-01-20|VIK-PSV - 20:00 2027-01-20'],
         ['UCL8','2027-01-27','ARS-SAB - 20:00|ROM-LIL - 20:00|ATM-FEN - 20:00|DOR-AEK - 20:00|BRU-BOD - 20:00|BAY-BET - 20:00|BAR-COM - 20:00|SHK-RMA - 20:00|FEY-RBL - 20:00|LAS-POR - 20:00|LIV-LEN - 20:00|MCI-SCP - 20:00|PSG-GAL - 20:00|PSV-STU - 20:00|SLA-AVL - 20:00|NAP-VIK - 20:00|VIL-MUN - 20:00|SLO-INT - 20:00']
     ]);
@@ -713,7 +714,7 @@
         ['UEL3','2026-10-22','ARA-AZ 0:4 16:45|FER-TOR 4:1 16:45|DIN-NEC 2:4 16:45|JUV-REN 2:2 16:45|LEC-SUN 1:1 16:45|OFI-LEV 0:2 16:45|USG-HBS 4:0 16:45|STU-MAR 1:0 16:45|BOU-MIL 3:0 16:45|BES-CRY 2:2 19:00|CEL-CLV 1:2 19:00|VIK-LVS 1:2 19:00|JAG-AND 0:3 19:00|LIL-RSO 0:6 19:00|CLJ-RBS 2:2 19:00|OLY-SPA 1:0 19:00|OMO-BEN 1:4 19:00|TSG-LYO 3:0 19:00'],
         ['UEL4','2026-11-05','REN-OLY 0:0 15:30 2026-11-04|MIL-FER 0:2 17:45|SPA-BOU 1:3 17:45|CRY-TSG 1:1 17:45|LIL-VIK 0:1 17:45|NEC-OMO 3:1 17:45|LVS-JAG 1:0 17:45|RSO-LYO 1:1 17:45|AND-RBS 2:0 17:45|AZ-JUV 1:2 20:00|LEV-MAR 0:1 20:00|CEL-BES 3:2 20:00|HBS-OFI 0:2 20:00|CLV-USG 1:2 20:00|TOR-ARA 3:2 20:00|STU-CLJ 2:3 20:00|BEN-LEC 3:1 20:00|SUN-DIN 0:2 20:00'],
         ['UEL5','2026-11-26','BES-HBS 2:1 17:45|RBS-ARA 2:0 17:45|VIK-BEN 4:0 17:45|DIN-LEV 0:2 17:45|OLY-MIL 2:4 17:45|MAR-LVS 1:0 17:45|USG-LEC 2:2 17:45|CLV-BOU 1:2 17:45|SPA-AZ 2:4 20:00|CRY-RSO 2:1 20:00|FER-CLJ 0:0 20:00|JUV-OMO 4:1 20:00|NEC-REN 3:1 20:00|OFI-AND 1:3 20:00|LYO-LIL 0:0 20:00|TOR-CEL 1:2 20:00|SUN-JAG 1:1 20:00|TSG-STU 3:1 20:00'],
-        ['UEL6','2026-12-10','AZ-STU - 17:45|ARA-NEC - 17:45|HBS-JUV - 17:45|JAG-CRY - 17:45|MAR-CLV - 17:45|OMO-CEL - 17:45|AND-TSG - 17:45|REN-DIN - 17:45|CLJ-OLY - 17:45|MIL-SUN - 20:00|LEV-BES - 20:00|RBS-SPA - 20:00|LEC-FER - 20:00|LVS-LIL - 20:00|LYO-USG - 20:00|RSO-TOR - 20:00|BEN-OFI - 20:00|BOU-VIK - 20:00'],
+        ['UEL6','2026-12-10','AND-TSG 1:4 17:45|ARA-NEC 2:3 17:45|AZ-STU 1:0 17:45|CLJ-OLY 1:1 17:45|HBS-JUV 1:5 17:45|JAG-CRY 2:2 17:45|MAR-CLV 1:1 17:45|OMO-CEL 2:3 17:45|REN-DIN 2:1 17:45|BEN-OFI 6:1 20:00|BOU-VIK 2:3 20:00|LEC-FER 2:1 20:00|LEV-BES 4:0 20:00|LVS-LIL 3:3 20:00|LYO-USG 2:2 20:00|MIL-SUN 3:0 20:00|RBS-SPA 1:0 20:00|RSO-TOR 3:2 20:00'],
         ['UEL7','2027-01-21','BES-USG - 17:45|ARA-CLJ - 17:45|FER-JUV - 17:45|JAG-LYO - 17:45|LIL-BOU - 17:45|NEC-BEN - 17:45|OLY-TSG - 17:45|RSO-VIK - 17:45|STU-OFI - 17:45|AZ-DIN - 20:00|LEV-RBS - 20:00|CEL-MAR - 20:00|CRY-SPA - 20:00|HBS-CLV - 20:00|LEC-TOR - 20:00|LVS-MIL - 20:00|AND-SUN - 20:00|REN-OMO - 20:00'],
         ['UEL8','2027-01-28','LYO-LEV - 20:00|BEN-AZ - 20:00|JUV-RSO - 20:00|MIL-ARA - 20:00|MAR-AND - 20:00|TSG-FER - 20:00|VIK-JAG - 20:00|USG-CEL - 20:00|CLJ-NEC - 20:00|BOU-HBS - 20:00|SUN-LVS - 20:00|OMO-BES - 20:00|CLV-LIL - 20:00|OFI-LEC - 20:00|RBS-CRY - 20:00|SPA-REN - 20:00|DIN-STU - 20:00|TOR-OLY - 20:00']
     ]);
@@ -739,43 +740,51 @@
         UNL: unlFixtures
     };
 
-    // Static DraftKings odds snapshot (Dec 20, 2026) so Fair vs Bookmaker comparison & 👍 value picks work out-of-the-box with 0 API calls.
+    // Static DraftKings odds snapshot (Dec 31, 2026) so Fair vs Bookmaker comparison & 👍 value picks work out-of-the-box with 0 API calls.
     // Format: [homeDec, drawDec, awayDec, homeAm, drawAm, awayAm, overUnder?, overDec?, underDec?] — automatically refreshed when Sync Live ESPN runs.
     const SEED_DRAFTKINGS_ODDS = {
-        "PL:MW16:BHA-IPS": [1.294,5.75,10,"-340","+475","+900",3.5,2.4,1.571],
-        "PL:MW16:NFO-EVE": [2.3,3.2,3.3,"+130","+220","+230",2.5,2.1,1.741],
-        "PL:MW16:SUN-CRY": [2.45,3.2,3.05,"+145","+220","+205",2.5,2.05,1.769],
-        "PL:MW16:ARS-MUN": [1.385,5.25,7.5,"-260","+425","+650",3.5,2.15,1.69],
-        "PL:MW16:CHE-AVL": [2.05,3.9,3.3,"+105","+290","+230",3.5,2.3,1.625],
-        "PL:MW17:AVL-LEE": [2.25,3.45,3.05,"+125","+245","+205",2.5,1.87,1.909],
-        "PL:MW17:EVE-SUN": [1.833,3.55,4.3,"-120","+255","+330",2.5,2.1,1.714],
-        "PL:MW17:FUL-BHA": [3.6,3.55,2,"+260","+255","+100",2.5,1.741,2.05],
-        "PL:MW17:IPS-BRE": [3.95,4,1.8,"+295","+300","-125",2.5,1.625,2.25],
-        "PL:MW17:TOT-BOU": [2.05,3.6,3.35,"+105","+260","+235",2.5,1.741,2.05],
-        "PL:MW17:HUL-LIV": [5.5,4.4,1.556,"+450","+340","-180",2.5,1.625,2.25],
-        "PL:MW17:NEW-MCI": [3.9,4.1,1.8,"+290","+310","-125",3.5,2.25,1.606],
-        "PL:MW17:COV-CHE": [4.3,4.2,1.714,"+330","+320","-140",3.5,2.35,1.571],
-        "PL:MW17:MUN-NFO": [2.15,3.55,3.25,"+115","+255","+225",2.5,1.8,2],
-        "PL:MW17:CRY-ARS": [6.5,4.7,1.444,"+550","+370","-225",2.5,1.571,2.35],
-        "LALIGA:MD17:RAY-MAL": [1.5,4.5,6,"-200","+350","+500",2.5,1.625,2.3],
-        "LALIGA:MD17:CEL-ATM": [3.8,3.3,2.05,"+280","+230","+105",2.5,2.2,1.667],
-        "LALIGA:MD17:GET-LEV": [2.45,3.15,3.05,"+145","+215","+205",2.5,2.05,1.769],
-        "LALIGA:MD17:ALA-ELC": [1.8,3.65,4.5,"-125","+265","+350",2.5,1.87,1.909],
-        "LALIGA:MD17:DEP-RMA": [13,7.5,1.19,"+1200","+650","-525",3.5,1.833,1.952],
-        "LALIGA:MD17:ATH-BET": [1.909,3.85,3.75,"-110","+285","+275",2.5,1.69,2.15],
-        "SERIEA:SA16:ATA-NAP": [2.45,3.65,2.55,"+145","+265","+155",3.5,2,1.769],
-        "SERIEA:SA16:FIO-BOL": [2.1,3.25,3.4,"+110","+225","+240",2.5,1.833,1.909],
-        "SERIEA:SA16:GEN-UDI": [2.2,3,3.45,"+120","+200","+245",2.5,2.25,1.625],
-        "SERIEA:SA16:TOR-CAG": [2.05,3.15,3.7,"+105","+215","+270",2.5,2.1,1.714],
-        "SERIEA:SA16:VEN-MON": [2.35,3.25,2.9,"+135","+225","+190",2.5,1.8,2],
-        "SERIEA:SA17:CAG-GEN": [2.6,2.9,2.65,"+160","+190","+165",2.5,2.35,1.526],
-        "SERIEA:SA17:TOR-VEN": [2.2,3.25,2.9,"+120","+225","+190",2.5,1.909,1.8],
-        "SERIEA:SA17:FIO-LAZ": [2.6,3.35,2.4,"+160","+235","+140",2.5,1.69,2.05],
-        "SERIEA:SA17:ROM-FRO": [1.351,5.25,5.75,"-285","+425","+475",3.5,1.588,2.25],
-        "SERIEA:SA17:MON-MIL": [4.3,3.6,1.69,"+330","+260","-145",2.5,1.741,1.952],
-        "BUNDESLIGA:BL14:SCF-STU": [1.952,3.55,3.45,"-105","+255","+245",2.5,1.606,2.3],
-        "BUNDESLIGA:BL14:UNB-TSG": [3.75,4.1,1.741,"+275","+310","-135",3.5,2,1.8],
-        "BUNDESLIGA:BL14:S04-BMG": [2.25,3.5,2.8,"+125","+250","+180",2.5,1.588,2.35]
+        "PL:MW19:LEE-EVE": [1.8,3.65,4.6,"-125","+265","+360",2.5,2.05,1.769],
+        "PL:MW19:BHA-MUN": [1.769,4.2,4.1,"-130","+320","+310",3.5,2.25,1.645],
+        "PL:MW19:ARS-IPS": [1.2,7.5,13,"-500","+650","+1200",3.5,2.15,1.69],
+        "PL:MW19:BRE-CRY": [1.625,4.3,4.9,"-160","+330","+390",3.5,2.4,1.571],
+        "PL:MW19:LIV-COV": [1.263,6.5,9.5,"-380","+550","+850",3.5,1.87,1.909],
+        "PL:MW19:NFO-FUL": [1.952,3.5,4.1,"-105","+250","+310",2.5,2.05,1.769],
+        "PL:MW19:SUN-HUL": [2.05,3.3,3.95,"+105","+230","+295",2.5,2.25,1.667],
+        "PL:MW19:BOU-AVL": [2.3,3.7,2.9,"+130","+270","+190",2.5,1.625,2.3],
+        "PL:MW19:CHE-NEW": [1.769,4.1,4,"-130","+310","+300",2.5,1.556,2.4],
+        "PL:MW19:MCI-TOT": [1.667,4.2,4.4,"-150","+320","+340",2.5,1.556,2.4],
+        "LALIGA:MD18:BET-ALA": [1.667,4.1,4.6,"-150","+310","+360",2.5,1.606,2.25],
+        "LALIGA:MD18:ESP-BAR": [14,8,1.167,"+1300","+700","-600",3.5,1.741,2.1],
+        "LALIGA:MD18:LEV-VAL": [2.6,3.35,2.75,"+160","+235","+175",2.5,1.952,1.87],
+        "LALIGA:MD18:MAL-ELC": [2.5,3.55,2.65,"+150","+255","+165",2.5,1.714,2.1],
+        "LALIGA:MD18:RAC-ATH": [4.2,4.2,1.714,"+320","+320","-140",3.5,2.1,1.714],
+        "LALIGA:MD18:RAY-ATM": [4.8,4,1.69,"+380","+300","-145",2.5,1.714,2.1],
+        "LALIGA:MD18:RMA-GET": [1.083,11,21,"-1200","+1000","+2000",3.5,1.8,1.952],
+        "LALIGA:MD18:RSO-OSA": [1.645,4.2,4.9,"-155","+320","+390",2.5,1.625,2.3],
+        "LALIGA:MD18:VIL-SEV": [1.909,3.8,3.65,"-110","+280","+265",2.5,1.606,2.3],
+        "LALIGA:MD19:ELC-GET": [2.4,3.1,3,"+140","+210","+200",2.5,2.25,1.588],
+        "SERIEA:SA17:CAG-GEN": [2.65,2.9,2.75,"+165","+190","+175",2.5,2.45,1.541],
+        "SERIEA:SA17:TOR-VEN": [2.2,3.15,3.2,"+120","+215","+220",2.5,2,1.8],
+        "SERIEA:SA17:FIO-LAZ": [3.25,3.7,2,"+225","+270","+100",2.5,1.588,2.35],
+        "SERIEA:SA17:ROM-FRO": [1.435,5.25,5.25,"-230","+425","+425",4.5,2.25,1.645],
+        "SERIEA:SA17:MON-MIL": [4.5,3.75,1.69,"+350","+275","-145",2.5,1.741,2.05],
+        "SERIEA:SA17:INT-SAS": [1.211,6.5,9,"-475","+550","+800",3.5,1.8,1.952],
+        "SERIEA:SA17:COM-LEC": [1.25,5.75,9,"-400","+475","+800",3.5,2.2,1.625],
+        "SERIEA:SA17:UDI-ATA": [3.2,3.5,2,"+220","+250","+100",2.5,1.625,2.2],
+        "SERIEA:SA17:PAR-NAP": [7,4.6,1.377,"+600","+360","-265",2.5,1.625,2.2],
+        "SERIEA:SA17:BOL-JUV": [3.7,3.2,1.952,"+270","+220","-105",2.5,2.1,1.69],
+        "SERIEA:SA18:GEN-MON": [2.3,3.15,2.9,"+130","+215","+190",2.5,2.05,1.714],
+        "SERIEA:SA18:VEN-ROM": [5.5,4.4,1.465,"+450","+340","-215",2.5,1.556,2.35],
+        "SERIEA:SA18:MIL-FIO": [1.741,3.8,3.95,"-135","+280","+295",2.5,1.714,2.05],
+        "SERIEA:SA18:JUV-TOR": [1.455,4.2,6,"-220","+320","+500",2.5,1.833,1.909],
+        "SERIEA:SA18:FRO-BOL": [2.25,3.65,2.65,"+125","+265","+165",3.5,2.2,1.625],
+        "SERIEA:SA18:LEC-PAR": [1.952,3.25,3.65,"-105","+225","+265",2.5,2,1.769],
+        "SERIEA:SA18:ATA-COM": [3,3.6,2.05,"+200","+260","+105",3.5,2.1,1.69],
+        "SERIEA:SA18:LAZ-INT": [2.6,3.65,2.3,"+160","+265","+130",3.5,2.3,1.571],
+        "SERIEA:SA18:SAS-UDI": [2.2,3.3,2.95,"+120","+230","+195",2.5,1.87,1.87],
+        "SERIEA:SA18:NAP-CAG": [1.37,4.6,7,"-270","+360","+600",2.5,1.69,2.1],
+        "BUNDESLIGA:BL15:DOR-M05": [1.625,4,4.1,"-160","+300","+310",3.5,2.2,1.588],
+        "LALIGA:MD18:CEL-DEP": [1.909,3.5,4,"-110","+250","+300"]
     };
 
     function applySeedDraftKingsOdds(lk, fixtures) {
@@ -792,7 +801,7 @@
                 homeAm: row[3] || '',
                 drawAm: row[4] || '',
                 awayAm: row[5] || '',
-                updatedAt: '2026-12-20T10:19:00Z'
+                updatedAt: '2026-12-30T22:12:00Z'
             };
             if (row.length >= 9) {
                 obj.overUnder = row[6];
@@ -809,13 +818,13 @@
      * 3. AUTHORITATIVE FootballDB & ESPN INGESTION LAYER
      * ========================================================================= */
     const FootballDB = {
-        DB_VERSION: 'v78',
-        STORAGE_KEY: 'football_predictor_db_v78',
+        DB_VERSION: 'v79',
+        STORAGE_KEY: 'football_predictor_db_v79',
         FORM_CACHE_TTL_MS: 12 * 3600 * 1000,
         AUTO_CHECK_TTL_MS: 5 * 60 * 1000,
         _autoCheckCache: {},
         SOURCE: 'external',
-        state: { version: 'v78', leagues: {} },
+        state: { version: 'v79', leagues: {} },
 
         makeCrestSvg: makeSvgCrest,
 
@@ -921,6 +930,22 @@
             const cfg = cfgs[lk];
             const tCopy = JSON.parse(JSON.stringify(seedTeams[lk]));
             const fCopy = JSON.parse(JSON.stringify(seedFixtures[lk]));
+            // Apply idempotent Empirical Bayes xG/xGA blend anchored to immutable baseXg/baseXga so cold-start stats match live sync identically
+            const kShrink = Number(cfg.shrinkageK || 10);
+            Object.values(tCopy).forEach(t => {
+                const baseXg = Number(t.baseXg ?? t.xg ?? cfg.muLeague ?? 1.38);
+                const baseXga = Number(t.baseXga ?? t.xga ?? cfg.muLeague ?? 1.38);
+                t.baseXg = baseXg;
+                t.baseXga = baseXga;
+                if (t.played > 0 && Number.isFinite(t.gf) && Number.isFinite(t.ga)) {
+                    t.xg = Number(Math.min(3.8, Math.max(0.45, (baseXg * kShrink + t.gf) / (kShrink + t.played))).toFixed(2));
+                    t.xga = Number(Math.min(3.5, Math.max(0.45, (baseXga * kShrink + t.ga) / (kShrink + t.played))).toFixed(2));
+                    t.shots = Math.max(8, Math.round(t.xg * 8.2));
+                    t.sot = Math.max(3, Math.round(t.xg * 3.1));
+                    t.bigChances = Math.max(1, Math.round(t.xg * 1.5));
+                    t.poss = Math.min(68, Math.max(40, Math.round(47 + (t.xg - t.xga) * 9)));
+                }
+            });
             applySeedDraftKingsOdds(lk, fCopy);
             const lg = {
                 teams: tCopy,
@@ -967,27 +992,31 @@
                             return;
                         }
                     }
-                    // Seamless migration from v77: preserve user's synced club leagues while refreshing UNL with verified 2026-27 ESPN results
-                    const prevRaw = localStorage.getItem('football_predictor_db_v77');
-                    if (prevRaw) {
-                        const prev = JSON.parse(prevRaw);
-                        if (prev && prev.leagues) {
-                            const migratedLeagues = {};
-                            Object.keys(cfgs).forEach(lk => {
-                                if (lk !== 'UNL' && prev.leagues[lk]?.teams && Array.isArray(prev.leagues[lk]?.fixtures)) {
-                                    const lg = prev.leagues[lk];
-                                    applySeedDraftKingsOdds(lk, lg.fixtures);
-                                    lg.standings = this.buildStandingsSnapshot(lg.teams, cfgs[lk].phaseType, lk);
-                                    lg.activeRound = this.resolveCurrentRoundFromFixtures(lk, lg.fixtures);
-                                    migratedLeagues[lk] = lg;
-                                } else {
-                                    migratedLeagues[lk] = this.buildSeedLeague(lk);
-                                }
-                            });
-                            this.state = { version: this.DB_VERSION, leagues: migratedLeagues };
-                            this.save();
-                            return;
-                        }
+                    // Seamless migration from v78: upgrade to Dec 31 verified FT seed & standings while carrying over any user-synced future DraftKings odds
+                    const prevV78Raw = localStorage.getItem('football_predictor_db_v78');
+                    if (prevV78Raw) {
+                        const prev = JSON.parse(prevV78Raw);
+                        const migratedLeagues = {};
+                        Object.keys(cfgs).forEach(lk => {
+                            const freshLg = this.buildSeedLeague(lk);
+                            const prevLg = prev?.leagues?.[lk];
+                            if (prevLg && Array.isArray(prevLg.fixtures)) {
+                                const prevOddsByKey = new Map();
+                                prevLg.fixtures.forEach(pf => {
+                                    if (pf.espnOdds?.homeDec) prevOddsByKey.set(`${pf.round}:${pf.homeCode}-${pf.awayCode}`, pf.espnOdds);
+                                });
+                                freshLg.fixtures.forEach(ff => {
+                                    if (ff.status !== 'FT' && !ff.espnOdds?.homeDec) {
+                                        const carried = prevOddsByKey.get(`${ff.round}:${ff.homeCode}-${ff.awayCode}`);
+                                        if (carried) ff.espnOdds = carried;
+                                    }
+                                });
+                            }
+                            migratedLeagues[lk] = freshLg;
+                        });
+                        this.state = { version: this.DB_VERSION, leagues: migratedLeagues };
+                        this.save();
+                        return;
                     }
                 }
             } catch (e) {}
@@ -1285,12 +1314,23 @@
                     Number(targetTeams[c].played || 0) > (ftCountByClub[c] || 0)
                 );
                 if (hasUnrecordedPlayed) {
+                    // Widen catch-up window to 45 days so fresh/returning browsers never skip missed gameweeks in 5-match form
+                    const catchupMinMs = nowMs - 45 * 86400000;
+                    (lg.fixtures || []).forEach(f => {
+                        if (f.status === 'FT' || !f.utcIso) return;
+                        const st = String(f.status || '').toUpperCase();
+                        if (st === 'PPD' || st === 'POSTPONED' || st === 'SUSP') return;
+                        const ms = new Date(f.utcIso).getTime();
+                        if (!isNaN(ms) && ms >= catchupMinMs && ms <= nowMs) {
+                            unfinishedDates.add(fmtYmd(new Date(ms)));
+                        }
+                    });
                     const espnCalendar = defaultSb?.leagues?.[0]?.calendar || [];
                     espnCalendar.forEach(d => {
                         const iso = typeof d === 'string' ? d : d?.startDate;
                         if (!iso) return;
                         const ms = new Date(iso).getTime();
-                        if (!isNaN(ms) && ms >= minWinMs && ms <= nowMs) {
+                        if (!isNaN(ms) && ms >= catchupMinMs && ms <= nowMs) {
                             const ymd = fmtYmd(new Date(ms));
                             // Only add if that calendar date isn't already 100% FT in DB
                             const dayFixtures = (lg.fixtures || []).filter(f => f.utcIso && fmtYmd(new Date(f.utcIso)) === ymd);
@@ -1302,10 +1342,11 @@
 
                 // Skip dates already covered in defaultSb and prioritize dates closest to today so the current round always syncs first
                 const ymdToMs = (ymd) => Date.UTC(Number(ymd.slice(0, 4)), Number(ymd.slice(4, 6)) - 1, Number(ymd.slice(6, 8)), 12);
+                const maxDatesToFetch = hasUnrecordedPlayed ? 10 : 6;
                 const targetDates = Array.from(unfinishedDates)
                     .filter(ymd => !defaultSbDates.has(ymd))
                     .sort((a, b) => Math.abs(ymdToMs(a) - nowMs) - Math.abs(ymdToMs(b) - nowMs))
-                    .slice(0, 6);
+                    .slice(0, maxDatesToFetch);
 
                 const sbResponses = [defaultSb];
                 if (targetDates.length > 0) {
