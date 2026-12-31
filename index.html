@@ -81,7 +81,7 @@
                         <span>📋 Flagged Match Record</span>
                         <span id="flaggedRecordSummaryBadge" class="px-2 py-0.5 rounded-full bg-purple-950/90 text-[10px] font-bold text-purple-200 border border-purple-700/60 normal-case">0 Tracked</span>
                     </h2>
-                    <p class="text-[11px] text-purple-200/75 mt-0.5">All 👍 flagged value matches across competitions • Finished matches auto-remove 15 mins after FT • Click any row to load</p>
+                    <p class="text-[11px] text-purple-200/75 mt-0.5">Your manually flagged matches across competitions • Finished matches auto-remove 15 mins after FT • Click any row to load</p>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
                     <button id="checkFlaggedResultsBtn" type="button" onclick="checkFlaggedRecordResults()" class="px-2.5 py-1.5 rounded-lg bg-[#00ff85]/15 hover:bg-[#00ff85]/25 text-[#00ff85] font-extrabold text-[11px] border border-[#00ff85]/45 transition cursor-pointer" title="Check overdue recorded matches across competitions (0 calls if none past FT)">🔄 Check Results</button>
@@ -173,7 +173,10 @@
                     <span id="matchKickoffLocalText" class="font-bold text-white">🕒 Kickoff: TBD</span>
                     <span id="matchKickoffCountdown" class="hidden px-2 py-0.5 rounded-full bg-[#00ff85]/15 text-[#00ff85] font-extrabold text-[10px] border border-[#00ff85]/40"></span>
                 </div>
-                <span id="matchKickoffTzMeta" class="text-[10px] font-semibold text-purple-200/80">Local Timezone</span>
+                <div class="flex items-center gap-2">
+                    <button id="toggleActiveRecordBtn" type="button" onclick="toggleRecordActiveMatch()" class="px-2.5 py-1 rounded-lg bg-purple-950/85 hover:bg-purple-900 text-purple-100 border border-purple-700/70 text-[10px] font-extrabold transition cursor-pointer" title="Manually add or remove this match from your Flagged Match Record">📌 Add to Record</button>
+                    <span id="matchKickoffTzMeta" class="text-[10px] font-semibold text-purple-200/80">Local Timezone</span>
+                </div>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-11 gap-4 items-center">
@@ -1700,6 +1703,9 @@
                 const valBadgeHtml = valInfo?.bestPick
                     ? `<span class="ml-1 px-1 py-0.2 rounded bg-emerald-500/20 text-[#00ff85] border border-emerald-500/40 font-black text-[9px]" title="Recommended ${valInfo.bestPick.label}: Fair ${valInfo.bestPick.fairOdds.toFixed(2)} vs ESPN ${valInfo.bestPick.bookOdds.toFixed(2)}">👍</span>`
                     : '';
+                const recKey = `${activeLeagueKey}:${f.round}:${f.homeCode}-${f.awayCode}`;
+                const isPinned = (typeof DB.hasFlaggedRecord === 'function') && DB.hasFlaggedRecord(recKey);
+                const pinBadgeHtml = isPinned ? `<span class="ml-0.5 text-[9px]" title="Saved in your Flagged Match Record">📌</span>` : '';
                 return `<button type="button" onclick="selectQuickPressMatch('${f.homeCode}','${f.awayCode}','${f.round}')" title="${spec ? spec.label.replace(/"/g, '&quot;') : ''}" class="qp-card p-2 text-left cursor-pointer ${isSel ? 'is-selected' : ''}">
                     <div class="flex items-center justify-between gap-1">
                         <div class="flex items-center gap-1 min-w-0">
@@ -1712,7 +1718,7 @@
                             <img src="${at.logo || aFb}" onerror="this.onerror=null;this.src='${aFb}'" alt="${at.short}" class="club-badge w-4 h-4" />
                         </div>
                     </div>
-                    <div class="mt-1 text-[9px] font-semibold ${spec ? 'text-amber-300/90' : 'text-gray-400'} truncate text-center flex items-center justify-center flex-wrap gap-0.5"><span>${subText}</span>${valBadgeHtml}</div>
+                    <div class="mt-1 text-[9px] font-semibold ${spec ? 'text-amber-300/90' : 'text-gray-400'} truncate text-center flex items-center justify-center flex-wrap gap-0.5"><span>${subText}</span>${valBadgeHtml}${pinBadgeHtml}</div>
                 </button>`;
             }).join('');
         }
@@ -2378,14 +2384,22 @@
                 const hFb = ht.fallbackLogo || makeSvgCrest(ht.short, ht.color);
                 const aFb = at.fallbackLogo || makeSvgCrest(at.short, at.color);
                 const sideTone = p.side === 'H' ? 'text-[#00ff85]' : (p.side === 'A' ? 'text-cyan-300' : 'text-amber-300');
-                return `<button type="button" onclick="selectQuickPressMatch('${f.homeCode}','${f.awayCode}','${f.round}')" class="rounded-xl p-3 text-left transition cursor-pointer bg-[#0b0f1b]/90 hover:bg-[#141b30] border ${isSel ? 'border-[#00ff85] ring-1 ring-[#00ff85]/50' : 'border-emerald-500/30 hover:border-emerald-400/60'} space-y-2">
+                const recKey = `${activeLeagueKey}:${f.round}:${f.homeCode}-${f.awayCode}`;
+                const isRec = (typeof DB.hasFlaggedRecord === 'function') && DB.hasFlaggedRecord(recKey);
+                const recBtnCls = isRec
+                    ? 'bg-[#00ff85]/20 text-[#00ff85] border-[#00ff85]/50'
+                    : 'bg-purple-950/85 hover:bg-purple-900 text-purple-100 border-purple-700/70';
+                return `<div onclick="selectQuickPressMatch('${f.homeCode}','${f.awayCode}','${f.round}')" class="rounded-xl p-3 text-left transition cursor-pointer bg-[#0b0f1b]/90 hover:bg-[#141b30] border ${isSel ? 'border-[#00ff85] ring-1 ring-[#00ff85]/50' : 'border-emerald-500/30 hover:border-emerald-400/60'} space-y-2">
                     <div class="flex items-center justify-between gap-2">
                         <div class="flex items-center gap-1.5 min-w-0">
                             <img src="${ht.logo || hFb}" onerror="this.onerror=null;this.src='${hFb}'" alt="${ht.short}" class="club-badge w-4 h-4" />
                             <span class="text-xs font-extrabold text-white truncate">${ht.short} vs ${at.short}</span>
                             <img src="${at.logo || aFb}" onerror="this.onerror=null;this.src='${aFb}'" alt="${at.short}" class="club-badge w-4 h-4" />
                         </div>
-                        <span class="px-2 py-0.5 rounded bg-[#00ff85]/20 text-[#00ff85] border border-[#00ff85]/50 text-[10px] font-black">${p.thumbs} Recommended</span>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <span class="px-2 py-0.5 rounded bg-[#00ff85]/20 text-[#00ff85] border border-[#00ff85]/50 text-[10px] font-black">${p.thumbs} Recommended</span>
+                            <button type="button" onclick="event.stopPropagation(); toggleRecordSpecificMatch('${activeLeagueKey}','${f.round}','${f.homeCode}','${f.awayCode}')" class="px-2 py-0.5 rounded border text-[10px] font-extrabold transition cursor-pointer ${recBtnCls}" title="${isRec ? 'Remove from your Flagged Match Record' : 'Manually add to your Flagged Match Record'}">${isRec ? '📌 Recorded ✓' : '📌 Record'}</button>
+                        </div>
                     </div>
                     <div class="flex items-center justify-between gap-2">
                         <span class="text-xs font-black ${sideTone} truncate">Back ${p.label}</span>
@@ -2395,7 +2409,7 @@
                         <span class="text-gray-300 font-semibold">Fair <strong class="text-white">${p.fairOdds.toFixed(2)}</strong> → ESPN <strong class="text-[#00ff85]">${p.bookOdds.toFixed(2)}</strong></span>
                         <span class="text-[10px] text-gray-400">Model ${(p.prob * 100).toFixed(1)}% vs Book ${(p.impliedProb * 100).toFixed(1)}%</span>
                     </div>
-                </button>`;
+                </div>`;
             }).join('');
         }
 
@@ -2432,6 +2446,7 @@
 
             renderEspnOddsComparison(res);
             renderValueRecommendations();
+            updateActiveRecordButton();
 
             document.getElementById('barHome').style.width = `${(pHome * 100).toFixed(1)}%`;
             document.getElementById('barDraw').style.width = `${(pDraw * 100).toFixed(1)}%`;
@@ -2619,7 +2634,8 @@
                         onTeamSelect(false);
                     }
                     renderStandingsTables();
-                    scanAndRecordFlaggedMatches();
+                    renderFlaggedRecordPanel();
+                    updateActiveRecordButton();
                     const healTxt = res.healedIdsCount ? ` • ${res.healedIdsCount} ESPN IDs auto-healed` : '';
                     const oddsTxt = res.oddsUpdated ? ` • ${res.oddsUpdated} ESPN odds` : '';
                     const jumpTxt = roundAdvanced ? ` • Advanced to ${res.activeRound}` : '';
@@ -2670,54 +2686,105 @@
                 onTeamSelect(false);
             }
             renderStandingsTables();
-            scanAndRecordFlaggedMatches();
+            renderFlaggedRecordPanel();
+            updateActiveRecordButton();
             const jumpTxt = roundAdvanced ? ` • Advanced to ${res.activeRound}` : '';
             setApiStatus(`Auto-recorded ${res.scoresUpdated} finished match${res.scoresUpdated > 1 ? 'es' : ''} into FootballDB (${res.apiCalls} call${res.apiCalls > 1 ? 's' : ''}${jumpTxt}).`, 'bg-[#00ff85]');
         }
 
         /* =========================================================================
-         * 6B. CROSS-COMPETITION FLAGGED MATCH RECORD (AUTO-REMOVES 15M AFTER FT)
+         * 6B. MANUAL CROSS-COMPETITION FLAGGED MATCH RECORD (AUTO-REMOVES 15M AFTER FT)
          * ========================================================================= */
         let activeFlaggedLeagueFilter = 'ALL';
 
-        function scanAndRecordFlaggedMatches() {
-            if (typeof DB.upsertFlaggedRecords !== 'function') return;
-            const found = [];
-            Object.keys(LEAGUE_META).forEach(lk => {
+        function buildManualRecordItem(lk, f) {
+            const lg = DB.getLeague(lk);
+            const meta = { ...(LEAGUE_META[lk] || LEAGUE_META.PL), key: lk };
+            const ht = lg?.teams?.[f.homeCode];
+            const at = lg?.teams?.[f.awayCode];
+            if (!ht || !at) return null;
+
+            const val = f.espnOdds ? evaluateMatchValue(f, lg, meta) : null;
+            let pickSide = 'H', pickLabel = `${ht.name} Win`, modelProb = 0.5, fairOdds = 2.0, bookOdds = null, evPct = null, thumbs = '', provider = f.espnOdds?.provider || 'DraftKings';
+
+            if (val?.bestPick) {
+                const p = val.bestPick;
+                pickSide = p.side; pickLabel = p.label; modelProb = p.prob;
+                fairOdds = p.fairOdds; bookOdds = p.bookOdds; evPct = p.evPct; thumbs = p.thumbs;
+            } else {
+                const res = computeMatchPoisson(lg, meta, ht, at, { leagueKey: lk });
+                const cands = [
+                    { side: 'H', label: `${ht.name} Win`, prob: res.pHome, dec: f.espnOdds?.homeDec ?? null },
+                    { side: 'D', label: 'Draw', prob: res.pDraw, dec: f.espnOdds?.drawDec ?? null },
+                    { side: 'A', label: `${at.name} Win`, prob: res.pAway, dec: f.espnOdds?.awayDec ?? null }
+                ].sort((a, b) => b.prob - a.prob);
+                const top = cands[0];
+                pickSide = top.side; pickLabel = top.label; modelProb = top.prob;
+                fairOdds = top.prob > 0.005 ? (1 / top.prob) : 99.0;
+                bookOdds = top.dec;
+                evPct = (top.dec && top.prob) ? ((top.prob * top.dec - 1) * 100) : null;
+            }
+
+            return {
+                key: `${lk}:${f.round}:${f.homeCode}-${f.awayCode}`,
+                leagueKey: lk,
+                leagueName: meta.name,
+                round: f.round,
+                homeCode: f.homeCode,
+                awayCode: f.awayCode,
+                homeShort: ht.short,
+                awayShort: at.short,
+                homeName: ht.name,
+                awayName: at.name,
+                utcIso: f.utcIso,
+                pickSide,
+                pickLabel,
+                modelProb: Number(modelProb.toFixed(4)),
+                fairOdds: Number(fairOdds.toFixed(2)),
+                bookOdds: bookOdds !== null ? Number(bookOdds.toFixed(2)) : null,
+                evPct: evPct !== null ? Number(evPct.toFixed(1)) : null,
+                thumbs,
+                provider
+            };
+        }
+
+        function updateActiveRecordButton() {
+            const btn = document.getElementById('toggleActiveRecordBtn');
+            if (!btn) return;
+            if (!activeFixtureRef || activeFixtureRef.status === 'FT' || typeof DB.hasFlaggedRecord !== 'function') {
+                btn.classList.add('hidden');
+                return;
+            }
+            btn.classList.remove('hidden');
+            const key = `${activeLeagueKey}:${activeFixtureRef.round}:${activeFixtureRef.homeCode}-${activeFixtureRef.awayCode}`;
+            const isRec = DB.hasFlaggedRecord(key);
+            btn.textContent = isRec ? '📌 Recorded ✓' : '📌 Add to Record';
+            btn.className = isRec
+                ? 'px-2.5 py-1 rounded-lg bg-[#00ff85]/20 hover:bg-[#00ff85]/30 text-[#00ff85] border border-[#00ff85]/50 text-[10px] font-black transition cursor-pointer'
+                : 'px-2.5 py-1 rounded-lg bg-purple-950/85 hover:bg-purple-900 text-purple-100 border border-purple-700/70 text-[10px] font-extrabold transition cursor-pointer';
+        }
+
+        function toggleRecordSpecificMatch(lk, roundCode, homeCode, awayCode) {
+            if (typeof DB.addFlaggedRecord !== 'function' || typeof DB.removeFlaggedRecord !== 'function') return;
+            const key = `${lk}:${roundCode}:${homeCode}-${awayCode}`;
+            if (DB.hasFlaggedRecord(key)) {
+                DB.removeFlaggedRecord(key);
+            } else {
                 const lg = DB.getLeague(lk);
-                const meta = { ...LEAGUE_META[lk], key: lk };
-                if (!lg || !Array.isArray(lg.fixtures)) return;
-                lg.fixtures.forEach(f => {
-                    if (f.status === 'FT' || f.isLive) return;
-                    if (!f.espnOdds || !f.espnOdds.homeDec || !f.espnOdds.drawDec || !f.espnOdds.awayDec) return;
-                    const ev = evaluateMatchValue(f, lg, meta);
-                    if (!ev || !ev.bestPick) return;
-                    const p = ev.bestPick;
-                    found.push({
-                        key: `${lk}:${f.round}:${f.homeCode}-${f.awayCode}`,
-                        leagueKey: lk,
-                        leagueName: meta.name,
-                        round: f.round,
-                        homeCode: f.homeCode,
-                        awayCode: f.awayCode,
-                        homeShort: ev.ht.short,
-                        awayShort: ev.at.short,
-                        homeName: ev.ht.name,
-                        awayName: ev.at.name,
-                        utcIso: f.utcIso,
-                        pickSide: p.side,
-                        pickLabel: p.label,
-                        modelProb: Number(p.prob.toFixed(4)),
-                        fairOdds: Number(p.fairOdds.toFixed(2)),
-                        bookOdds: Number(p.bookOdds.toFixed(2)),
-                        evPct: Number(p.evPct.toFixed(1)),
-                        thumbs: p.thumbs,
-                        provider: ev.provider || 'DraftKings'
-                    });
-                });
-            });
-            DB.upsertFlaggedRecords(found);
+                const f = (lg?.fixtures || []).find(x => x.round === roundCode && x.homeCode === homeCode && x.awayCode === awayCode);
+                if (!f) return;
+                const item = buildManualRecordItem(lk, f);
+                if (item) DB.addFlaggedRecord(item);
+            }
+            updateActiveRecordButton();
+            renderQuickPressBar();
+            renderValueRecommendations();
             renderFlaggedRecordPanel();
+        }
+
+        function toggleRecordActiveMatch() {
+            if (!activeFixtureRef) return;
+            toggleRecordSpecificMatch(activeLeagueKey, activeFixtureRef.round, activeFixtureRef.homeCode, activeFixtureRef.awayCode);
         }
 
         function toggleFlaggedRecordPanel(forceOpen) {
@@ -2726,7 +2793,7 @@
             const shouldOpen = forceOpen !== undefined ? Boolean(forceOpen) : panel.classList.contains('hidden');
             panel.classList.toggle('hidden', !shouldOpen);
             if (shouldOpen) {
-                scanAndRecordFlaggedMatches();
+                renderFlaggedRecordPanel();
                 panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             }
         }
@@ -2739,6 +2806,9 @@
         function dismissFlaggedRecord(key) {
             if (typeof DB.removeFlaggedRecord === 'function') {
                 DB.removeFlaggedRecord(key);
+                updateActiveRecordButton();
+                renderQuickPressBar();
+                renderValueRecommendations();
                 renderFlaggedRecordPanel();
             }
         }
@@ -2746,6 +2816,9 @@
         function clearFlaggedRecordsUI(onlyFinished) {
             if (typeof DB.clearFlaggedRecords === 'function') {
                 DB.clearFlaggedRecords(onlyFinished);
+                updateActiveRecordButton();
+                renderQuickPressBar();
+                renderValueRecommendations();
                 renderFlaggedRecordPanel();
             }
         }
@@ -2847,7 +2920,7 @@
             }
 
             if (filtered.length === 0) {
-                listEl.innerHTML = `<div class="col-span-full rounded-xl bg-[#0b0f1b]/80 border border-gray-800 px-3.5 py-4 text-xs text-gray-400 text-center">No active 👍 flagged matches recorded yet. Flagged Home/Away value picks across all competitions appear here automatically and auto-remove 15 mins after FT.</div>`;
+                listEl.innerHTML = `<div class="col-span-full rounded-xl bg-[#0b0f1b]/80 border border-gray-800 px-3.5 py-4 text-xs text-gray-400 text-center">No matches recorded yet. Click <strong class="text-white">📌 Add to Record</strong> on any match panel (or <strong class="text-white">📌 Record</strong> on a recommended pick) to track its result here.</div>`;
                 return;
             }
 
@@ -2876,7 +2949,10 @@
                     expireHtml = `<span class="text-[10px] font-bold text-amber-300/90">⏱ Auto-removes in ${remMin}m</span>`;
                 }
 
-                const sideTone = r.pickSide === 'H' ? 'text-[#00ff85]' : 'text-cyan-300';
+                const sideTone = r.pickSide === 'H' ? 'text-[#00ff85]' : (r.pickSide === 'A' ? 'text-cyan-300' : 'text-amber-300');
+                const oddsHtml = r.bookOdds
+                    ? `Fair <strong class="text-white">${Number(r.fairOdds).toFixed(2)}</strong> → DK <strong class="text-[#00ff85]">${Number(r.bookOdds).toFixed(2)}</strong>`
+                    : (r.fairOdds ? `Fair <strong class="text-white">${Number(r.fairOdds).toFixed(2)}</strong>` : '');
                 return `<div onclick="jumpToFlaggedMatch('${r.leagueKey}','${r.round}','${r.homeCode}','${r.awayCode}')" class="rounded-xl p-3 bg-[#0b0f1b]/90 hover:bg-[#141b30] border ${cardBorder} transition cursor-pointer space-y-2">
                     <div class="flex items-center justify-between gap-2">
                         <span class="px-1.5 py-0.5 rounded bg-slate-800/90 text-[9px] font-extrabold text-purple-200 border border-purple-800/50">${lgShort} • ${r.round}</span>
@@ -2891,11 +2967,11 @@
                             <span class="text-xs font-extrabold text-white truncate">${r.homeShort} vs ${r.awayShort}</span>
                             <img src="${at?.logo || aFb}" onerror="this.onerror=null;this.src='${aFb}'" alt="${r.awayShort}" class="club-badge w-4 h-4" />
                         </div>
-                        <span class="text-[10px] font-black text-[#00ff85] shrink-0">${r.thumbs || '👍'}</span>
+                        ${r.thumbs ? `<span class="text-[10px] font-black text-[#00ff85] shrink-0">${r.thumbs}</span>` : ''}
                     </div>
                     <div class="flex items-center justify-between gap-2 pt-1.5 border-t border-gray-800/90 text-[11px]">
-                        <span class="font-black ${sideTone} truncate">Back ${r.pickLabel}</span>
-                        <span class="text-gray-300 font-semibold shrink-0">Fair <strong class="text-white">${Number(r.fairOdds).toFixed(2)}</strong> → DK <strong class="text-[#00ff85]">${Number(r.bookOdds).toFixed(2)}</strong></span>
+                        <span class="font-black ${sideTone} truncate">${r.pickLabel ? `Back ${r.pickLabel}` : 'Tracked Match'}</span>
+                        <span class="text-gray-300 font-semibold shrink-0">${oddsHtml}</span>
                     </div>
                     ${expireHtml ? `<div class="flex items-center justify-end">${expireHtml}</div>` : ''}
                 </div>`;
@@ -2928,7 +3004,8 @@
             } else {
                 setApiStatus(`${curMeta.name} • FootballDB ${DB.DB_VERSION || 'v79'} ready (click Sync Live ESPN for latest scores & odds).`, 'bg-emerald-400');
             }
-            scanAndRecordFlaggedMatches();
+            renderFlaggedRecordPanel();
+            updateActiveRecordButton();
             autoRecordOverdueRound(true);
 
             // Auto-prune finished flagged matches 15 minutes after FT and keep countdown labels live (0 API calls)

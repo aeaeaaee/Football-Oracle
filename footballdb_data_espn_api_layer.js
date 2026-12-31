@@ -820,7 +820,7 @@
     const FootballDB = {
         DB_VERSION: 'v79',
         STORAGE_KEY: 'football_predictor_db_v79',
-        FLAGGED_STORAGE_KEY: 'football_predictor_flagged_v1',
+        FLAGGED_STORAGE_KEY: 'football_predictor_flagged_v2',
         FLAGGED_EXPIRE_AFTER_FT_MS: 15 * 60 * 1000,
         FORM_CACHE_TTL_MS: 12 * 3600 * 1000,
         AUTO_CHECK_TTL_MS: 5 * 60 * 1000,
@@ -1793,81 +1793,64 @@
             } catch (e) {}
         },
 
-        upsertFlaggedRecords(items, nowMs = Date.now()) {
-            if (!Array.isArray(items) || items.length === 0) return 0;
-            const byKey = new Map();
-            (this._flaggedRecords || []).forEach(r => byKey.set(r.key, r));
-            let changed = 0;
+        hasFlaggedRecord(key) {
+            return (this._flaggedRecords || []).some(r => r.key === key);
+        },
 
-            items.forEach(item => {
-                if (!item || !item.key) return;
-                const prev = byKey.get(item.key);
-                if (prev) {
-                    // Respect manual dismissal by the user
-                    if (prev.dismissed) return;
-                    // Freeze pre-match pick once the fixture is LIVE or FT
-                    if (prev.status === 'FT' || prev.isLive) return;
-                    const diff = (
-                        prev.pickSide !== item.pickSide ||
-                        prev.fairOdds !== item.fairOdds ||
-                        prev.bookOdds !== item.bookOdds ||
-                        prev.evPct !== item.evPct ||
-                        prev.thumbs !== item.thumbs ||
-                        prev.utcIso !== item.utcIso
-                    );
-                    if (diff) {
-                        Object.assign(prev, {
-                            utcIso: item.utcIso || prev.utcIso,
-                            pickSide: item.pickSide,
-                            pickLabel: item.pickLabel,
-                            modelProb: item.modelProb,
-                            fairOdds: item.fairOdds,
-                            bookOdds: item.bookOdds,
-                            evPct: item.evPct,
-                            thumbs: item.thumbs,
-                            provider: item.provider || prev.provider
-                        });
-                        changed++;
-                    }
-                } else {
-                    const rec = {
-                        key: item.key,
-                        leagueKey: item.leagueKey,
-                        leagueName: item.leagueName || cfgs[item.leagueKey]?.name || item.leagueKey,
-                        round: item.round,
-                        homeCode: item.homeCode,
-                        awayCode: item.awayCode,
-                        homeShort: item.homeShort || item.homeCode,
-                        awayShort: item.awayShort || item.awayCode,
-                        homeName: item.homeName || item.homeCode,
-                        awayName: item.awayName || item.awayCode,
-                        utcIso: item.utcIso || null,
+        addFlaggedRecord(item, nowMs = Date.now()) {
+            if (!item || !item.key) return false;
+            const idx = (this._flaggedRecords || []).findIndex(r => r.key === item.key);
+            if (idx !== -1) {
+                const prev = this._flaggedRecords[idx];
+                if (prev.status !== 'FT' && !prev.isLive) {
+                    Object.assign(prev, {
+                        utcIso: item.utcIso || prev.utcIso,
                         pickSide: item.pickSide,
                         pickLabel: item.pickLabel,
                         modelProb: item.modelProb,
                         fairOdds: item.fairOdds,
-                        bookOdds: item.bookOdds,
-                        evPct: item.evPct,
-                        thumbs: item.thumbs || '👍',
-                        provider: item.provider || 'DraftKings',
-                        recordedAt: new Date(nowMs).toISOString(),
-                        status: 'UPCOMING',
-                        isLive: false,
-                        hScore: undefined,
-                        aScore: undefined,
-                        outcome: 'PENDING',
-                        finishedAtMs: null,
-                        dismissed: false
-                    };
-                    this._flaggedRecords.push(rec);
-                    byKey.set(rec.key, rec);
-                    changed++;
+                        bookOdds: item.bookOdds ?? null,
+                        evPct: item.evPct ?? null,
+                        thumbs: item.thumbs || '',
+                        provider: item.provider || prev.provider
+                    });
+                    this._saveFlaggedRecords();
                 }
-            });
-
-            if (changed > 0) this._saveFlaggedRecords();
+                this.refreshFlaggedRecordStatuses(nowMs);
+                return true;
+            }
+            const rec = {
+                key: item.key,
+                leagueKey: item.leagueKey,
+                leagueName: item.leagueName || cfgs[item.leagueKey]?.name || item.leagueKey,
+                round: item.round,
+                homeCode: item.homeCode,
+                awayCode: item.awayCode,
+                homeShort: item.homeShort || item.homeCode,
+                awayShort: item.awayShort || item.awayCode,
+                homeName: item.homeName || item.homeCode,
+                awayName: item.awayName || item.awayCode,
+                utcIso: item.utcIso || null,
+                pickSide: item.pickSide || 'H',
+                pickLabel: item.pickLabel || '',
+                modelProb: item.modelProb ?? null,
+                fairOdds: item.fairOdds ?? null,
+                bookOdds: item.bookOdds ?? null,
+                evPct: item.evPct ?? null,
+                thumbs: item.thumbs || '',
+                provider: item.provider || 'DraftKings',
+                recordedAt: new Date(nowMs).toISOString(),
+                status: 'UPCOMING',
+                isLive: false,
+                hScore: undefined,
+                aScore: undefined,
+                outcome: 'PENDING',
+                finishedAtMs: null
+            };
+            this._flaggedRecords.push(rec);
+            this._saveFlaggedRecords();
             this.refreshFlaggedRecordStatuses(nowMs);
-            return changed;
+            return true;
         },
 
         refreshFlaggedRecordStatuses(nowMs = Date.now()) {
@@ -1875,7 +1858,6 @@
             let changed = false;
 
             (this._flaggedRecords || []).forEach(rec => {
-                if (rec.dismissed) return;
                 const lg = this.state?.leagues?.[rec.leagueKey];
                 const f = (lg?.fixtures || []).find(x =>
                     x.round === rec.round && x.homeCode === rec.homeCode && x.awayCode === rec.awayCode
@@ -1894,7 +1876,9 @@
                 }
 
                 if (f.status === 'FT' && f.hScore !== undefined && f.aScore !== undefined) {
-                    const won = (rec.pickSide === 'H' && f.hScore > f.aScore) || (rec.pickSide === 'A' && f.aScore > f.hScore);
+                    const won = (rec.pickSide === 'H' && f.hScore > f.aScore)
+                        || (rec.pickSide === 'A' && f.aScore > f.hScore)
+                        || (rec.pickSide === 'D' && f.hScore === f.aScore);
                     const nextOutcome = won ? 'WON' : 'LOST';
                     if (rec.outcome !== nextOutcome) {
                         rec.outcome = nextOutcome;
@@ -1903,8 +1887,8 @@
                     if (!rec.finishedAtMs) {
                         const kickMs = rec.utcIso ? Date.parse(rec.utcIso) : NaN;
                         const estFinishMs = !isNaN(kickMs) ? (kickMs + 115 * 60 * 1000) : nowMs;
-                        // If the match finished >15m ago before we observed FT, anchor to estimated FT so it auto-prunes promptly;
-                        // otherwise anchor to nowMs so the user gets a full 15-minute post-FT window to inspect the result.
+                        // Anchor to nowMs for live/just-finished matches so the user gets a full 15m post-FT inspection window;
+                        // if already long finished (>15m past estimated FT), anchor to estFinishMs so it auto-prunes promptly.
                         rec.finishedAtMs = (!isNaN(kickMs) && nowMs > estFinishMs + expireMs) ? estFinishMs : nowMs;
                         changed = true;
                     }
@@ -1914,7 +1898,7 @@
             const prunedCount = this.pruneExpiredFlaggedRecords(nowMs, false);
             if (changed || prunedCount > 0) this._saveFlaggedRecords();
             return {
-                activeCount: (this._flaggedRecords || []).filter(r => !r.dismissed).length,
+                activeCount: (this._flaggedRecords || []).length,
                 prunedCount
             };
         },
@@ -1923,11 +1907,6 @@
             const expireMs = this.FLAGGED_EXPIRE_AFTER_FT_MS || (15 * 60 * 1000);
             const before = (this._flaggedRecords || []).length;
             this._flaggedRecords = (this._flaggedRecords || []).filter(rec => {
-                if (rec.dismissed) {
-                    // Drop old dismissed tombstones 24h after kickoff
-                    const kickMs = rec.utcIso ? Date.parse(rec.utcIso) : NaN;
-                    return isNaN(kickMs) || (nowMs - kickMs < 24 * 3600 * 1000);
-                }
                 if (rec.status === 'FT' && rec.finishedAtMs && (nowMs - rec.finishedAtMs >= expireMs)) {
                     return false;
                 }
@@ -1942,7 +1921,6 @@
             this.refreshFlaggedRecordStatuses(nowMs);
             const expireMs = this.FLAGGED_EXPIRE_AFTER_FT_MS || (15 * 60 * 1000);
             return (this._flaggedRecords || [])
-                .filter(r => !r.dismissed)
                 .map(r => {
                     const remainingMs = (r.status === 'FT' && r.finishedAtMs)
                         ? Math.max(0, expireMs - (nowMs - r.finishedAtMs))
@@ -1961,18 +1939,20 @@
         },
 
         removeFlaggedRecord(key) {
-            const hit = (this._flaggedRecords || []).find(r => r.key === key);
-            if (!hit) return false;
-            hit.dismissed = true;
-            this._saveFlaggedRecords();
-            return true;
+            const before = (this._flaggedRecords || []).length;
+            this._flaggedRecords = (this._flaggedRecords || []).filter(r => r.key !== key);
+            if (this._flaggedRecords.length !== before) {
+                this._saveFlaggedRecords();
+                return true;
+            }
+            return false;
         },
 
         clearFlaggedRecords(onlyFinished = false) {
             if (onlyFinished) {
                 this._flaggedRecords = (this._flaggedRecords || []).filter(r => r.status !== 'FT');
             } else {
-                (this._flaggedRecords || []).forEach(r => { r.dismissed = true; });
+                this._flaggedRecords = [];
             }
             this._saveFlaggedRecords();
         }
